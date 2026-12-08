@@ -1,0 +1,74 @@
+import './community.css'
+import { photoAssets } from './photoAssets'
+import {
+  Award, ArrowLeft, ArrowRight, Bell, Cake, Check, ChevronRight, Clock3, Coffee,
+  Flower2, Gift, Heart, Home, ImagePlus, MapPin, MoreHorizontal, Package, Plus,
+  Send, Sparkles, Stamp, Star, Sun, Ticket, Users, Wallet, Wheat, Wrench,
+} from 'lucide-react'
+
+function Badge({ children, tone = '' }) { return <span className={`community-badge ${tone}`}>{children}</span> }
+function Heading({ eyebrow, title, text, action }) { return <header className="community-heading"><div><div className="community-eyebrow">{eyebrow}</div><h1>{title}</h1>{text && <p>{text}</p>}</div>{action}</header> }
+function Cta({ children, onClick, secondary = false, icon: Icon = ArrowRight }) { return <button className={`community-cta ${secondary ? 'secondary' : ''}`} onClick={onClick}>{children}<Icon size={16}/></button> }
+
+function NeighborHome({ onNavigate }) {
+  return <div className="community-page neighbor-home-page">
+    <Heading eyebrow="BARRIO CENTRAL, QUITO" title="Hola, Daniel" text="Tu comunidad te espera." action={<button className="community-icon-action" aria-label="Notificaciones"><Bell size={18}/></button>}/>
+    <section className="neighbor-question"><div><h2>¿Qué necesitas hoy?</h2><p>Describe lo que buscas y recibe propuestas de negocios confiables de tu sector.</p></div><Cta onClick={() => onNavigate('needs')} icon={Plus}>Publicar una necesidad</Cta></section>
+    <section className="community-panel neighbor-categories"><div className="panel-heading"><h2>Categorías frecuentes</h2></div><div className="category-shortcuts">{[['Celebraciones',Cake],['Alimentación',Coffee],['Hogar',Home],['Servicios',Wrench],['Regalos',Gift],['Otros',MoreHorizontal]].map(([label,Icon])=><button key={label} onClick={() => onNavigate('needs')}><Icon size={20}/><span>{label}</span></button>)}</div></section>
+    <div className="neighbor-home-grid">
+      <section className="community-panel"><div className="panel-heading"><h2>Tus solicitudes recientes</h2><button className="community-text-button" onClick={() => onNavigate('requests')}>Ver todas <ArrowRight size={14}/></button></div><div className="neighbor-activity-card"><Badge tone="answered">Propuesta disponible</Badge><h3>Cumpleaños para 15 personas</h3><p>Presupuesto <strong>$50</strong></p><button className="community-text-button" onClick={() => onNavigate('requests')}>Ver solicitud <ArrowRight size={14}/></button></div></section>
+      <section className="community-panel"><div className="panel-heading"><h2>Propuestas recibidas</h2></div><div className="neighbor-activity-card"><Badge tone="green">Oferta colaborativa lista</Badge><h3>3 negocios participantes</h3><p>Todo cubierto · <strong>$50</strong></p><button className="community-text-button" onClick={() => onNavigate('proposal-detail')}>Ver propuesta <ArrowRight size={14}/></button></div></section>
+    </div>
+    <section className="community-panel neighbor-stamp-summary"><div><span className="summary-icon"><Award size={20}/></span><span><strong>Sellos de beneficio</strong><small>3 sellos acumulados de 5</small></span></div><button className="community-text-button" onClick={() => onNavigate('rewards')}>Ver mis beneficios <ArrowRight size={14}/></button></section>
+  </div>
+}
+function Needs({ onNavigate }) {
+  return <div className="community-page needs-page">
+    <header className="community-flow-header"><button className="community-back" onClick={() => onNavigate('neighbor-home')}><ArrowLeft size={17}/></button><div><h1>Cuéntanos qué necesitas</h1><p>Buscaremos negocios cercanos para ayudarte</p></div></header>
+    <form className="community-panel need-form" onSubmit={event => { event.preventDefault(); onNavigate('requests') }}>
+      <label className="community-field"><span>Título de la solicitud</span><input defaultValue="Cumpleaños para 15 personas"/></label>
+      <label className="community-field"><span>Descripción detallada</span><textarea defaultValue="Necesito pastel, bocaditos variados, vasos, platos, cucharas, decoración sencilla e invitaciones para un cumpleaños familiar." rows="4"/></label>
+      <label className="community-field"><span>Categoría</span><select defaultValue="Celebraciones"><option>Celebraciones</option><option>Alimentación</option><option>Hogar</option><option>Servicios</option></select></label>
+      <label className="community-field"><span>Presupuesto máximo ($)</span><input defaultValue="50,00"/></label>
+      <div className="community-field-row"><label className="community-field"><span>Ubicación</span><input defaultValue="Barrio Central, Quito"/></label><label className="community-field"><span>Fecha requerida</span><input defaultValue="20 de diciembre de 2026"/></label></div>
+      <label className="community-field"><span>Cantidad / personas</span><input defaultValue="15 personas"/></label>
+      <fieldset className="receipt-options"><legend>Modalidad de recepción</legend><label><input type="radio" name="receipt" defaultChecked/> Retiro acordado</label><label><input type="radio" name="receipt"/> Entrega a domicilio</label></fieldset>
+      <div className="community-field"><span>Imágenes de referencia (opcional)</span><button className="reference-upload" type="button"><ImagePlus size={19}/> Adjuntar foto de referencia</button></div>
+      <label className="community-field"><span>Observaciones</span><textarea placeholder="Agrega detalles para los negocios del sector" rows="3"/></label>
+      <div className="editor-actions"><button type="button" className="community-cta secondary" onClick={() => onNavigate('neighbor-home')}>Cancelar</button><Cta onClick={() => onNavigate('requests')} icon={Send}>Publicar solicitud</Cta></div>
+    </form>
+  </div>
+}
+function Requests({ onNavigate }) {
+  const steps = [['Solicitud publicada','Registrada en Barrio Central'],['Necesidad analizada','6 productos requeridos identificados automáticamente'],['Negocios compatibles encontrados','3 establecimientos del sector seleccionados'],['Propuesta en preparación','Aportaciones coordinadas dentro de tu presupuesto'],['Propuesta disponible','Lista para tu revisión y confirmación']]
+  return <div className="community-page requests-page">
+    <Heading eyebrow="BARRIO CENTRAL, QUITO" title="Seguimiento de solicitud" text="Tu solicitud y las propuestas del sector." action={<Badge tone="answered">Propuesta disponible</Badge>}/>
+    <section className="community-panel request-overview"><Badge tone="answered">Propuesta disponible</Badge><h2>Cumpleaños para 15 personas</h2><p>Pastel, bocaditos, vasos, platos, cucharas, decoración e invitaciones.</p><div className="request-meta"><span>Presupuesto: $50,00</span><span>Fecha: 20 dic 2026</span><span>Sector: Barrio Central</span></div></section>
+    <div className="request-progress-grid"><section className="community-panel progress-panel"><h2>Progreso inteligente de tu solicitud</h2>{steps.map(step=><div className="request-step completed" key={step[0]}><span className="step-check"><Check size={14}/></span><span><strong>{step[0]}</strong><small>{step[1]}</small></span></div>)}</section>
+      <section className="community-panel compatible-establishments"><div className="panel-heading"><h2>Establecimientos encontrados (3)</h2></div>{[['Dulces de Ana','Pastel y bocaditos','$25'],['Bazar Central','Vasos, platos y cucharas','$10'],['Papelería Creativa','Decoración e invitaciones','$15']].map(([name,offer,price])=><div className="establishment-row" key={name}><span><strong>{name}</strong><small>{offer}</small></span><b>{price}</b></div>)}<div className="proposal-total"><span>Total de la propuesta</span><strong>$50,00</strong></div><Cta onClick={() => onNavigate('proposal-detail')}>Ver propuesta recibida</Cta></section>
+    </div>
+  </div>
+}
+function ProposalDetail({ onNavigate }) {
+  const shops = [['Dulces de Ana','$25','Pastel y bocaditos','4,9','36'],['Bazar Central','$10','Vasos, platos y cucharas','4,8','29'],['Papelería Creativa','$15','Decoración e invitaciones','4,9','41']]
+  return <div className="community-page proposal-detail-page">
+    <Heading eyebrow="BARRIO CENTRAL, QUITO" title="Tu propuesta colaborativa" text="Cumpleaños para 15 personas · 3 negocios participantes" action={<Badge tone="answered">Propuesta disponible</Badge>}/>
+    <section className="community-panel proposal-shops">{shops.map(([name,price,items,rating,count],index)=><div className="proposal-shop-row" key={name}>{index === 0 ? <img className="shop-photo" src={photoAssets.ana.src} alt={photoAssets.ana.alt}/> : <span className={"shop-initial shop-"+index} aria-hidden="true">{name[0]}</span>}<span className="proposal-shop-copy"><strong>{name}</strong><small>{items}</small><small><Star size={13} fill="currentColor"/> {rating} ({count} valoraciones)</small></span><b>{price}</b></div>)}</section>
+    <section className="community-panel proposal-total-panel"><div><span>Subtotal</span><strong>$50,00</strong></div><div><span>Total de la propuesta</span><strong>$50,00</strong></div><Badge tone="green"><Check size={13}/> Dentro de tu presupuesto ($50,00)</Badge><p>Fecha acordada: 20 de diciembre de 2026 · Modalidad de recepción: Retiro acordado</p><div className="proposal-actions"><Cta onClick={() => onNavigate('rewards')} icon={Check}>Confirmar pedido</Cta><button onClick={() => onNavigate('requests')}>Rechazar propuesta</button></div></section>
+    <section className="community-panel confirmation-card"><span className="confirmation-check"><Check size={20}/></span><h2>¡Tu pedido ha sido confirmado!</h2><p>Los tres establecimientos han recibido tu confirmación para el 20 de diciembre de 2026.</p><strong>Código de pedido AC-00025</strong><button className="community-text-button" onClick={() => onNavigate('rewards')}>Ver mis beneficios <ArrowRight size={14}/></button><button className="community-text-button" onClick={() => onNavigate('neighbor-home')}>Cerrar</button></section>
+  </div>
+}
+function Rewards({ onNavigate }) {
+  return <div className="community-page rewards-page">
+    <Heading eyebrow="BARRIO CENTRAL" title="Mis beneficios" text="Acumula sellos digitales con cada compra completada en negocios de tu barrio."/>
+    <section className="community-panel stamp-balance"><div><div><h2>Sellos acumulados</h2><strong className="stamp-count">3 <small>de 5</small></strong></div><div className="stamp-row">{[1,2,3,4,5].map(stamp=><span className={stamp<=3?'filled':''} key={stamp}><Stamp size={19}/></span>)}</div></div><p>Te faltan 2 sellos para desbloquear tu recompensa.</p></section>
+    <section className="community-panel next-discount"><div className="reward-card-illustration"><Gift size={27}/></div><div><Badge tone="gold">RECOMPENSA</Badge><h2>Descuento en tu próxima compra</h2><p>Requiere 5 sellos acumulados</p><span className="stamps-insufficient">Sellos insuficientes</span></div><button disabled>Canjear</button></section>
+    <section className="community-panel stamp-history"><div className="panel-heading"><h2>Historial de sellos</h2></div>{[['Dulces de Ana','Compra completada'],['Bazar Central','Compra completada'],['Papelería Creativa','Compra completada']].map(([name,action])=><div className="stamp-history-row" key={name}><span className="stamp-check"><Check size={15}/></span><span><strong>{name}</strong><small>{action}</small></span><b>+1 sello</b></div>)}</section>
+    <section className="community-panel stamp-how"><h2>¿Cómo funcionan los sellos?</h2><p>Cada vez que completas un pedido con un microemprendimiento local en Acolite recibes un sello digital. Al reunir cinco sellos puedes canjear un descuento en tu siguiente compra.</p><button className="community-text-button" onClick={() => onNavigate('neighbor-home')}>Volver al inicio <ArrowRight size={14}/></button></section>
+  </div>
+}
+export default function CommunityScreens({ current, onNavigate }) {
+  const screens = { 'neighbor-home': NeighborHome, needs: Needs, requests: Requests, 'proposal-detail': ProposalDetail, rewards: Rewards }
+  const Screen = screens[current] || NeighborHome
+  return <Screen onNavigate={onNavigate}/>
+}

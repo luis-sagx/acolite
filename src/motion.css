@@ -1,0 +1,35 @@
+@keyframes page-content-enter {
+  from { opacity: 0; transform: translateY(12px); filter: blur(5px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.screen-entrepreneur > .entre-page > *,
+.screen-community > .community-page > * {
+  animation: page-content-enter 480ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.screen-entrepreneur > .entre-page > :nth-child(2),
+.screen-community > .community-page > :nth-child(2) { animation-delay: 55ms; }
+.screen-entrepreneur > .entre-page > :nth-child(3),
+.screen-community > .community-page > :nth-child(3) { animation-delay: 105ms; }
+.screen-entrepreneur > .entre-page > :nth-child(4),
+.screen-community > .community-page > :nth-child(4) { animation-delay: 155ms; }
+.screen-entrepreneur > .entre-page > :nth-child(5),
+.screen-community > .community-page > :nth-child(5) { animation-delay: 205ms; }
+.screen-entrepreneur > .entre-page > :nth-child(n+6),
+.screen-community > .community-page > :nth-child(n+6) { animation-delay: 255ms; }
+
+.screen-welcome > .welcome-brandbar,
+.screen-welcome > .welcome-layout,
+.screen-auth > .auth-layout {
+  animation: page-content-enter 480ms cubic-bezier(.16, 1, .3, 1) both;
+}
+.screen-welcome > .welcome-layout { animation-delay: 70ms; }
+
+@media(prefers-reduced-motion:reduce) {
+  .screen-entrepreneur > .entre-page > *,
+  .screen-community > .community-page > *,
+  .screen-welcome > .welcome-brandbar,
+  .screen-welcome > .welcome-layout,
+  .screen-auth > .auth-layout { animation: none; }
+}
