@@ -32,6 +32,9 @@
 .neighbor-card-foot{font-size:11px;color:#5f7067;}
 .neighbor-card>.community-badge,.small-community-card>.community-badge{font-size:10px;letter-spacing:.15px;padding:6px 10px;}
 .neighbor-activity-card{margin-top:14px;padding-top:14px;border-top:1px solid #e6e9e1;}
+.neighbor-birthday-activity{display:grid;grid-template-columns:minmax(112px,.72fr) minmax(0,1fr);align-items:center;gap:16px;}
+.neighbor-birthday-photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;}
+.neighbor-birthday-copy{min-width:0;}
 .neighbor-activity-card>h3{font:700 16px/1.3 var(--display);color:#2e484c;margin:11px 0 6px;}
 .neighbor-activity-card>p{font:400 13px/1.5 var(--body);color:#596b62;margin:0 0 10px;}
 .neighbor-activity-card>.community-badge{font-size:10px;padding:6px 10px;}
@@ -48,6 +51,8 @@
   .neighbor-activity-card .community-text-button{font-size:11px;}
 }
 @media(max-width:420px){
+  .neighbor-birthday-activity{grid-template-columns:1fr;gap:11px;}
+  .neighbor-birthday-photo{aspect-ratio:16/7;}
   .neighbor-card{padding:12px;}
   .neighbor-card h3{font-size:14px;}
   .neighbor-card p{font-size:11px;}
@@ -212,3 +217,37 @@
 .community-view .neighbor-hero .community-badge{color:var(--terracotta);background:var(--terracotta-soft);}
 .community-view .community-bottom-callout{background:linear-gradient(110deg,#e8eee6 0%,#f7f0e2 100%);}
 .community-view .community-bottom-callout .callout-mark{background:var(--terracotta-soft);color:var(--terracotta);}
+
+/* Neighbor surfaces: warm imagery, ink hierarchy, and clear status colors. */
+.community-view .community-page{color:var(--navy);}
+.community-view .community-page h1,.community-view .community-page h2,.community-view .community-page h3{color:var(--navy);}
+.community-view .community-cta{background:var(--navy);color:var(--white);}
+.community-view .community-cta:hover{background:#25465c;}
+.community-view .community-cta.secondary{background:var(--sage);color:var(--white);border-color:var(--sage);}
+.community-view .community-cta.secondary:hover{background:var(--deep-sage);}
+.community-view .community-text-button{color:var(--deep-sage);}
+.community-view .community-badge{background:var(--pale);color:var(--deep-sage);}
+.community-view .community-badge.soft{background:#eef0ed;color:#59645f;}
+.community-view .community-badge.gold{background:var(--honey-soft);color:var(--star-ink);}
+.community-view .community-badge.green,.community-view .community-badge.answered{background:var(--pale);color:var(--deep-sage);}
+.community-view .community-badge.pending{background:var(--terracotta-soft);color:var(--honey-ink);}
+.community-view .community-badge.hero-badge{background:var(--white);color:var(--deep-sage);}
+.community-view .neighbor-hero{background:linear-gradient(112deg,var(--surface-cream) 0%,var(--surface-warm) 48%,var(--pale) 100%);}
+.community-view .neighbor-hero .community-badge{background:var(--terracotta-soft);color:var(--terracotta-ink);}
+.community-view .hero-sun{background:var(--honey);color:var(--navy);box-shadow:inset 0 0 0 12px #f1d28e;}
+.community-view .hero-house:before,.community-view .hero-house b{background:var(--sage);}
+.community-view .hero-house{background:#d78362;}
+.community-view .hero-flower{color:var(--terracotta-ink);}
+.community-view .community-panel,.community-view .neighbor-card,.community-view .reward-card{background:var(--white);border-color:var(--line);}
+.community-view .neighbor-card-icon{background:var(--pale);color:var(--deep-sage);}
+.community-view .community-bottom-callout{background:linear-gradient(110deg,var(--surface-warm) 0%,var(--pale) 100%);border-color:#ead9cb;}
+.community-view .community-bottom-callout .callout-mark{background:var(--terracotta-soft);color:var(--terracotta-ink);}
+.community-view .community-step>span{background:var(--pale);color:var(--deep-sage);}
+.community-view .community-step>i{background:var(--sage);box-shadow:0 0 0 4px var(--pale);}
+.community-view .proposal-shops{background:linear-gradient(145deg,var(--white),var(--surface-cream));}
+.community-view .shop-rating svg{color:var(--star-gold);}
+.community-view .shop-rating b{color:var(--navy);}
+.community-view .confirmation-card{background:linear-gradient(135deg,var(--pale),var(--surface-cream) 72%);}
+.community-view .reward-card-illustration,.community-view .reward-sun{color:var(--honey-ink);}
+.community-view .neighbor-mobile-nav{background:var(--white);border-top-color:var(--line);}
+.community-view .neighbor-mobile-nav button.selected{color:var(--deep-sage);}

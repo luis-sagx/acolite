@@ -7,7 +7,7 @@ import './motion.css'
 import { photoAssets } from './photoAssets'
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, Bell, BookOpen, BriefcaseBusiness,
-  Check, ClipboardList, Eye, EyeOff, Handshake, Heart, Home, Leaf, LockKeyhole,
+  Check, ClipboardList, Eye, EyeOff, Heart, Home, Leaf, LockKeyhole,
   Award, FileText, Layers, LogOut, Mail, MapPin, ShieldCheck, Sparkles,
   Store, UserRound, Users,
 } from 'lucide-react'
@@ -33,7 +33,8 @@ const flows = [
 ]
 
 function Brand({ compact = false }) {
-  return <div className={`brand ${compact ? 'brand-compact' : ''}`}><span className="brand-mark"><Handshake size={19} strokeWidth={1.75} /></span><span>Acolite</span></div>
+  const logo = compact ? '/isotipo-transparente.png' : '/logotipo-transparente.png'
+  return <div className={`brand ${compact ? 'brand-compact' : ''}`}><img className={compact ? 'brand-logo brand-isotype' : 'brand-logo brand-wordmark'} src={logo} alt="Acolite" /></div>
 }
 
 const entrepreneurNavigation = [
@@ -72,7 +73,7 @@ function ProductHeader({ role }) {
   const maker = role === 'entrepreneur'
   const profile = maker ? photoAssets.ana : photoAssets.daniel
   return <header className="product-header">
-      <div className="mobile-brand"><Brand compact /></div>
+      <div className="mobile-brand"><Brand /></div>
       <div className="header-context"><span>{maker ? 'Tu negocio en La Floresta' : 'Tu comunidad en La Floresta'}</span></div>
       <div className="header-actions"><button className="header-icon" aria-label="Notificaciones"><Bell size={20}/><i/></button><button className="header-profile" aria-label={`Perfil de ${maker ? 'Ana Martínez' : 'Daniel'}`}><img src={profile.src} alt="" /></button></div>
     </header>
@@ -92,7 +93,7 @@ function FeatureCard({ icon: Icon, title, text, tint = '' }) {
 
 function Welcome({ onNavigate }) {
   return <>
-    <header className="welcome-brandbar"><div className="welcome-brand"><Brand compact/><span>Conectamos necesidades, impulsamos negocios locales</span></div><button className="welcome-login" onClick={() => onNavigate('login')}>Iniciar sesión <ArrowRight size={16}/></button></header>
+    <header className="welcome-brandbar"><div className="welcome-brand"><Brand/><span>Conectamos necesidades, impulsamos negocios locales</span></div><button className="welcome-login" onClick={() => onNavigate('login')}>Iniciar sesión <ArrowRight size={16}/></button></header>
     <div className="welcome-layout">
     <section className="welcome-copy">
       <div className="welcome-location">COMERCIO VECINAL EN QUITO</div>
@@ -100,8 +101,8 @@ function Welcome({ onNavigate }) {
       <p className="lead">Publica lo que necesitas en tu sector o haz crecer tu emprendimiento respondiendo a pedidos reales de vecinos cercanos.</p>
       <h2 className="welcome-role-heading">¿Cómo deseas ingresar?</h2>
       <div className="welcome-role-list">
-        <button className="welcome-role-card" onClick={() => onNavigate('signup', 'maker')}><span className="role-icon"><Store size={21}/></span><span><strong>Soy emprendedor</strong><small>Recibe oportunidades de venta, colabora con otros locales y gestiona tus pedidos.</small></span><ArrowRight size={18}/></button>
-        <button className="welcome-role-card" onClick={() => onNavigate('signup', 'neighbor')}><span className="role-icon"><Users size={21}/></span><span><strong>Soy vecino</strong><small>Publica una necesidad, recibe propuestas a tu medida y acumula sellos de beneficio.</small></span><ArrowRight size={18}/></button>
+        <button className="welcome-role-card" onClick={() => onNavigate('signup', 'maker')}><span className="role-visual"><img src={photoAssets.ana.src} alt=""/><span className="role-icon"><Store size={16}/></span></span><span><strong>Soy emprendedor</strong><small>Recibe oportunidades de venta, colabora con otros locales y gestiona tus pedidos.</small></span><ArrowRight size={18}/></button>
+        <button className="welcome-role-card" onClick={() => onNavigate('signup', 'neighbor')}><span className="role-visual"><img src={photoAssets.daniel.src} alt=""/><span className="role-icon"><Users size={16}/></span></span><span><strong>Soy vecino</strong><small>Publica una necesidad, recibe propuestas a tu medida y acumula sellos de beneficio.</small></span><ArrowRight size={18}/></button>
       </div>
       <div className="welcome-demo"><span>Acceso rápido de demostración</span><button onClick={() => onNavigate('dashboard')}>Ana</button><button onClick={() => onNavigate('neighbor-home')}>Daniel</button></div>
     </section>

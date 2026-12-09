@@ -471,3 +471,28 @@
   .maker-view .entre-page .commercial-summary-grid>div{padding:10px 12px;}
   .maker-view .entre-page .commercial-summary-grid blockquote{margin-top:9px;padding:13px 14px;}
 }
+
+/* Maker surfaces: petrol for available states, warm peach for preparation. */
+.maker-view .entre-page{color:var(--navy);}
+.maker-view .entre-page h1,.maker-view .entre-page h2,.maker-view .entre-page h3{color:var(--navy);}
+.maker-view .entre-button.primary{background:var(--navy);color:var(--white);}
+.maker-view .entre-button.primary:hover{background:#25465c;}
+.maker-view .entre-button.outline{border-color:var(--sage);background:var(--sage);color:var(--white);}
+.maker-view .entre-button.outline:hover{background:var(--deep-sage);}
+.maker-view .entre-button.quiet,.maker-view .text-action,.maker-view .row-action{color:var(--deep-sage);}
+.maker-view .entre-pill.available,.maker-view .entre-pill.ready{background:var(--pale);color:var(--deep-sage);}
+.maker-view .entre-pill.available i,.maker-view .entre-pill.ready i{background:var(--sage);}
+.maker-view .entre-pill.preparing,.maker-view .entre-pill.deadline{background:var(--terracotta-soft);color:var(--honey-ink);}
+.maker-view .entre-pill.preparing i{background:var(--honey-ink);}
+.maker-view .entre-pill.muted{background:#eceeeb;color:#59645f;}
+.maker-view .stat-icon.mint{background:var(--pale);color:var(--deep-sage);}
+.maker-view .stat-icon.peach{background:var(--terracotta-soft);color:var(--terracotta-ink);}
+.maker-view .stat-icon.gold{background:var(--honey-soft);color:var(--star-gold);}
+.maker-view .rating-stat .score-star,.maker-view .review-rating svg{color:var(--star-gold);}
+.maker-view .welcome-maker{background:radial-gradient(ellipse at 88% 18%,#d9664b35 0%,transparent 31%),linear-gradient(108deg,#19344a 0%,#1d5557 58%,#287a70 100%);}
+.maker-view .featured-opportunity,.maker-view .opportunity-request-content{background:linear-gradient(120deg,var(--surface-warm) 0%,var(--surface-cream) 48%,var(--pale) 100%);border-color:#e7ded0;}
+.maker-view .entre-page .featured-opportunity .entre-pill.available,.maker-view .entre-page .opportunity-request-content .entre-pill.available{background:var(--pale);color:var(--deep-sage);}
+.maker-view .commercial-summary-grid blockquote{background:linear-gradient(125deg,var(--surface-warm),var(--surface-cream));border-color:#e8d6c6;}
+.maker-view .product-photo-card{border-color:var(--line);background:var(--white);}
+.maker-view .catalog-tabs button.selected,.maker-view .opportunity-tabs button.selected{border-bottom-color:var(--sage);color:var(--deep-sage);}
+.maker-view .order-filters button.selected{background:var(--pale);color:var(--deep-sage);}

@@ -16,7 +16,7 @@
 .welcome-role-card {
   display: grid;
   min-height: 110px;
-  grid-template-columns: 42px minmax(0,1fr) 20px;
+  grid-template-columns: 56px minmax(0,1fr) 20px;
   align-items: center;
   gap: 13px;
   padding: 18px;
@@ -28,6 +28,9 @@
   cursor: pointer;
 }
 .welcome-role-card:hover { border-color: #648575; background: #f9fbf7; }
+.welcome-role-card .role-visual { position: relative; display: block; width: 56px; height: 56px; }
+.welcome-role-card .role-visual > img { display: block; width: 100%; height: 100%; border-radius: 12px; object-fit: cover; }
+.welcome-role-card .role-visual .role-icon { position: absolute; right: -5px; bottom: -5px; width: 25px; height: 25px; border: 2px solid #fffefa; border-radius: 8px; background: #287a70; color: #fffefa; }
 .welcome-role-card > span:nth-child(2) { display: grid; gap: 5px; }
 .welcome-role-card strong { font: 700 16px var(--display); }
 .welcome-role-card small { color: #64746c; font: 400 13px/1.45 var(--body); }
@@ -346,9 +349,109 @@
 }
 
 @media (max-width: 360px) {
-  .welcome-role-card { grid-template-columns: 34px minmax(0,1fr) 16px; gap: 8px; padding: 11px; }
+  .welcome-role-card { grid-template-columns: 50px minmax(0,1fr) 16px; gap: 9px; padding: 11px; }
+  .welcome-role-card .role-visual { width: 50px; height: 50px; }
   .welcome-role-card small { font-size: 11px; }
   .entre-page,.community-page { padding-inline: 12px; }
   .entre-heading h1,.community-heading h1 { font-size: 22px; }
   .category-shortcuts button { font-size: 10px; }
+}
+
+@media (min-width: 801px) {
+  .welcome-layout { max-width: 1152px; }
+  .welcome-copy { max-width: none; }
+  .welcome-role-card { min-height: 132px; }
+  .welcome-role-card .role-visual { width: 76px; height: 76px; }
+}
+
+@media (min-width: 1024px) {
+  .welcome-copy {
+    display: grid;
+    min-height: clamp(500px, calc(100svh - 210px), 760px);
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+    grid-template-areas:
+      "location role-heading"
+      "title roles"
+      "lead roles"
+      ". demo";
+    grid-template-rows: auto auto auto auto;
+    align-content: center;
+    align-items: center;
+    column-gap: clamp(36px, 5vw, 76px);
+    row-gap: 12px;
+  }
+  .welcome-location { grid-area: location; margin: 0; }
+  .welcome-copy h1 { grid-area: title; font-size: clamp(48px, 5vw, 68px); }
+  .welcome-copy .lead { grid-area: lead; max-width: 42ch; margin: 4px 0 0; font-size: 18px; }
+  .welcome-role-heading { grid-area: role-heading; align-self: end; margin: 0 0 2px; font-size: 24px; }
+  .welcome-role-list { grid-area: roles; grid-template-columns: 1fr; gap: 14px; }
+  .welcome-role-card {
+    min-height: 154px;
+    grid-template-columns: 96px minmax(0,1fr) 24px;
+    gap: 20px;
+    padding: 22px 24px;
+    border-radius: 12px;
+  }
+  .welcome-role-card .role-visual { width: 96px; height: 96px; }
+  .welcome-role-card .role-visual > img { border-radius: 14px; }
+  .welcome-role-card .role-visual .role-icon { right: -7px; bottom: -7px; width: 32px; height: 32px; }
+  .welcome-role-card strong { font-size: 18px; }
+  .welcome-role-card small { font-size: 15px; line-height: 1.5; }
+  .welcome-demo { grid-area: demo; margin-top: 6px; }
+}
+
+/* Late shared overrides use the same semantic roles as the screen styles. */
+.selected-role{border-color:#d8e5dc;background:var(--pale);}
+.selected-role small{color:#465f55;}
+.selected-role strong{color:var(--navy);}
+.selected-role button{color:var(--deep-sage);}
+.selected-role button.selected{color:var(--white);background:var(--navy);}
+.terms-check input,.remember-session input,.receipt-options input{accent-color:var(--sage);}
+.login-role-entry button{color:var(--deep-sage);}
+.business-section h2{color:var(--navy);}
+.business-photo,.business-location{border-color:#c7dacf;color:var(--deep-sage);background:#f5f8f3;}
+.business-photo strong{color:var(--navy);}
+.catalog-tabs button.selected,.opportunity-tabs button.selected{border-bottom-color:var(--sage);color:var(--deep-sage);}
+.product-kind button{border-color:#d4e1d8;color:var(--deep-sage);background:var(--white);}
+.product-kind button.selected{color:var(--white);border-color:var(--navy);background:var(--navy);}
+.step-check,.stamp-check{background:var(--sage);}
+.shop-initial{color:var(--deep-sage);background:var(--pale);}
+.shop-1{background:var(--terracotta-soft);color:var(--terracotta-ink);}
+.shop-2{background:#e7eaf0;color:#46576b;}
+.proposal-shop-copy small:nth-child(3){color:var(--star-ink);}
+.proposal-shop-copy small:nth-child(3) svg{color:var(--star-gold);}
+.proposal-total-panel .proposal-actions>button:last-child{color:var(--deep-sage);}
+
+/* Coin-like progress tokens keep the existing digital-stamp meaning. */
+.community-view .stamp-row { gap: 10px; }
+.community-view .stamp-row span {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  border: 1px solid #c8a250;
+  color: #765619;
+  background: linear-gradient(145deg, #f7e8bd 0%, #e8c66f 58%, #f5df9e 100%);
+  box-shadow: inset 0 0 0 3px #fff7e2, inset 0 0 0 4px #c8a250, 0 2px 5px rgb(88 66 24 / 16%);
+}
+.community-view .stamp-row span::before {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgb(118 86 25 / 46%);
+  border-radius: 50%;
+  content: '';
+}
+.community-view .stamp-row span svg { position: relative; z-index: 1; }
+.community-view .stamp-row span:not(.filled) {
+  border-color: #cdd3cc;
+  color: #89968c;
+  background: linear-gradient(145deg, #f4f5f0, #e6eae2);
+  box-shadow: inset 0 0 0 3px #fbfcf8, inset 0 0 0 4px #cdd3cc, 0 1px 3px rgb(39 57 46 / 8%);
+}
+.community-view .stamp-row span:not(.filled)::before { border-color: rgb(112 128 117 / 38%); }
+
+@media (max-width: 420px) {
+  .community-view .stamp-row { gap: 6px; }
+  .community-view .stamp-row span { width: 40px; height: 40px; flex-basis: 40px; }
+  .community-view .stamp-row span::before { inset: 5px; }
 }

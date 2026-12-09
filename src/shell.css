@@ -145,6 +145,11 @@
 .welcome-brand { display: flex; align-items: center; gap: 18px; }
 .welcome-brand .brand { gap: 10px; font-size: 23px; }
 .welcome-brand .brand-mark { width: 40px; height: 40px; border-radius: 7px; color: white; background: #1c3247; }
+.brand-logo { display: block; flex: none; object-fit: contain; }
+.brand-isotype { width: 40px; height: 40px; }
+.brand-compact .brand-isotype { width: 32px; height: 32px; }
+.brand-wordmark { width: 150px; height: 50px; }
+.mobile-brand .brand-wordmark { width: 126px; height: 42px; }
 .welcome-brand > span { padding-left: 18px; border-left: 1px solid #dce2d9; color: #65766d; font: 400 13px var(--body); }
 .welcome-login {
   display: inline-flex;
@@ -238,6 +243,7 @@
   .welcome-brand { gap: 0; }
   .welcome-brand .brand { gap: 0; font-size: 20px; }
   .welcome-brand .brand-mark { display: none; }
+  .welcome-brand .brand-wordmark { width: 120px; height: 40px; }
   .welcome-brand > span,
   .welcome-login { display: none; }
 }
@@ -253,3 +259,16 @@
   .product-mobile-nav button,
   .welcome-login { transition: none; }
 }
+
+/* Keep role navigation aligned with the shared Mercado cálido tokens. */
+.product-sidebar{background:var(--white);border-right-color:var(--line);}
+.sidebar-brand{border-bottom-color:var(--line);color:var(--navy);}
+.sidebar-brand .brand-mark{background:var(--navy);}
+.product-side-links button.active{border-left-color:var(--sage);color:var(--deep-sage);background:var(--pale);}
+.product-side-links button:hover,.sidebar-bottom button:hover{color:var(--navy);background:var(--surface-sage);}
+.sidebar-bottom{border-top-color:var(--line);}
+.sidebar-bottom .switch-role{color:var(--deep-sage);}
+.product-header{border-bottom-color:var(--line);color:var(--navy);background:var(--white);}
+.product-mobile-nav{background:var(--white);border-top-color:var(--line);}
+.product-mobile-nav button.active{color:var(--deep-sage);}
+.product-mobile-nav button.active::before{background:var(--sage);}

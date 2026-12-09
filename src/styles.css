@@ -80,3 +80,40 @@
 
 /* Editorial display type is consistent across all 17 prototype flows. */
 main.screen :is(h1,h2,h3){font-family:var(--editorial);}
+
+/* Mercado cálido: shared surface and foreground roles for every prototype flow. */
+:root{
+  --navy:#19344a;
+  --paper:#faf6ee;
+  --sage:#287a70;
+  --deep-sage:#1e625b;
+  --pale:#e5f0e9;
+  --muted:#596b64;
+  --line:#e2e6de;
+  --white:#fffefa;
+  --terracotta:#d9664b;
+  --terracotta-soft:#f8e6d8;
+  --terracotta-ink:#a8432d;
+  --honey:#e5a832;
+  --honey-soft:#f8edd8;
+  --honey-ink:#80590b;
+  --star-gold:#8a5b08;
+  --star-gold-soft:#f8edd8;
+  --star-ink:#654c1b;
+  --surface-sage:#e5f0e9;
+  --surface-cream:#faf6ee;
+  --surface-warm:#f8e6d8;
+  --shadow:0 18px 44px rgba(25,52,74,.12);
+}
+body{background:var(--paper);color:var(--navy)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:var(--sage);}
+::selection{background:var(--terracotta-soft);color:var(--navy);}
+.button-primary{background:var(--navy);}
+.button-primary:hover{background:#25465c;}
+.button-quiet{color:var(--deep-sage);}
+.feature-icon{background:var(--pale);color:var(--deep-sage);}
+.feature-card:nth-child(2) .feature-icon{background:var(--honey-soft);color:var(--honey-ink);}
+.feature-card:nth-child(3) .feature-icon{background:var(--terracotta-soft);color:var(--terracotta-ink);}
+.auth-view .auth-aside{background:linear-gradient(135deg,var(--navy) 0%,#1d4c54 58%,var(--sage) 100%);}
+.auth-view .auth-aside h2 em{color:#f3d58d;}
+.auth-view .aside-flower{color:#f3d58d;}
