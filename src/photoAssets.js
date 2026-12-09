@@ -20,6 +20,26 @@ export const photoAssets = {
     alt: 'Macarons artesanales de colores suaves',
     source: 'https://unsplash.com/photos/macarons-on-table-WbZesfqwR-A',
   },
+  decoratedCookies: {
+    src: 'https://images.unsplash.com/photo-1778179102020-7c067b065495?auto=format&fit=crop&w=900&q=85',
+    alt: 'Galletas decoradas con un relieve artesanal',
+    source: 'https://unsplash.com/photos/stack-of-square-biscuits-with-textured-pattern-XCAZXe1Hd-8',
+  },
+  seasonalTart: {
+    src: 'https://images.unsplash.com/photo-1746003262617-6034c98b90d0?auto=format&fit=crop&w=900&q=85',
+    alt: 'Tarta de temporada cubierta con frutas frescas',
+    source: 'https://unsplash.com/photos/a-delicious-fruit-tart-9dhZETPJzbE',
+  },
+  pastriesTray: {
+    src: 'https://images.unsplash.com/photo-1790123787069-f92504f555ff?auto=format&fit=crop&w=900&q=85',
+    alt: 'Bandeja de pasteles y bocaditos para compartir',
+    source: 'https://unsplash.com/photos/pastries-on-white-tray-breakfast-kvbkaMDC2oA',
+  },
+  cupcakeBox: {
+    src: 'https://images.unsplash.com/photo-1692455731614-be163d27834b?auto=format&fit=crop&w=900&q=85',
+    alt: 'Caja de cupcakes con cobertura decorada',
+    source: 'https://unsplash.com/photos/a-close-up-of-a-box-of-cupcakes-F0sMiriDErk',
+  },
   ana: {
     src: 'https://images.unsplash.com/photo-1767396857504-99375ab21c1a?auto=format&fit=crop&w=160&q=80',
     alt: 'Ana, emprendedora de Dulces de Ana',

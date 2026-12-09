@@ -104,6 +104,11 @@
   color: #1c3247;
   background: #fffefa;
 }
+
+@media (min-width: 801px) {
+  .product-header { display: none; }
+}
+
 .mobile-brand { display: none; }
 .header-context { display: flex; flex-direction: column; gap: 2px; }
 .header-context strong { font: 700 14px var(--display); }
@@ -222,7 +227,7 @@
     border: 0;
     color: #53626c;
     background: transparent;
-    font: 500 11px var(--body);
+    font: 500 14px var(--body);
     cursor: pointer;
   }
   .product-mobile-nav button.active { color: #486a59; font-weight: 700; }

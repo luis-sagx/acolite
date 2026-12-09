@@ -146,7 +146,8 @@ export default function App() {
   }
   const makerView = ['dashboard', 'catalog', 'product', 'opportunities', 'opportunity-detail', 'proposals', 'offer', 'orders'].includes(current)
   const communityView = ['neighbor-home', 'needs', 'requests', 'proposal-detail', 'rewards'].includes(current)
-  const appShellClass = `app-shell ${makerView ? 'maker-view' : ''} ${communityView ? 'community-view' : ''}`
+  const authView = ['login', 'signup', 'microbusiness'].includes(current)
+  const appShellClass = `app-shell ${makerView ? 'maker-view' : ''} ${communityView ? 'community-view' : ''} ${authView ? 'auth-view' : ''}`
   const productRole = makerView ? 'entrepreneur' : 'neighbor'
   const productView = makerView || communityView
   return <div className={appShellClass}>
