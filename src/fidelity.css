@@ -422,6 +422,12 @@
 .proposal-shop-copy small:nth-child(3) svg{color:var(--star-gold);}
 .proposal-total-panel .proposal-actions>button:last-child{color:var(--deep-sage);}
 
+/* The entry flow gets one welcoming violet surface; selection cards stay quiet. */
+.screen-welcome .welcome-location{color:var(--brand-gold-ink);}
+.screen-welcome .welcome-role-heading{color:var(--navy);}
+.welcome-role-card:hover{background:linear-gradient(115deg,#f3edfb 0%,#fffdfa 82%);border-color:#cbb9e6;}
+.auth-view .selected-role{background:linear-gradient(115deg,var(--brand-violet-soft),#fffdfa 90%);border-color:#ddd1ee;}
+
 /* Coin-like progress tokens keep the existing digital-stamp meaning. */
 .community-view .stamp-row { gap: 10px; }
 .community-view .stamp-row span {

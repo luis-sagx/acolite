@@ -84,13 +84,13 @@ main.screen :is(h1,h2,h3){font-family:var(--editorial);}
 /* Mercado cálido: shared surface and foreground roles for every prototype flow. */
 :root{
   --navy:#392957;
-  --paper:#fbfaf7;
+  --paper:#fffdfa;
   --sage:var(--brand-violet);
   --deep-sage:var(--brand-violet-deep);
   --pale:var(--brand-violet-wash);
   --muted:#625d69;
   --line:#e7e1ec;
-  --white:#fffefa;
+  --white:#ffffff;
   --terracotta:#d9664b;
   --terracotta-soft:#f8e6d8;
   --terracotta-ink:#a8432d;
@@ -138,8 +138,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .mobile-nav button.selected{color:var(--brand-violet);}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:var(--brand-violet);}
 ::selection{background:var(--brand-violet-soft);color:var(--brand-violet-ink);}
-/* Final shared palette roles for headings, actions, and metrics. */
-#root main.screen :is(h1,h2,h3){color:var(--brand-violet-deep);}
+/* Keep typography grounded while color marks the actions and focal moments. */
+#root main.screen :is(h1,h2,h3){color:var(--navy);}
 #root main.screen.screen-auth .auth-aside h2{color:#fffefa;}
 #root main.screen :is(.button-primary,.form-submit){background:var(--brand-violet);color:var(--white);}
 #root main.screen :is(.button-primary,.form-submit):hover{background:#6543a8;}
