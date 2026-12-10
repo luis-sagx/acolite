@@ -464,3 +464,8 @@
 
 .catalog-tabs button.selected,.opportunity-tabs button.selected{border-bottom-color:var(--brand-violet);color:var(--brand-violet-deep);}
 .product-kind button.selected{border-color:var(--brand-violet);background:var(--brand-violet);color:var(--white);}
+
+/* Give the entry choices a clearer violet lift without tinting form fields. */
+.screen-welcome .sun-disc{background:linear-gradient(145deg,#ded4ff 0%,#f1edff 72%);box-shadow:0 16px 38px rgba(91,66,243,.12);}
+.welcome-role-card:hover{background:var(--brand-violet-gradient-soft);border-color:#a994ec;box-shadow:0 10px 24px rgba(91,66,243,.14);}
+.auth-view .selected-role{background:var(--brand-violet-gradient-soft);border-color:#c8b9f2;}

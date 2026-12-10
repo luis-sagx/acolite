@@ -84,7 +84,7 @@ main.screen :is(h1,h2,h3){font-family:var(--editorial);}
 /* Mercado cálido: shared surface and foreground roles for every prototype flow. */
 :root{
   --navy:#392957;
-  --paper:#fffdfa;
+  --paper:#f4f2fc;
   --sage:var(--brand-violet);
   --deep-sage:var(--brand-violet-deep);
   --pale:var(--brand-violet-wash);
@@ -121,6 +121,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 /* Project-wide palette: deep violet titles, brighter violet actions, warm gold accents. */
 :root{
   --brand-violet:#7652bf;
+  --brand-violet-strong:#5b42f3;
+  --brand-violet-strong-hover:#462fd6;
+  --brand-violet-gradient:linear-gradient(110deg,#5b42f3 0%,#704ce6 100%);
+  --brand-violet-gradient-soft:linear-gradient(135deg,#e9e4ff 0%,#f4f2fc 100%);
   --brand-violet-deep:#392957;
   --brand-violet-soft:#f0eafa;
   --brand-violet-wash:#f8f5fc;

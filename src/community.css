@@ -318,3 +318,21 @@
 .community-view .confirmation-card{background:radial-gradient(ellipse at 92% 8%,#e0aa2b2c 0%,transparent 28%),linear-gradient(135deg,#eee6f8 0%,#f5effb 52%,#fffdfa 100%);border-color:#ddd1ee;}
 .community-view .review-invite{background:linear-gradient(115deg,#fbf1d6 0%,#fffdfa 100%);border-color:#ead9a9;}
 .community-view .stamp-balance{background:linear-gradient(120deg,#eee6f8 0%,#f7f2fb 62%,#fffdfa 100%);border-color:#ddd1ee;}
+
+/* Let each neighbor route open with one vivid surface, keeping its work areas calm. */
+.community-view .community-heading{padding:19px 23px;border-radius:17px;background:var(--brand-violet-gradient);box-shadow:0 14px 28px rgba(91,66,243,.18);}
+.community-view .community-heading h1{color:var(--white);}
+.community-view .community-heading p,.community-view .community-heading .community-eyebrow{color:#f3efff;}
+.community-view .community-heading .community-icon-action{border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.14);color:var(--white);}
+.community-view .community-heading .community-badge{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.16);color:var(--white);}
+.community-view .confirmation-card{background:radial-gradient(ellipse at 90% 8%,#f5b72745 0%,transparent 25%),var(--brand-violet-gradient);border:0;box-shadow:0 16px 34px rgba(72,49,185,.2);}
+.community-view .confirmation-card h2,.community-view .confirmation-card>p,.community-view .confirmation-card>strong{color:var(--white);}
+.community-view .confirmation-card .review-invite{background:linear-gradient(115deg,#fff7df,#ffffff);border-color:#f2dfaa;}
+.community-view .confirmation-card .review-invite>span{color:#392957;}
+.community-view .confirmation-card .review-invite>small{color:#554b68;}
+.community-view .review-saved-note{color:#fff4d1;}
+.community-view .review-saved-note .community-text-button{color:var(--white);}
+.community-view .stamp-balance{background:radial-gradient(ellipse at 88% 10%,#f5b72742 0%,transparent 27%),var(--brand-violet-gradient);border:0;box-shadow:0 15px 30px rgba(72,49,185,.18);}
+.community-view .stamp-balance h2,.community-view .stamp-balance>p{color:#f3efff;}
+.community-view .stamp-balance .stamp-count{color:#ffe08a;}
+@media(max-width:520px){.community-view .community-heading{padding:16px;border-radius:15px;}}
