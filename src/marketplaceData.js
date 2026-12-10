@@ -80,10 +80,16 @@ export const marketplaceOrders = [
       { name: 'Pastel personalizado', detail: '1 unidad', amount: '$15,00' },
       { name: 'Bocaditos surtidos', detail: '30 unidades', amount: '$10,00' },
     ],
+    purchasedProducts: [
+      { name: 'Pastel personalizado', detail: '1 unidad', amount: '$15,00' },
+      { name: 'Bocaditos surtidos', detail: '30 unidades', amount: '$10,00' },
+      { name: 'Vasos, platos y cucharas', detail: '1 paquete', amount: '$10,00' },
+      { name: 'Decoración e invitaciones', detail: '1 conjunto', amount: '$15,00' },
+    ],
     participants: [
-      { name: 'Dulces de Ana', products: 'Pastel y bocaditos', amount: '$25,00', status: 'En preparación' },
-      { name: 'Bazar Central', products: 'Vasos, platos y cucharas', amount: '$10,00', status: 'Listo para retirar' },
-      { name: 'Papelería Creativa', products: 'Decoración e invitaciones', amount: '$15,00', status: 'En preparación' },
+      { name: 'Dulces de Ana', products: 'Pastel y bocaditos', contributionProducts: 'Pastel personalizado · Bocaditos surtidos', amount: '$25,00', status: 'En preparación' },
+      { name: 'Bazar Central', products: 'Vasos, platos y cucharas', contributionProducts: 'Vasos, platos y cucharas', amount: '$10,00', status: 'Listo para retirar' },
+      { name: 'Papelería Creativa', products: 'Decoración e invitaciones', contributionProducts: 'Decoración e invitaciones', amount: '$15,00', status: 'En preparación' },
     ],
   },
   {
@@ -95,6 +101,25 @@ export const marketplaceOrders = [
     participants: [
       { name: 'Dulces de Ana', products: 'Caja de cupcakes', amount: '$24,00', status: 'Entregado' },
       { name: 'Bazar Central', products: 'Bebidas y canasta', amount: '$18,00', status: 'Entregado' },
+    ],
+  },
+  {
+    id: 'AC-00026', buyer: 'Lucía', buyerLocation: 'Barrio Central',
+    status: 'Listo para retirar', statusGroup: 'Activos', deliveryDate: '18 dic 2026',
+    fulfillment: 'Retiro acordado', businessValue: '$22,00', total: '$32,00',
+    requestId: 'REQ-00031', proposalId: 'PROP-00031',
+    businessProducts: [
+      { name: 'Bocaditos surtidos', detail: '24 unidades', amount: '$14,00' },
+      { name: 'Cupcakes', detail: '6 unidades', amount: '$8,00' },
+    ],
+    purchasedProducts: [
+      { name: 'Bocaditos surtidos', detail: '24 unidades', amount: '$14,00' },
+      { name: 'Cupcakes', detail: '6 unidades', amount: '$8,00' },
+      { name: 'Bebidas y servilletas', detail: '1 conjunto', amount: '$10,00' },
+    ],
+    participants: [
+      { name: 'Dulces de Ana', products: 'Bocaditos y cupcakes', contributionProducts: 'Bocaditos surtidos · Cupcakes', amount: '$22,00', status: 'Listo para retirar' },
+      { name: 'Bazar Central', products: 'Bebidas y servilletas', contributionProducts: 'Bebidas y servilletas', amount: '$10,00', status: 'Listo para retirar' },
     ],
   },
   {

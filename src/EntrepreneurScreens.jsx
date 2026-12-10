@@ -90,7 +90,7 @@ function Offer({ onNavigate }) {
   </div>
 }
 
-function Orders({ onNavigate }) {
+function Orders({ onNavigate, marketplaceOrders = seededOrders }) {
   const [query, setQuery] = useState('')
   const [status, setStatus] = useState('Todos')
   const visibleOrders = marketplaceOrders.filter(order => {
@@ -105,7 +105,7 @@ function Orders({ onNavigate }) {
   </div>
 }
 
-function OrderDetail({ onNavigate, selectedOrderId }) {
+function OrderDetail({ onNavigate, selectedOrderId, marketplaceOrders = seededOrders }) {
   const order = marketplaceOrders.find(item => item.id === selectedOrderId) || marketplaceOrders[0]
   const offerRoute = order.proposalId === 'PROP-00032' ? 'offer' : 'orders'
   return <div className="entre-page"><button className="back-action" onClick={() => onNavigate('orders')}><ArrowLeft size={16}/> Volver a pedidos</button><SectionTitle eyebrow="PEDIDO COLABORATIVO" title={`Pedido ${order.id}`} text={`${order.requestId} · ${order.status}`} action={<Pill tone={order.status === 'En preparación' ? 'preparing' : order.status === 'Entregado' ? 'ready' : 'muted'}>{order.status}</Pill>} />
@@ -114,8 +114,9 @@ function OrderDetail({ onNavigate, selectedOrderId }) {
   </div>
 }
 
-export default function EntrepreneurScreens({ current, onNavigate }) {
+const seededOrders = marketplaceOrders
+export default function EntrepreneurScreens({ current, onNavigate, selectedOrderId, marketplaceOrders: sharedOrders }) {
   const screens = { dashboard: Dashboard, catalog: Catalog, product: ProductEditor, opportunities: Opportunities, 'opportunity-detail': OpportunityDetail, proposals: Proposals, offer: Offer, orders: Orders, 'order-detail': OrderDetail }
   const Screen = screens[current] || Dashboard
-  return <Screen current={current} onNavigate={onNavigate}/>
+  return <Screen current={current} onNavigate={onNavigate} selectedOrderId={selectedOrderId} marketplaceOrders={sharedOrders || seededOrders}/>
 }

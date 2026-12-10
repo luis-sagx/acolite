@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import EntrepreneurScreens from './EntrepreneurScreens'
 import CommunityScreens from './CommunityScreens'
+import { marketplaceOrders as initialMarketplaceOrders } from './marketplaceData'
 import './shell.css'
 import './fidelity.css'
 import './motion.css'
@@ -26,6 +27,8 @@ const flows = [
   { id: 'offer', label: 'Oferta colaborativa', group: 'Emprendedor' },
   { id: 'orders', label: 'Pedidos', group: 'Emprendedor' },
   { id: 'order-detail', label: 'Detalle de pedido', group: 'Emprendedor' },
+  { id: 'neighbor-orders', label: 'Mis pedidos', group: 'Comunidad' },
+  { id: 'neighbor-order-detail', label: 'Seguimiento de pedido', group: 'Comunidad' },
   { id: 'neighbor-home', label: 'Inicio comunidad', group: 'Comunidad' },
   { id: 'needs', label: 'Publicar necesidad', group: 'Comunidad' },
   { id: 'requests', label: 'Mis solicitudes', group: 'Comunidad' },
@@ -147,21 +150,27 @@ export default function App() {
   const [current, setCurrent] = useState('welcome')
   const [signupRole, setSignupRole] = useState('maker')
   const [screenContext, setScreenContext] = useState({})
+  const [marketplaceOrders, setMarketplaceOrders] = useState(initialMarketplaceOrders)
   const navigate = (id, context) => {
     if (context === 'maker' || context === 'neighbor') setSignupRole(context)
     setScreenContext(context && typeof context === 'object' ? context : {})
     if (flows.some(flow => flow.id === id)) setCurrent(id)
   }
+  const confirmOrderReceipt = orderId => setMarketplaceOrders(orders => orders.map(order => {
+    if (order.id !== orderId || ['Cancelado', 'Entregado'].includes(order.status)) return order
+    if (!order.participants.every(participant => ['Listo para retirar', 'Entregado'].includes(participant.status))) return order
+    return { ...order, status: 'Entregado', statusGroup: 'Completados', participants: order.participants.map(participant => ({ ...participant, status: 'Entregado' })) }
+  }))
   const renderScreen = () => {
     if (current === 'login') return <Login onNavigate={navigate} />
     if (current === 'signup') return <Signup onNavigate={navigate} initialRole={signupRole} />
     if (current === 'microbusiness') return <BusinessForm onNavigate={navigate} />
-    if (['dashboard', 'catalog', 'product', 'opportunities', 'opportunity-detail', 'proposals', 'offer', 'orders', 'order-detail'].includes(current)) return <EntrepreneurScreens current={current} onNavigate={navigate} selectedOrderId={screenContext.orderId} />
-    if (['neighbor-home', 'needs', 'requests', 'request-detail', 'received-proposals', 'proposal-detail', 'rewards'].includes(current)) return <CommunityScreens current={current} onNavigate={navigate} selectedRequestId={screenContext.requestId} selectedProposalId={screenContext.proposalId} />
+    if (['dashboard', 'catalog', 'product', 'opportunities', 'opportunity-detail', 'proposals', 'offer', 'orders', 'order-detail'].includes(current)) return <EntrepreneurScreens current={current} onNavigate={navigate} selectedOrderId={screenContext.orderId} marketplaceOrders={marketplaceOrders} />
+    if (['neighbor-home', 'needs', 'requests', 'request-detail', 'received-proposals', 'proposal-detail', 'neighbor-orders', 'neighbor-order-detail', 'rewards'].includes(current)) return <CommunityScreens current={current} onNavigate={navigate} selectedRequestId={screenContext.requestId} selectedProposalId={screenContext.proposalId} selectedOrderId={screenContext.orderId} marketplaceOrders={marketplaceOrders} onConfirmReceipt={confirmOrderReceipt} />
     return <Welcome onNavigate={navigate} />
   }
   const makerView = ['dashboard', 'catalog', 'product', 'opportunities', 'opportunity-detail', 'proposals', 'offer', 'orders', 'order-detail'].includes(current)
-  const communityView = ['neighbor-home', 'needs', 'requests', 'request-detail', 'received-proposals', 'proposal-detail', 'rewards'].includes(current)
+  const communityView = ['neighbor-home', 'needs', 'requests', 'request-detail', 'received-proposals', 'proposal-detail', 'neighbor-orders', 'neighbor-order-detail', 'rewards'].includes(current)
   const authView = ['login', 'signup', 'microbusiness'].includes(current)
   const appShellClass = `app-shell ${makerView ? 'maker-view' : ''} ${communityView ? 'community-view' : ''} ${authView ? 'auth-view' : ''}`
   const productRole = makerView ? 'entrepreneur' : 'neighbor'
