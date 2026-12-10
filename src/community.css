@@ -312,10 +312,9 @@
 .community-view .community-cta.secondary{border-color:#e0aa2b;background:var(--brand-gold-soft);color:var(--brand-gold-ink);}
 .community-view .community-cta.secondary:hover{background:#f4e4b4;}
 .community-view :is(h1,h2,h3){color:var(--navy);}
-.community-view :is(.community-heading h1 em,.neighbor-hero h1 em,.rewards-hero h1 em){color:inherit;}
-.community-view .community-eyebrow,.community-view .community-section-head>div>span{color:var(--brand-gold-ink);}
+.community-view .community-eyebrow{color:var(--brand-gold-ink);}
 .community-view .neighbor-question{background:radial-gradient(ellipse at 86% 14%,#e0aa2b30 0%,transparent 25%),linear-gradient(112deg,#eee6f8 0%,#f5effb 47%,#fffdfa 100%);border-color:#e0d5ee;}
-.community-view .proposal-detail-banner{background:linear-gradient(110deg,#eee6f8 0%,#f6f0fb 58%,#fbf1d6 100%);}
+.community-view .proposal-total-panel{background:linear-gradient(110deg,#eee6f8 0%,#f6f0fb 58%,#fbf1d6 100%);border-color:#ddd1ee;}
 .community-view .confirmation-card{background:radial-gradient(ellipse at 92% 8%,#e0aa2b2c 0%,transparent 28%),linear-gradient(135deg,#eee6f8 0%,#f5effb 52%,#fffdfa 100%);border-color:#ddd1ee;}
 .community-view .review-invite{background:linear-gradient(115deg,#fbf1d6 0%,#fffdfa 100%);border-color:#ead9a9;}
-.community-view .reward-progress-card{background:linear-gradient(120deg,#eee6f8 0%,#f7f2fb 62%,#fffdfa 100%);border-color:#ddd1ee;}
+.community-view .stamp-balance{background:linear-gradient(120deg,#eee6f8 0%,#f7f2fb 62%,#fffdfa 100%);border-color:#ddd1ee;}
