@@ -34,6 +34,8 @@ Route: delegated direct. Trigger evidence: implementation spans at least two non
 - [x] RLC-3 Give the registration form more desktop width, reduce the decorative side panel, and prevent input values from clipping. Implemented in `src/styles.css`.
 - [x] RLC-4 Increase catalog button contrast and make both actions visually recognizable with consistent styling. Implemented in `src/entrepreneur.css`.
 - [x] RLC-5 Align catalog header and action colors into one coherent palette. Implemented in `src/entrepreneur.css`.
+- [x] RLC-6 Replace the cramped business registration layout, align commercial and location fields, and give contact and actions a clear place in the form. Chrome rendered the three sections at 1440, 900 and 390 px without horizontal overflow. At 1440 × 900 the entire form fit on screen.
+- [x] RLC-7 Darken shared page heading backgrounds and give both catalog actions the same gold treatment. Chrome showed the shared gradient on catalog and opportunities and the same gold fill and dark label on both catalog actions. Button text contrast is 7.95:1.
 
 ## Progress and evidence
 - Exploration: `BusinessForm` is in `src/App.jsx`; its width and layout are in `src/styles.css`. Catalog is in `src/EntrepreneurScreens.jsx` and `src/entrepreneur.css`.
@@ -49,4 +51,6 @@ Route: delegated direct. Trigger evidence: implementation spans at least two non
 - Follow-up feedback: screenshots show the registration panel still wastes horizontal space and input text clips; catalog buttons lack contrast/affordance and feel disconnected from the header. Engram project lookup also failed (`unknown project`); mirror remains pending.
 - Follow-up route: delegated direct. Trigger evidence: latest layout and palette understanding spans `src/App.jsx`, `src/styles.css`, `src/entrepreneur.css`, and `src/EntrepreneurScreens.jsx`; the last two also have concurrent uncommitted edits, so edits must stay narrowly scoped.
 - RLC-3–RLC-5 verification: focused diff reviewed; Impeccable detector returned `[]` for `src/styles.css` and `src/entrepreneur.css`. No tests run per session instructions.
-- Next step: Engram mirror remains pending because this runtime reports an unknown project and cannot access its memory store.
+- Latest screenshots reopen the registration layout and palette work. RLC-6 and RLC-7 use delegated direct because the mapping spans four source files and implementation touches multiple stylesheets. Forecast for this pass is under 150 authored lines. Existing task runner remains unset and Engram recovery is unavailable for this project.
+- Follow-up verification: Vite build succeeded in a temporary directory. Impeccable returned no findings and the CSS diff passed the whitespace check. Chrome captures validated layout and computed colors. The local-file capture could not load the root-relative logo. No automated suite is configured. RDD is disabled by default and unmanaged for this work.
+- Engram mirror remains pending because the memory store is read-only in this runtime.

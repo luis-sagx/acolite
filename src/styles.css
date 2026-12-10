@@ -35,7 +35,7 @@
 
 /* Balance the split and improve auth form legibility. */
 @media(min-width:801px){
-  .auth-view .auth-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+  .auth-view .auth-layout:not(:has(.business-content)){grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
   .auth-view .auth-aside h2{font-size:clamp(34px,3vw,46px);}
   .auth-view .auth-aside p{font-size:16px;}
 }
@@ -123,7 +123,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   --brand-violet:#7652bf;
   --brand-violet-strong:#5b42f3;
   --brand-violet-strong-hover:#462fd6;
-  --brand-violet-gradient:linear-gradient(110deg,#5b42f3 0%,#704ce6 100%);
+  --brand-violet-gradient:linear-gradient(110deg,#48316f 0%,#624392 100%);
   --brand-violet-gradient-soft:linear-gradient(135deg,#e9e4ff 0%,#f4f2fc 100%);
   --brand-violet-deep:#392957;
   --brand-violet-soft:#f0eafa;
@@ -142,34 +142,39 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .nav-index,.nav-note svg{color:var(--brand-gold-ink);}
 @media(max-width:800px){.topbar{background:var(--paper);color:var(--navy);}.topbar-right{color:var(--muted);}.online-dot{background:var(--brand-violet);}}
 
-/* Business registration uses the desktop canvas for related fields. */
-@media(min-width:1100px){
-  .business-content{max-width:780px;}
-  .business-content form{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);align-items:start;gap:16px 24px;}
+/* Business registration gets its own full-width desktop layout. */
+.auth-layout:has(.business-content) .auth-aside{display:none;}
+@media(min-width:801px){
+  .auth-layout:has(.business-content){display:block;min-height:100vh;overflow:visible;}
+  .auth-layout:has(.business-content) .auth-panel{min-height:100vh;padding:26px clamp(32px,6vw,100px);}
+  .business-content{max-width:1050px;margin:0 auto;}
+  .business-content form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px 28px;}
   .business-content .business-section{min-width:0;display:grid;align-content:start;gap:11px;}
-  .business-content .business-section:first-child{grid-column:1;grid-row:1 / span 2;grid-template-columns:repeat(2,minmax(0,1fr));}
+  .business-content .business-section:first-child{grid-column:1;grid-row:1;grid-template-columns:repeat(2,minmax(0,1fr));}
   .business-content .business-section:first-child h2,.business-content .business-photo,.business-content .business-section:first-child .form-field:last-child{grid-column:1 / -1;}
   .business-content .business-section:nth-child(2){grid-column:2;grid-row:1;grid-template-columns:repeat(2,minmax(0,1fr));}
   .business-content .business-section:nth-child(2) h2,.business-content .business-location{grid-column:1 / -1;}
-  .business-content .business-section:nth-child(3){grid-column:2;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr));}
+  .business-content .business-field-grid{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;min-width:0;}
+  .business-content .business-section:nth-child(3){grid-column:1 / -1;grid-template-columns:repeat(2,minmax(0,1fr));}
   .business-content .business-section:nth-child(3) h2,.business-content .business-section:nth-child(3) .terms-check{grid-column:1 / -1;}
-  .business-content .form-submit,.business-content .back-link{grid-column:2;}
+  .business-content .form-submit{grid-column:1;grid-row:3;}
+  .business-content .back-link{grid-column:2;grid-row:3;justify-self:start;}
   .business-content .business-section h2{margin:0 0 2px;}
-  .business-content .business-photo{min-height:64px;}
-  .business-content .business-section textarea{min-height:84px;}
+  .business-content .business-section,.business-content .form-field,.business-content .input-wrap,.business-content input,.business-content select{min-width:0;}
+  .business-content .input-wrap input,.business-content .input-wrap select{flex:1;min-width:0;}
+  .business-content .input-wrap,.business-content textarea{width:100%;}
 }
-@media(min-width:801px) and (max-width:1099px){.business-content{max-width:620px;}}
-
-/* Give the registration form the wider side of the desktop auth layout. */
-@media(min-width:801px){
-  .auth-view .auth-layout{grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);}
-  .auth-view .auth-panel{min-width:0;padding-inline:clamp(30px,4vw,64px);}
-  .auth-view .auth-aside{min-width:0;padding-inline:clamp(24px,3vw,42px);}
-  .auth-view .auth-aside:before{width:340px;height:340px;right:-170px;}
-  .auth-view .auth-aside:after{width:250px;height:250px;right:-125px;}
-  .business-content{max-width:900px;}
-  .business-content .form-field,.business-content .input-wrap{min-width:0;}
-  .business-content .input-wrap input,.business-content .input-wrap select{min-width:0;flex:1;}
+@media(max-width:800px){
+  .business-content form{display:flex;flex-direction:column;}
+  .business-content .business-section,.business-content .business-field-grid{width:100%;grid-template-columns:1fr;}
+  .business-content .business-field-grid{display:grid;}
+}
+@media(min-width:801px) and (max-width:1050px){
+  .business-content{max-width:760px;}
+  .business-content form{grid-template-columns:minmax(0,1fr);}
+  .business-content .business-section:first-child,.business-content .business-section:nth-child(2),.business-content .business-section:nth-child(3){grid-column:1;grid-row:auto;}
+  .business-content .business-section:nth-child(3){grid-template-columns:repeat(2,minmax(0,1fr));}
+  .business-content .form-submit,.business-content .back-link{grid-row:auto;}
 }
 .button-primary{background:var(--brand-violet);}
 .button-primary:hover{background:var(--brand-violet-deep);}
