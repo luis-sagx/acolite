@@ -8,7 +8,7 @@
 - **Resolved TDD:** Disabled by prior explicit user choice recorded in `odd/tasks/acolite-responsive-frontend.md` (AF-09.3 onward); no test script/runner is configured. Do not add or run tests.
 - **Delivery strategy:** `feature-branch-chain`. The user directed that all commits stay on `feat/proposal-review-rewards-violet` and that PR creation remains theirs; no PR will be created. Forecast is approximately 1,000 authored changed lines across four work units, excluding generated files; the advisory budget does not split a cohesive task artificially.
 - **Engram mirror:** Pending/unavailable. `engram context` found no previous session memories and project-scoped search reported `acolite-emprendimiento` as unknown. Attempt to save the full document under topic `odd/marketplace-journeys/tasks`; if the project remains unknown, keep this local copy and report the mirror pending.
-- **Progress:** Read-only mapping confirmed the app has 17 route IDs split between `EntrepreneurScreens` and `CommunityScreens`, with local hard-coded data and no persistence. Existing entrepreneur order detail, neighbor request tracking and proposal detail should remain reachable through explicit detail routes. Keep work on the existing branch.
+- **Progress:** Read-only mapping confirmed the app has 17 route IDs split between `EntrepreneurScreens` and `CommunityScreens`, with local hard-coded data and no persistence. MKT-01 is implemented and committed; its order/request/proposal lists now connect to the existing detail routes through shared mock records. Keep remaining work on the existing branch.
 
 ## Tasks
 
@@ -19,6 +19,7 @@
 
 ## Verification and completion
 
-- Work-unit commit identities: pending.
+- MKT-01 work-unit commit: `0475c0e` (`feat: add marketplace request and proposal lists`).
+- MKT-02–MKT-04 work-unit commit identities: pending.
 - Review assessment: receipt-driven development disabled/unmanaged; follow ordinary local policy.
-- Next step: implement MKT-01–MKT-04 in order, update this file after each work unit, and commit each on `feat/proposal-review-rewards-violet`. Resynchronize the full document to Engram topic `odd/marketplace-journeys/tasks` when the project is recognized by the store; user owns PR creation.
+- Next step: implement MKT-02–MKT-04 in order, update this file after each work unit, and commit each on `feat/proposal-review-rewards-violet`. Resynchronize the full document to Engram topic `odd/marketplace-journeys/tasks` when the project is recognized by the store; user owns PR creation.
