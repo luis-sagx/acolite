@@ -23,13 +23,17 @@ Runner: none configured for this task. Do not add tests or run tests unless requ
 Route: delegated direct. Trigger evidence: implementation spans at least two non-trivial UI files. Forecast: under 400 authored changed lines. Delivery strategy: ask-on-risk. RDD switch: not checked; no review process initiated.
 
 ## Acceptance criteria and checks
-- [x] Wide registration form uses available horizontal space and shorter vertical flow; mobile remains a readable single column.
-- [x] Catalog header and primary actions share one consistent violet token/treatment.
+- [x] Registration uses the desktop width more effectively, reduces the decorative side panel, and keeps field values fully visible. Implemented via a wider desktop split and min-width-safe fields; detector returned no findings.
+- [x] Catalog actions have clear contrast and button affordance for users with reduced color discrimination. Service uses a high-contrast outlined violet action; product remains a solid violet action.
+- [x] Catalog container and its action buttons use a coherent, intentional color relationship. Opportunity header and CTAs use the same violet tokens; cards retain calm surfaces with subtle violet borders.
 - [x] Review focused diff and run the Impeccable detector on changed UI files; detector returned no findings.
 
 ## Tasks
 - [x] RLC-1 Reflow business registration fields responsively and compact excessive spacing. Implemented in `src/styles.css`; reviewed focused diff and Impeccable detector reported no findings for this file.
 - [x] RLC-2 Normalize catalog violet styling and remove conflicting color overrides. Scoped the catalog header and actions to the shared violet tokens in `src/entrepreneur.css`; focused diff reviewed and Impeccable detector reported no findings.
+- [x] RLC-3 Give the registration form more desktop width, reduce the decorative side panel, and prevent input values from clipping. Implemented in `src/styles.css`.
+- [x] RLC-4 Increase catalog button contrast and make both actions visually recognizable with consistent styling. Implemented in `src/entrepreneur.css`.
+- [x] RLC-5 Align catalog header and action colors into one coherent palette. Implemented in `src/entrepreneur.css`.
 
 ## Progress and evidence
 - Exploration: `BusinessForm` is in `src/App.jsx`; its width and layout are in `src/styles.css`. Catalog is in `src/EntrepreneurScreens.jsx` and `src/entrepreneur.css`.
@@ -40,4 +44,7 @@ Route: delegated direct. Trigger evidence: implementation spans at least two non
 - RLC-1 commit: `9d8365c` (`style: compact business registration layout`).
 - RLC-2 verification: focused diff reviewed; Impeccable detector returned `[]` for changed UI styles. No test suite run as instructed.
 - RLC-2 commit: `c59460e` (`style: unify catalog violet palette`).
-- Next step: Engram mirror remains pending because its lock location is read-only; source changes are committed and unrelated workspace changes remain untouched.
+- Follow-up feedback: screenshots show the registration panel still wastes horizontal space and input text clips; catalog buttons lack contrast/affordance and feel disconnected from the header. Engram project lookup also failed (`unknown project`); mirror remains pending.
+- Follow-up route: delegated direct. Trigger evidence: latest layout and palette understanding spans `src/App.jsx`, `src/styles.css`, `src/entrepreneur.css`, and `src/EntrepreneurScreens.jsx`; the last two also have concurrent uncommitted edits, so edits must stay narrowly scoped.
+- RLC-3–RLC-5 verification: focused diff reviewed; Impeccable detector returned `[]` for `src/styles.css` and `src/entrepreneur.css`. No tests run per session instructions.
+- Next step: commit the follow-up work units and preserve concurrent edits.

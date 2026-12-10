@@ -159,6 +159,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .business-content .business-section textarea{min-height:84px;}
 }
 @media(min-width:801px) and (max-width:1099px){.business-content{max-width:620px;}}
+
+/* Give the registration form the wider side of the desktop auth layout. */
+@media(min-width:801px){
+  .auth-view .auth-layout{grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);}
+  .auth-view .auth-panel{min-width:0;padding-inline:clamp(30px,4vw,64px);}
+  .auth-view .auth-aside{min-width:0;padding-inline:clamp(24px,3vw,42px);}
+  .auth-view .auth-aside:before{width:340px;height:340px;right:-170px;}
+  .auth-view .auth-aside:after{width:250px;height:250px;right:-125px;}
+  .business-content{max-width:900px;}
+  .business-content .form-field,.business-content .input-wrap{min-width:0;}
+  .business-content .input-wrap input,.business-content .input-wrap select{min-width:0;flex:1;}
+}
 .button-primary{background:var(--brand-violet);}
 .button-primary:hover{background:var(--brand-violet-deep);}
 .mobile-nav button.selected{color:var(--brand-violet);}
