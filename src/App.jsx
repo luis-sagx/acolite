@@ -25,9 +25,12 @@ const flows = [
   { id: 'proposals', label: 'Mis propuestas', group: 'Emprendedor' },
   { id: 'offer', label: 'Oferta colaborativa', group: 'Emprendedor' },
   { id: 'orders', label: 'Pedidos', group: 'Emprendedor' },
+  { id: 'order-detail', label: 'Detalle de pedido', group: 'Emprendedor' },
   { id: 'neighbor-home', label: 'Inicio comunidad', group: 'Comunidad' },
   { id: 'needs', label: 'Publicar necesidad', group: 'Comunidad' },
   { id: 'requests', label: 'Mis solicitudes', group: 'Comunidad' },
+  { id: 'request-detail', label: 'Detalle de solicitud', group: 'Comunidad' },
+  { id: 'received-proposals', label: 'Propuestas recibidas', group: 'Comunidad' },
   { id: 'proposal-detail', label: 'Detalle de propuesta', group: 'Comunidad' },
   { id: 'rewards', label: 'Mis recompensas', group: 'Comunidad' },
 ]
@@ -43,8 +46,15 @@ const entrepreneurNavigation = [
 ]
 const neighborNavigation = [
   ['neighbor-home', 'Inicio', Home], ['requests', 'Solicitudes', FileText],
-  ['proposal-detail', 'Propuestas', Layers], ['rewards', 'Beneficios', Award],
+  ['received-proposals', 'Propuestas', Layers], ['rewards', 'Beneficios', Award],
 ]
+
+const relatedNavigation = {
+  orders: ['order-detail'],
+  requests: ['request-detail'],
+  'received-proposals': ['proposal-detail'],
+}
+const isNavigationActive = (id, current) => id === current || relatedNavigation[id]?.includes(current)
 
 function productNavigationItems(role) {
   return role === 'entrepreneur' ? entrepreneurNavigation : neighborNavigation
@@ -58,7 +68,7 @@ function ProductSidebar({ role, current, onNavigate }) {
       <div className="sidebar-top">
         <button className="sidebar-brand" onClick={() => onNavigate(maker ? 'dashboard' : 'neighbor-home')} aria-label="Ir al inicio"><Brand compact /></button>
         <nav className="product-side-links" aria-label={maker ? 'Menú del emprendedor' : 'Menú del vecino'}>
-          {items.map(([id, label, Icon]) => <button key={id} className={current === id ? 'active' : ''} aria-current={current === id ? 'page' : undefined} title={label} onClick={() => onNavigate(id)}><Icon size={20} strokeWidth={1.75}/><span>{label}</span></button>)}
+          {items.map(([id, label, Icon]) => <button key={id} className={isNavigationActive(id, current) ? 'active' : ''} aria-current={isNavigationActive(id, current) ? 'page' : undefined} title={label} onClick={() => onNavigate(id)}><Icon size={20} strokeWidth={1.75}/><span>{label}</span></button>)}
         </nav>
       </div>
       <div className="sidebar-bottom">
@@ -83,7 +93,7 @@ function ProductMobileNav({ role, current, onNavigate }) {
   const maker = role === 'entrepreneur'
   const items = productNavigationItems(role)
   return <nav className="product-mobile-nav" aria-label={maker ? 'Navegación principal del emprendedor' : 'Navegación principal del vecino'}>
-      {items.map(([id, label, Icon]) => <button key={id} className={current === id ? 'active' : ''} aria-current={current === id ? 'page' : undefined} onClick={() => onNavigate(id)}><Icon size={20} strokeWidth={1.75}/><span>{label}</span></button>)}
+      {items.map(([id, label, Icon]) => <button key={id} className={isNavigationActive(id, current) ? 'active' : ''} aria-current={isNavigationActive(id, current) ? 'page' : undefined} onClick={() => onNavigate(id)}><Icon size={20} strokeWidth={1.75}/><span>{label}</span></button>)}
     </nav>
 }
 
@@ -136,17 +146,22 @@ function BusinessForm({ onNavigate }) {
 export default function App() {
   const [current, setCurrent] = useState('welcome')
   const [signupRole, setSignupRole] = useState('maker')
-  const navigate = (id, role) => { if (role) setSignupRole(role); if (flows.some(flow => flow.id === id)) setCurrent(id) }
+  const [screenContext, setScreenContext] = useState({})
+  const navigate = (id, context) => {
+    if (context === 'maker' || context === 'neighbor') setSignupRole(context)
+    setScreenContext(context && typeof context === 'object' ? context : {})
+    if (flows.some(flow => flow.id === id)) setCurrent(id)
+  }
   const renderScreen = () => {
     if (current === 'login') return <Login onNavigate={navigate} />
     if (current === 'signup') return <Signup onNavigate={navigate} initialRole={signupRole} />
     if (current === 'microbusiness') return <BusinessForm onNavigate={navigate} />
-    if (['dashboard', 'catalog', 'product', 'opportunities', 'opportunity-detail', 'proposals', 'offer', 'orders'].includes(current)) return <EntrepreneurScreens current={current} onNavigate={navigate} />
-    if (['neighbor-home', 'needs', 'requests', 'proposal-detail', 'rewards'].includes(current)) return <CommunityScreens current={current} onNavigate={navigate} />
+    if (['dashboard', 'catalog', 'product', 'opportunities', 'opportunity-detail', 'proposals', 'offer', 'orders', 'order-detail'].includes(current)) return <EntrepreneurScreens current={current} onNavigate={navigate} selectedOrderId={screenContext.orderId} />
+    if (['neighbor-home', 'needs', 'requests', 'request-detail', 'received-proposals', 'proposal-detail', 'rewards'].includes(current)) return <CommunityScreens current={current} onNavigate={navigate} selectedRequestId={screenContext.requestId} selectedProposalId={screenContext.proposalId} />
     return <Welcome onNavigate={navigate} />
   }
-  const makerView = ['dashboard', 'catalog', 'product', 'opportunities', 'opportunity-detail', 'proposals', 'offer', 'orders'].includes(current)
-  const communityView = ['neighbor-home', 'needs', 'requests', 'proposal-detail', 'rewards'].includes(current)
+  const makerView = ['dashboard', 'catalog', 'product', 'opportunities', 'opportunity-detail', 'proposals', 'offer', 'orders', 'order-detail'].includes(current)
+  const communityView = ['neighbor-home', 'needs', 'requests', 'request-detail', 'received-proposals', 'proposal-detail', 'rewards'].includes(current)
   const authView = ['login', 'signup', 'microbusiness'].includes(current)
   const appShellClass = `app-shell ${makerView ? 'maker-view' : ''} ${communityView ? 'community-view' : ''} ${authView ? 'auth-view' : ''}`
   const productRole = makerView ? 'entrepreneur' : 'neighbor'

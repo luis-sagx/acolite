@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import './community.css'
 import { photoAssets } from './photoAssets'
+import { marketplaceProposals, marketplaceRequests } from './marketplaceData'
 import {
-  Award, ArrowLeft, ArrowRight, Bell, Cake, Check, ChevronRight, Clock3, Coffee,
-  Flower2, Gift, Heart, Home, ImagePlus, MapPin, MoreHorizontal, Package, Plus,
+  Award, ArrowLeft, ArrowRight, Bell, Cake, CalendarDays, Check, ChevronRight, Clock3, Coffee,
+  Flower2, Gift, Heart, Home, ImagePlus, MapPin, MoreHorizontal, Package, Plus, Search,
   Send, Sparkles, Stamp, Star, Sun, Ticket, Users, Wallet, Wheat, Wrench, X,
 } from 'lucide-react'
 
@@ -38,8 +39,8 @@ function NeighborHome({ onNavigate, stampCount }) {
     <section className="neighbor-question"><div><h2>¿Qué necesitas hoy?</h2><p>Describe lo que buscas y recibe propuestas de negocios confiables de tu sector.</p></div><Cta onClick={() => onNavigate('needs')} icon={Plus}>Publicar una necesidad</Cta></section>
     <section className="community-panel neighbor-categories"><div className="panel-heading"><h2>Categorías frecuentes</h2></div><div className="category-shortcuts">{[['Celebraciones',Cake],['Alimentación',Coffee],['Hogar',Home],['Servicios',Wrench],['Regalos',Gift],['Otros',MoreHorizontal]].map(([label,Icon])=><button key={label} onClick={() => onNavigate('needs')}><Icon size={20}/><span>{label}</span></button>)}</div></section>
     <div className="neighbor-home-grid">
-      <section className="community-panel"><div className="panel-heading"><h2>Tus solicitudes recientes</h2><button className="community-text-button" onClick={() => onNavigate('requests')}>Ver todas <ArrowRight size={14}/></button></div><div className="neighbor-activity-card neighbor-birthday-activity"><img className="neighbor-birthday-photo" src={photoAssets.cake.src} alt={photoAssets.cake.alt} loading="lazy" decoding="async"/><div className="neighbor-birthday-copy"><Badge tone="answered">Propuesta disponible</Badge><h3>Cumpleaños para 15 personas</h3><p>Presupuesto <strong>$50</strong></p><button className="community-text-button" onClick={() => onNavigate('requests')}>Ver solicitud <ArrowRight size={14}/></button></div></div></section>
-      <section className="community-panel"><div className="panel-heading"><h2>Propuestas recibidas</h2></div><div className="neighbor-activity-card"><Badge tone="green">Oferta colaborativa lista</Badge><h3>3 negocios participantes</h3><p>Todo cubierto · <strong>$50</strong></p><button className="community-text-button" onClick={() => onNavigate('proposal-detail')}>Ver propuesta <ArrowRight size={14}/></button></div></section>
+      <section className="community-panel"><div className="panel-heading"><h2>Tus solicitudes recientes</h2><button className="community-text-button" onClick={() => onNavigate('requests')}>Ver todas <ArrowRight size={14}/></button></div><div className="neighbor-activity-card neighbor-birthday-activity"><img className="neighbor-birthday-photo" src={photoAssets.cake.src} alt={photoAssets.cake.alt} loading="lazy" decoding="async"/><div className="neighbor-birthday-copy"><Badge tone="answered">Propuesta disponible</Badge><h3>Cumpleaños para 15 personas</h3><p>Presupuesto <strong>$50</strong></p><button className="community-text-button" onClick={() => onNavigate('request-detail', { requestId: 'REQ-00032' })}>Ver solicitud <ArrowRight size={14}/></button></div></div></section>
+      <section className="community-panel"><div className="panel-heading"><h2>Propuestas recibidas</h2><button className="community-text-button" onClick={() => onNavigate('received-proposals')}>Ver todas <ArrowRight size={14}/></button></div><div className="neighbor-activity-card"><Badge tone="green">Oferta colaborativa lista</Badge><h3>3 negocios participantes</h3><p>Todo cubierto · <strong>$50</strong></p><button className="community-text-button" onClick={() => onNavigate('received-proposals')}>Ver propuesta <ArrowRight size={14}/></button></div></section>
     </div>
     <section className="community-panel neighbor-stamp-summary"><div><span className="summary-icon"><Award size={20}/></span><span><strong>Sellos de beneficio</strong><small>{stampCount} sellos acumulados de 5</small></span></div><button className="community-text-button" onClick={() => onNavigate('rewards')}>Ver mis beneficios <ArrowRight size={14}/></button></section>
   </div>
@@ -62,16 +63,33 @@ function Needs({ onNavigate }) {
   </div>
 }
 function Requests({ onNavigate }) {
-  const steps = [['Solicitud publicada','Registrada en Barrio Central'],['Necesidad analizada','6 productos requeridos identificados automáticamente'],['Negocios compatibles encontrados','3 establecimientos del sector seleccionados'],['Propuesta en preparación','Aportaciones coordinadas dentro de tu presupuesto'],['Propuesta disponible','Lista para tu revisión y confirmación']]
+  const [query, setQuery] = useState('')
+  const [group, setGroup] = useState('Todas')
+  const [status, setStatus] = useState('Todos')
+  const visibleRequests = marketplaceRequests.filter(request => `${request.id} ${request.title}`.toLowerCase().includes(query.toLowerCase()) && (group === 'Todas' || request.group === group) && (status === 'Todos' || request.status === status))
   return <div className="community-page requests-page">
-    <Heading eyebrow="BARRIO CENTRAL, QUITO" title="Seguimiento de solicitud" text="Tu solicitud y las propuestas del sector." action={<Badge tone="answered">Propuesta disponible</Badge>}/>
-    <section className="community-panel request-overview"><Badge tone="answered">Propuesta disponible</Badge><h2>Cumpleaños para 15 personas</h2><p>Pastel, bocaditos, vasos, platos, cucharas, decoración e invitaciones.</p><div className="request-meta"><span>Presupuesto: $50,00</span><span>Fecha: 20 dic 2026</span><span>Sector: Barrio Central</span></div></section>
-    <div className="request-progress-grid"><section className="community-panel progress-panel"><h2>Progreso inteligente de tu solicitud</h2>{steps.map(step=><div className="request-step completed" key={step[0]}><span className="step-check"><Check size={14}/></span><span><strong>{step[0]}</strong><small>{step[1]}</small></span></div>)}</section>
-      <section className="community-panel compatible-establishments"><div className="panel-heading"><h2>Establecimientos encontrados (3)</h2></div>{[['Dulces de Ana','Pastel y bocaditos','$25'],['Bazar Central','Vasos, platos y cucharas','$10'],['Papelería Creativa','Decoración e invitaciones','$15']].map(([name,offer,price])=><div className="establishment-row" key={name}><span><strong>{name}</strong><small>{offer}</small></span><b>{price}</b></div>)}<div className="proposal-total"><span>Total de la propuesta</span><strong>$50,00</strong></div><Cta onClick={() => onNavigate('proposal-detail')}>Ver propuesta recibida</Cta></section>
-    </div>
+    <Heading eyebrow="BARRIO CENTRAL, QUITO" title="Mis solicitudes" text="Revisa tus necesidades publicadas y las propuestas recibidas." action={<button className="community-cta" onClick={() => onNavigate('needs')}><Plus size={16}/> Publicar solicitud</button>}/>
+    <section className="community-panel marketplace-list-panel"><div className="community-list-tabs" role="group" aria-label="Filtrar solicitudes">{['Todas','Activas','Historial'].map(value => <button key={value} className={group === value ? 'selected' : ''} onClick={() => setGroup(value)}>{value}</button>)}</div><div className="marketplace-list-toolbar"><label className="marketplace-search"><Search size={17}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Buscar por solicitud o código" aria-label="Buscar solicitudes"/></label><label className="marketplace-filter">Estado<select value={status} onChange={event => setStatus(event.target.value)}><option>Todos</option><option>Propuesta disponible</option><option>En preparación</option><option>Completada</option></select></label></div><div className="community-record-list">{visibleRequests.map(request => <article className="community-record" key={request.id}><div className="community-record-copy"><div className="community-record-heading"><span className="record-code">{request.id}</span><Badge tone={request.status === 'Completada' ? 'gold' : 'answered'}>{request.status}</Badge></div><h2>{request.title}</h2><p>{request.description}</p><div className="community-record-meta"><span><CalendarDays size={14}/>{request.deliveryDate}</span><span><Wallet size={14}/>Presupuesto {request.budgetLabel}</span><span><Users size={14}/>{request.offerCount} propuestas</span></div></div><button className="community-text-button" onClick={() => onNavigate('request-detail', { requestId: request.id })}>Ver detalle <ArrowRight size={15}/></button></article>)}</div>{visibleRequests.length === 0 && <div className="marketplace-empty">No hay solicitudes que coincidan con los filtros.</div>}</section>
   </div>
 }
-function ProposalDetail({ onNavigate, confirmed, onConfirm, reviewSubmitted, rating, comment, onRatingChange, onCommentChange, onSubmitReview, reviewOpen, onReviewOpenChange, confettiActive }) {
+
+function RequestDetail({ onNavigate, selectedRequestId }) {
+  const request = marketplaceRequests.find(item => item.id === selectedRequestId) || marketplaceRequests[0]
+  const proposal = marketplaceProposals.find(item => item.id === request.proposalId)
+  const steps = [['Solicitud publicada','Registrada en Barrio Central'],['Necesidad analizada','6 productos requeridos identificados automáticamente'],['Negocios compatibles encontrados','3 establecimientos del sector seleccionados'],['Propuesta en preparación','Aportaciones coordinadas dentro de tu presupuesto'],['Propuesta disponible','Lista para tu revisión y confirmación']]
+  return <div className="community-page requests-page">
+    <button className="community-back" onClick={() => onNavigate('requests')}><ArrowLeft size={16}/> Volver a mis solicitudes</button><Heading eyebrow={request.id} title="Seguimiento de solicitud" text={request.title} action={<Badge tone="answered">{request.status}</Badge>}/>
+    <section className="community-panel request-overview"><Badge tone="answered">{request.status}</Badge><h2>{request.title}</h2><p>{request.description}</p><div className="request-meta"><span>Presupuesto: {request.budgetLabel}</span><span>Fecha: {request.deliveryDate}</span><span>Sector: {request.location}</span></div></section>
+    <div className="request-progress-grid"><section className="community-panel progress-panel"><h2>Progreso de tu solicitud</h2>{steps.map((step,index)=><div className={`request-step ${request.group === 'Historial' || (request.status === 'Propuesta disponible' && index < 5) ? 'completed' : index === 2 ? 'completed' : ''}`} key={step[0]}><span className="step-check"><Check size={14}/></span><span><strong>{step[0]}</strong><small>{step[1]}</small></span></div>)}</section>
+      <section className="community-panel compatible-establishments"><div className="panel-heading"><h2>Establecimientos participantes ({proposal?.participants.length || 0})</h2></div>{(proposal?.participants || []).map(participant=><div className="establishment-row" key={participant.name}><span><strong>{participant.name}</strong><small>{participant.products}</small></span><b>{participant.price}</b></div>)}<div className="proposal-total"><span>Total de la propuesta</span><strong>{proposal?.total || 'Pendiente'}</strong></div>{proposal && <Cta onClick={() => onNavigate('proposal-detail', { proposalId: proposal.id })}>Ver propuesta recibida</Cta>}
+      </section></div>
+  </div>
+}
+
+function ReceivedProposals({ onNavigate }) {
+  return <div className="community-page"><Heading eyebrow="PARA TUS SOLICITUDES" title="Propuestas recibidas" text="Compara las propuestas de los negocios participantes." action={<button className="community-cta secondary" onClick={() => onNavigate('requests')}>Ver mis solicitudes <ArrowRight size={15}/></button>}/><section className="community-panel marketplace-list-panel"><div className="community-record-list">{marketplaceProposals.map(proposal => { const request = marketplaceRequests.find(item => item.id === proposal.requestId); if (!request) return null; return <article className="community-record proposal-record" key={proposal.id}><div className="community-record-copy"><div className="community-record-heading"><span className="record-code">{proposal.id} · {request.id}</span><Badge tone={proposal.withinBudget ? 'answered' : 'gold'}>{proposal.withinBudget ? 'Dentro del presupuesto' : 'Sobre el presupuesto'}</Badge></div><h2>{request.title}</h2><div className="community-record-meta"><span><CalendarDays size={14}/>{request.deliveryDate}</span><span><Wallet size={14}/>{proposal.total} total · Presupuesto {proposal.budget}</span><span><Users size={14}/>{proposal.participants.length} negocios</span></div><div className="proposal-participant-chips">{proposal.participants.map(participant => <span key={participant.name}><strong>{participant.name}</strong><small>{participant.products}</small></span>)}</div><div className="proposal-products-summary"><Package size={14}/>{proposal.products.join(' · ')}</div></div><button className="community-cta" onClick={() => onNavigate('proposal-detail', { proposalId: proposal.id })}>Ver propuesta <ArrowRight size={15}/></button></article>})}</div></section></div>
+}
+function ProposalDetail({ onNavigate, selectedProposalId, confirmed, onConfirm, reviewSubmitted, rating, comment, onRatingChange, onCommentChange, onSubmitReview, reviewOpen, onReviewOpenChange, confettiActive }) {
   const dialogRef = useRef(null)
   const firstStarRef = useRef(null)
   useEffect(() => {
@@ -80,11 +98,12 @@ function ProposalDetail({ onNavigate, confirmed, onConfirm, reviewSubmitted, rat
     if (reviewOpen) firstStarRef.current?.focus()
     if (!reviewOpen && dialog?.open) dialog.close()
   }, [reviewOpen])
-  const shops = [['Dulces de Ana','$25','Pastel y bocaditos','4,9','36'],['Bazar Central','$10','Vasos, platos y cucharas','4,8','29'],['Papelería Creativa','$15','Decoración e invitaciones','4,9','41']]
+  const proposal = marketplaceProposals.find(item => item.id === selectedProposalId) || marketplaceProposals[0]
+  const request = marketplaceRequests.find(item => item.id === proposal.requestId) || marketplaceRequests[0]
   return <div className="community-page proposal-detail-page">
-    <Heading eyebrow="BARRIO CENTRAL, QUITO" title="Tu propuesta colaborativa" text="Cumpleaños para 15 personas · 3 negocios participantes" action={<Badge tone="answered">Propuesta disponible</Badge>}/>
-    <section className="community-panel proposal-shops">{shops.map(([name,price,items,rating,count],index)=><div className="proposal-shop-row" key={name}>{index === 0 ? <img className="shop-photo" src={photoAssets.ana.src} alt={photoAssets.ana.alt}/> : <span className={"shop-initial shop-"+index} aria-hidden="true">{name[0]}</span>}<span className="proposal-shop-copy"><strong>{name}</strong><small>{items}</small><small className="shop-rating"><Star size={14} fill="currentColor" aria-hidden="true"/><b>{rating}</b><span>({count} valoraciones)</span></small></span><b>{price}</b></div>)}</section>
-    <section className="community-panel proposal-total-panel"><div><span>Subtotal</span><strong>$50,00</strong></div><div><span>Total de la propuesta</span><strong>$50,00</strong></div><Badge tone="green"><Check size={13}/> Dentro de tu presupuesto ($50,00)</Badge><p>Fecha acordada: 20 de diciembre de 2026 · Modalidad de recepción: Retiro acordado</p><div className="proposal-actions">{confirmed ? <Badge tone="gold"><Check size={13}/> Pedido confirmado</Badge> : <><Cta onClick={onConfirm} icon={Check}>Confirmar pedido</Cta><button onClick={() => onNavigate('requests')}>Rechazar propuesta</button></>}</div></section>
+    <button className="community-back" onClick={() => onNavigate('received-proposals')}><ArrowLeft size={16}/> Volver a propuestas</button><Heading eyebrow={`${proposal.id} · ${request.id}`} title="Tu propuesta colaborativa" text={`${request.title} · ${proposal.participants.length} negocios participantes`} action={<Badge tone="answered">Propuesta disponible</Badge>}/>
+    <section className="community-panel proposal-shops">{proposal.participants.map((shop,index)=><div className="proposal-shop-row" key={shop.name}>{index === 0 ? <img className="shop-photo" src={photoAssets.ana.src} alt={photoAssets.ana.alt}/> : <span className={"shop-initial shop-"+index} aria-hidden="true">{shop.name[0]}</span>}<span className="proposal-shop-copy"><strong>{shop.name}</strong><small>{shop.products}</small><small className="shop-rating"><Star size={14} fill="currentColor" aria-hidden="true"/><b>{shop.rating}</b><span>({shop.reviews} valoraciones)</span></small></span><b>{shop.price}</b></div>)}</section>
+    <section className="community-panel proposal-total-panel"><div><span>Subtotal</span><strong>{proposal.total}</strong></div><div><span>Total de la propuesta</span><strong>{proposal.total}</strong></div><Badge tone={proposal.withinBudget ? 'green' : 'gold'}><Check size={13}/> {proposal.withinBudget ? `Dentro del presupuesto (${proposal.budget})` : `Supera el presupuesto (${proposal.budget})`}</Badge><p>Fecha acordada: {request.deliveryDate} · Modalidad de recepción: Retiro acordado</p><div className="proposal-actions">{confirmed ? <Badge tone="gold"><Check size={13}/> Pedido confirmado</Badge> : <><Cta onClick={onConfirm} icon={Check}>Confirmar pedido</Cta><button onClick={() => onNavigate('requests')}>Rechazar propuesta</button></>}</div></section>
     {confirmed && <section className="community-panel confirmation-card"><span className="confirmation-check"><Check size={20}/></span><h2>¡Tu pedido ha sido confirmado!</h2><p>Los tres establecimientos han recibido tu confirmación para el 20 de diciembre de 2026.</p><strong>Código de pedido AC-00025</strong>{reviewSubmitted ? <div className="review-saved-note"><Star size={16} fill="currentColor"/><span>Gracias por tu valoración de {rating} de 5 estrellas.</span><button className="community-text-button" onClick={() => onNavigate('rewards')}>Ver mis beneficios <ArrowRight size={14}/></button></div> : <div className="review-invite"><span>¿Cómo fue tu experiencia?</span><small>Cuéntanos y gana 1 sello de beneficio.</small><button className="community-cta" onClick={() => onReviewOpenChange(true)}>Calificar servicio <Star size={15}/></button></div>}</section>}
     <dialog className="review-modal" ref={dialogRef} aria-labelledby="review-modal-title" onCancel={event => { event.preventDefault(); onReviewOpenChange(false) }}>
       {confettiActive && <ConfettiBurst/>}
@@ -120,7 +139,7 @@ function Rewards({ onNavigate, stampCount, reviewSubmitted }) {
     <section className="community-panel stamp-how"><h2>¿Cómo funcionan los sellos?</h2><p>Cada vez que completas un pedido con un microemprendimiento local en Acolite recibes un sello digital. Al reunir cinco sellos puedes canjear un descuento en tu siguiente compra.</p><button className="community-text-button" onClick={() => onNavigate('neighbor-home')}>Volver al inicio <ArrowRight size={14}/></button></section>
   </div>
 }
-export default function CommunityScreens({ current, onNavigate }) {
+export default function CommunityScreens({ current, onNavigate, selectedRequestId, selectedProposalId }) {
   const [stampCount, setStampCount] = useState(3)
   const [confirmed, setConfirmed] = useState(false)
   const [reviewOpen, setReviewOpen] = useState(false)
@@ -134,9 +153,9 @@ export default function CommunityScreens({ current, onNavigate }) {
     const timer = window.setTimeout(() => setConfettiActive(false), 2800)
     return () => window.clearTimeout(timer)
   }, [confettiActive])
-  const screens = { 'neighbor-home': NeighborHome, needs: Needs, requests: Requests, 'proposal-detail': ProposalDetail, rewards: Rewards }
+  const screens = { 'neighbor-home': NeighborHome, needs: Needs, requests: Requests, 'request-detail': RequestDetail, 'received-proposals': ReceivedProposals, 'proposal-detail': ProposalDetail, rewards: Rewards }
   const Screen = screens[current] || NeighborHome
-  const screenProps = { onNavigate, stampCount, reviewSubmitted }
+  const screenProps = { onNavigate, stampCount, reviewSubmitted, selectedRequestId, selectedProposalId }
   if (current === 'proposal-detail') Object.assign(screenProps, {
     confirmed, confettiActive, onConfirm: () => {
       if (confirmationStartedRef.current) return

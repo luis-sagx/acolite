@@ -1,5 +1,7 @@
 import './entrepreneur.css'
+import { useState } from 'react'
 import { photoAssets } from './photoAssets'
+import { marketplaceOrders } from './marketplaceData'
 import {
   ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Bell, CalendarDays,
   Cake, Check, ChevronRight, CircleHelp, Clock3, Coins, Coffee, Ellipsis, Eye,
@@ -88,15 +90,32 @@ function Offer({ onNavigate }) {
   </div>
 }
 
-function Orders() {
-  return <div className="entre-page"><SectionTitle eyebrow="PEDIDO COLABORATIVO" title="Pedido AC-00025" text="Cumpleaños para 15 personas · En preparación" action={<Pill tone="preparing">En preparación</Pill>} />
-    <section className="entre-panel order-detail-summary"><div><strong>Comprador: Daniel</strong><span>Barrio Central · 20 dic 2026 · Retiro acordado</span></div><Button kind="outline" icon={MessageCircle}>Contactar</Button></section>
-    <div className="order-detail-grid"><section className="entre-panel order-list"><div className="panel-heading"><div><h2>Productos de Dulces de Ana</h2></div><Pill tone="available">Total Dulces de Ana $25,00</Pill></div><div className="order-product"><Package size={18}/><span><strong>1 × Pastel personalizado</strong></span><b>$15,00</b></div><div className="order-product"><Package size={18}/><span><strong>1 × Bocaditos surtidos (30 u.)</strong></span><b>$10,00</b></div><h3>Otros negocios participantes</h3><div className="collab-person"><span className="collab-avatar avatar-peach">B</span><span><strong>Bazar Central</strong><small>Vasos, platos y cucharas</small></span><Pill tone="ready">Listo para retirar</Pill></div><div className="collab-person"><span className="collab-avatar avatar-sage">P</span><span><strong>Papelería Creativa</strong><small>Decoración e invitaciones</small></span><Pill tone="preparing">En preparación</Pill></div></section><aside className="entre-panel order-timeline"><h2>Seguimiento del pedido</h2>{['Confirmado','En preparación (actual)','Listo para retirar','Entregado'].map((step,index)=><div className={`timeline-step ${index<2?'done':''}`} key={step}><i/>{step}</div>)}<Button onClick={() => onNavigate('offer')}>Ver oferta colaborativa</Button><Button kind="outline" icon={MessageCircle}>Contactar</Button></aside></div>
+function Orders({ onNavigate }) {
+  const [query, setQuery] = useState('')
+  const [status, setStatus] = useState('Todos')
+  const visibleOrders = marketplaceOrders.filter(order => {
+    const matchesQuery = `${order.id} ${order.buyer} ${order.businessProducts.map(product => product.name).join(' ')}`.toLowerCase().includes(query.toLowerCase())
+    return matchesQuery && (status === 'Todos' || order.statusGroup === status)
+  })
+  return <div className="entre-page"><SectionTitle eyebrow="DULCES DE ANA" title="Gestión de pedidos" text="Consulta tus aportaciones y el estado de cada pedido." />
+    <section className="entre-panel marketplace-list-panel"><div className="marketplace-list-toolbar"><label className="marketplace-search"><Search size={17}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Buscar código, comprador o producto" aria-label="Buscar pedidos"/></label><label className="marketplace-filter">Estado<select value={status} onChange={event => setStatus(event.target.value)}><option>Todos</option><option>Activos</option><option>Completados</option><option>Cancelados</option></select></label></div>
+      <div className="marketplace-record-list">{visibleOrders.map(order => <article className="marketplace-record" key={order.id}><div className="marketplace-record-main"><div className="marketplace-record-heading"><span className="record-code">{order.id}</span><Pill tone={order.status === 'En preparación' ? 'preparing' : order.status === 'Entregado' ? 'ready' : 'muted'}>{order.status}</Pill></div><h2>{order.buyer}</h2><p>{order.businessProducts.map(item => `${item.detail} · ${item.name}`).join(' / ')}</p><div className="marketplace-record-meta"><span><CalendarDays size={14}/>{order.deliveryDate}</span><span><Package size={14}/>{order.businessProducts.length} productos</span></div></div><div className="marketplace-record-value"><small>Valor de tu negocio</small><strong>{order.businessValue}</strong><button className="text-action" onClick={() => onNavigate('order-detail', { orderId: order.id })}>Ver detalle <ArrowRight size={14}/></button></div></article>)}</div>
+      {visibleOrders.length === 0 && <div className="marketplace-empty">No hay pedidos que coincidan con la búsqueda.</div>}
+    </section>
+  </div>
+}
+
+function OrderDetail({ onNavigate, selectedOrderId }) {
+  const order = marketplaceOrders.find(item => item.id === selectedOrderId) || marketplaceOrders[0]
+  const offerRoute = order.proposalId === 'PROP-00032' ? 'offer' : 'orders'
+  return <div className="entre-page"><button className="back-action" onClick={() => onNavigate('orders')}><ArrowLeft size={16}/> Volver a pedidos</button><SectionTitle eyebrow="PEDIDO COLABORATIVO" title={`Pedido ${order.id}`} text={`${order.requestId} · ${order.status}`} action={<Pill tone={order.status === 'En preparación' ? 'preparing' : order.status === 'Entregado' ? 'ready' : 'muted'}>{order.status}</Pill>} />
+    <section className="entre-panel order-detail-summary"><div><strong>Comprador: {order.buyer}</strong><span>{order.buyerLocation} · {order.deliveryDate} · {order.fulfillment}</span></div><Button kind="outline" icon={MessageCircle}>Contactar</Button></section>
+    <div className="order-detail-grid"><section className="entre-panel order-list"><div className="panel-heading"><div><h2>Productos de Dulces de Ana</h2></div><Pill tone="available">Total Dulces de Ana {order.businessValue}</Pill></div>{order.businessProducts.map(product => <div className="order-product" key={product.name}><Package size={18}/><span><strong>{product.detail} × {product.name}</strong></span><b>{product.amount}</b></div>)}<h3>Otros negocios participantes</h3>{order.participants.filter(participant => participant.name !== 'Dulces de Ana').map((participant,index) => <div className="collab-person" key={participant.name}><span className={`collab-avatar ${index % 2 ? 'avatar-sage' : 'avatar-peach'}`}>{participant.name[0]}</span><span><strong>{participant.name}</strong><small>{participant.products}</small></span><Pill tone={participant.status === 'Listo para retirar' ? 'ready' : participant.status === 'Cancelado' ? 'muted' : 'preparing'}>{participant.status}</Pill></div>)}</section><aside className="entre-panel order-timeline"><h2>Seguimiento del pedido</h2>{['Confirmado','En preparación','Listo para retirar','Entregado'].map((step,index)=><div className={`timeline-step ${index <= (order.status === 'Entregado' ? 3 : order.status === 'En preparación' ? 1 : 0) ? 'done' : ''}`} key={step}><i/>{step}{step === order.status && ' (actual)'}</div>)}<Button onClick={() => onNavigate(offerRoute)}>Ver oferta colaborativa</Button><Button kind="outline" icon={MessageCircle}>Contactar</Button></aside></div>
   </div>
 }
 
 export default function EntrepreneurScreens({ current, onNavigate }) {
-  const screens = { dashboard: Dashboard, catalog: Catalog, product: ProductEditor, opportunities: Opportunities, 'opportunity-detail': OpportunityDetail, proposals: Proposals, offer: Offer, orders: Orders }
+  const screens = { dashboard: Dashboard, catalog: Catalog, product: ProductEditor, opportunities: Opportunities, 'opportunity-detail': OpportunityDetail, proposals: Proposals, offer: Offer, orders: Orders, 'order-detail': OrderDetail }
   const Screen = screens[current] || Dashboard
   return <Screen current={current} onNavigate={onNavigate}/>
 }
