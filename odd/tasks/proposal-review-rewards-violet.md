@@ -27,4 +27,4 @@
 - PR-04.1 work-unit commit: `d74d6dd` (`style: amplify violet focal surfaces`).
 - PR-04.2 work-unit commit: pending.
 - Review assessment: disabled/unmanaged; no RDD review was started, and delivery followed ordinary local policy.
-- Next step: implement PR-04.1 and PR-04.2 as separate work units and commit both on `feat/proposal-review-rewards-violet`; user owns PR creation. Resynchronize the full document to Engram topic `odd/proposal-review-rewards-violet/tasks` when the project is recognized by the store.
+- Next step: implement PR-04.2 and commit it on `feat/proposal-review-rewards-violet`; user owns PR creation. Resynchronize the full document to Engram topic `odd/proposal-review-rewards-violet/tasks` when the project is recognized by the store.
