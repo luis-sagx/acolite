@@ -8,7 +8,7 @@
 - **Resolved TDD:** Disabled by prior explicit user choice recorded in `odd/tasks/acolite-responsive-frontend.md` (AF-09.3 onward); no project test runner is configured. No tests will be added or run.
 - **Delivery strategy:** `feature-branch-chain`. The user directed that all commits stay on `feat/proposal-review-rewards-violet` and that PR creation remains theirs; no PR will be created here.
 - **Engram mirror:** Pending/unavailable. `engram context` found no previous session memories, and `engram search` reported this project name as unknown. Resynchronize the full document to topic `odd/proposal-review-rewards-violet/tasks` when the project is available in the store.
-- **Progress:** PR-01 through PR-04.2 implemented on branch `feat/proposal-review-rewards-violet`. The user then asked for a stronger violet gradient with near-white type on the maker heading, more room between dashboard containers, and a lighter yellow-gold secondary accent. PR-05 is implemented and awaiting its work-unit commit on the same branch. The Engram mirror remains pending because the CLI reports no previous session memories and does not recognize this project name.
+- **Progress:** PR-01 through PR-05 implemented on branch `feat/proposal-review-rewards-violet`. The user asked for a stronger violet gradient with near-white type on the maker heading, more room between dashboard containers, and a lighter yellow-gold secondary accent; those refinements are committed. The Engram mirror remains pending because the CLI reports no previous session memories and does not recognize this project name.
 
 ## Tasks
 
@@ -27,6 +27,6 @@
 - PR-03 selector mapping follow-up: `5a6276f` (`style: color live proposal and reward panels`).
 - PR-04.1 work-unit commit: `d74d6dd` (`style: amplify violet focal surfaces`).
 - PR-04.2 work-unit commit: `0488ef1` (`feat: add celebratory confirmation confetti`).
-- PR-05 work-unit commit: pending commit.
+- PR-05 work-unit commit: `1fcce09` (`style: clarify maker dashboard surfaces`).
 - Review assessment: disabled/unmanaged; no RDD review was started, and delivery followed ordinary local policy.
-- Next step: commit PR-05 and record its identity on `feat/proposal-review-rewards-violet`; user owns PR creation. Resynchronize the full document to Engram topic `odd/proposal-review-rewards-violet/tasks` when the project is recognized by the store.
+- Next step: resynchronize the full document to Engram topic `odd/proposal-review-rewards-violet/tasks` when the project is recognized by the store; user owns PR creation.
