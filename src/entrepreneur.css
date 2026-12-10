@@ -525,3 +525,17 @@
 .maker-view .opportunity-detail-hero .detail-hero-copy h1{color:var(--white);}
 .maker-view .opportunity-detail-hero .detail-hero-copy>p,.maker-view .opportunity-detail-hero .detail-host small{color:#f3efff;}
 .maker-view .opportunity-detail-hero .detail-host strong{color:var(--white);}
+
+/* Give the maker dashboard a high-contrast violet opening and clear panel rhythm. */
+#root .maker-view main.screen .entre-page .entre-heading{background:var(--brand-violet-gradient);box-shadow:0 14px 30px rgba(72,49,185,.2);}
+#root .maker-view main.screen .entre-heading h1{color:var(--white);}
+#root .maker-view main.screen .entre-heading p{color:#f3efff;}
+#root .maker-view main.screen .entre-heading .entre-eyebrow{color:#fff2c4;}
+.maker-view .entre-page .dashboard-content-grid{display:grid;gap:20px;}
+.maker-view .entre-page .featured-opportunity{background:var(--brand-violet-gradient);border:0;box-shadow:0 16px 34px rgba(72,49,185,.2);}
+#root .maker-view main.screen .featured-opportunity-copy :is(h2,h3,p,.compatible-products){color:#f8f6ff;}
+#root .maker-view main.screen .featured-opportunity-copy .text-action{color:#f3efff;}
+.maker-view .entre-page .featured-opportunity .entre-pill.available{background:var(--brand-gold-soft);color:var(--brand-gold-ink);}
+.maker-view .entre-page .featured-opportunity-copy .entre-button.primary{background:var(--white);color:var(--navy);box-shadow:none;}
+.maker-view .entre-page .featured-opportunity-copy .entre-button.primary:hover{background:#f4f2fc;color:var(--navy);}
+@media(max-width:800px){.maker-view .entre-page .dashboard-content-grid{gap:15px;}}
