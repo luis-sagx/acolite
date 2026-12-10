@@ -11,6 +11,27 @@ function Badge({ children, tone = '' }) { return <span className={`community-bad
 function Heading({ eyebrow, title, text, action }) { return <header className="community-heading"><div><div className="community-eyebrow">{eyebrow}</div><h1>{title}</h1>{text && <p>{text}</p>}</div>{action}</header> }
 function Cta({ children, onClick, secondary = false, icon: Icon = ArrowRight }) { return <button className={`community-cta ${secondary ? 'secondary' : ''}`} onClick={onClick}>{children}<Icon size={16}/></button> }
 
+const confettiPieces = [
+  ['0%', '0ms', '#f5b727', '0deg'], ['2%', '180ms', '#ffffff', '160deg'],
+  ['4%', '70ms', '#7b62f6', '260deg'], ['5%', '260ms', '#f5b727', '120deg'],
+  ['1%', '310ms', '#f28b72', '300deg'], ['3%', '420ms', '#ffffff', '210deg'],
+  ['0%', '530ms', '#7b62f6', '340deg'], ['4%', '650ms', '#f5b727', '190deg'],
+  ['95%', '90ms', '#ffffff', '270deg'], ['97%', '230ms', '#f5b727', '140deg'],
+  ['99%', '360ms', '#7b62f6', '330deg'], ['100%', '460ms', '#f28b72', '230deg'],
+  ['96%', '570ms', '#f5b727', '110deg'], ['98%', '680ms', '#ffffff', '320deg'],
+  ['100%', '790ms', '#7b62f6', '180deg'], ['95%', '850ms', '#f5b727', '280deg'],
+]
+
+function ConfettiBurst() {
+  return <div className="confirmation-confetti" aria-hidden="true">
+    {confettiPieces.map(([x, delay, color, rotation], index) => <i
+      className={`confetti-piece confetti-piece-${index % 3}`}
+      key={`${x}-${index}`}
+      style={{ '--confetti-x': x, '--confetti-delay': delay, '--confetti-drift': Number.parseFloat(x) < 50 ? '2vw' : '-2vw', '--confetti-color': color, '--confetti-rotation': rotation }}
+    />)}
+  </div>
+}
+
 function NeighborHome({ onNavigate, stampCount }) {
   return <div className="community-page neighbor-home-page">
     <Heading eyebrow="BARRIO CENTRAL, QUITO" title="Hola, Daniel" text="Tu comunidad te espera." action={<button className="community-icon-action" aria-label="Notificaciones"><Bell size={18}/></button>}/>
@@ -50,7 +71,7 @@ function Requests({ onNavigate }) {
     </div>
   </div>
 }
-function ProposalDetail({ onNavigate, confirmed, onConfirm, reviewSubmitted, rating, comment, onRatingChange, onCommentChange, onSubmitReview, reviewOpen, onReviewOpenChange }) {
+function ProposalDetail({ onNavigate, confirmed, onConfirm, reviewSubmitted, rating, comment, onRatingChange, onCommentChange, onSubmitReview, reviewOpen, onReviewOpenChange, confettiActive }) {
   const dialogRef = useRef(null)
   const firstStarRef = useRef(null)
   useEffect(() => {
@@ -66,6 +87,7 @@ function ProposalDetail({ onNavigate, confirmed, onConfirm, reviewSubmitted, rat
     <section className="community-panel proposal-total-panel"><div><span>Subtotal</span><strong>$50,00</strong></div><div><span>Total de la propuesta</span><strong>$50,00</strong></div><Badge tone="green"><Check size={13}/> Dentro de tu presupuesto ($50,00)</Badge><p>Fecha acordada: 20 de diciembre de 2026 · Modalidad de recepción: Retiro acordado</p><div className="proposal-actions">{confirmed ? <Badge tone="gold"><Check size={13}/> Pedido confirmado</Badge> : <><Cta onClick={onConfirm} icon={Check}>Confirmar pedido</Cta><button onClick={() => onNavigate('requests')}>Rechazar propuesta</button></>}</div></section>
     {confirmed && <section className="community-panel confirmation-card"><span className="confirmation-check"><Check size={20}/></span><h2>¡Tu pedido ha sido confirmado!</h2><p>Los tres establecimientos han recibido tu confirmación para el 20 de diciembre de 2026.</p><strong>Código de pedido AC-00025</strong>{reviewSubmitted ? <div className="review-saved-note"><Star size={16} fill="currentColor"/><span>Gracias por tu valoración de {rating} de 5 estrellas.</span><button className="community-text-button" onClick={() => onNavigate('rewards')}>Ver mis beneficios <ArrowRight size={14}/></button></div> : <div className="review-invite"><span>¿Cómo fue tu experiencia?</span><small>Cuéntanos y gana 1 sello de beneficio.</small><button className="community-cta" onClick={() => onReviewOpenChange(true)}>Calificar servicio <Star size={15}/></button></div>}</section>}
     <dialog className="review-modal" ref={dialogRef} aria-labelledby="review-modal-title" onCancel={event => { event.preventDefault(); onReviewOpenChange(false) }}>
+      {confettiActive && <ConfettiBurst/>}
       {!reviewSubmitted ? <form className="review-modal-content" onSubmit={event => { event.preventDefault(); if (rating > 0) onSubmitReview() }}>
         <button className="review-modal-close" type="button" aria-label="Cerrar valoración" onClick={() => onReviewOpenChange(false)}><X size={18}/></button>
         <span className="review-modal-check"><Check size={24}/></span>
@@ -105,11 +127,24 @@ export default function CommunityScreens({ current, onNavigate }) {
   const [reviewSubmitted, setReviewSubmitted] = useState(false)
   const [rating, setRating] = useState(0)
   const [comment, setComment] = useState('')
+  const [confettiActive, setConfettiActive] = useState(false)
+  const confirmationStartedRef = useRef(false)
+  useEffect(() => {
+    if (!confettiActive) return undefined
+    const timer = window.setTimeout(() => setConfettiActive(false), 2800)
+    return () => window.clearTimeout(timer)
+  }, [confettiActive])
   const screens = { 'neighbor-home': NeighborHome, needs: Needs, requests: Requests, 'proposal-detail': ProposalDetail, rewards: Rewards }
   const Screen = screens[current] || NeighborHome
   const screenProps = { onNavigate, stampCount, reviewSubmitted }
   if (current === 'proposal-detail') Object.assign(screenProps, {
-    confirmed, onConfirm: () => { setConfirmed(true); setReviewOpen(true) }, reviewOpen,
+    confirmed, confettiActive, onConfirm: () => {
+      if (confirmationStartedRef.current) return
+      confirmationStartedRef.current = true
+      setConfirmed(true)
+      setReviewOpen(true)
+      setConfettiActive(true)
+    }, reviewOpen,
     onReviewOpenChange: setReviewOpen, rating, comment, onRatingChange: setRating,
     onCommentChange: setComment,
     onSubmitReview: () => { if (!reviewSubmitted) { setReviewSubmitted(true); setStampCount(count => Math.min(5, count + 1)) } },
