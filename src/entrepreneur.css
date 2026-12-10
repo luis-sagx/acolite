@@ -542,6 +542,16 @@
 #root .maker-view main.screen .entre-page:has(.catalog-add-actions) .entre-heading{background:var(--brand-violet-gradient);}
 #root .maker-view main.screen .entre-page:has(.catalog-add-actions) .catalog-add-actions .entre-button{border-color:var(--brand-violet);background:var(--brand-violet);color:var(--white);}
 #root .maker-view main.screen .entre-page:has(.catalog-add-actions) .catalog-add-actions .entre-button:hover{border-color:var(--brand-violet-deep);background:var(--brand-violet-deep);}
+#root .maker-view main.screen .entre-page:has(.catalog-add-actions) .catalog-add-actions .entre-button.outline{border:2px solid var(--brand-violet);background:var(--brand-violet-wash);color:var(--brand-violet-ink);}
+#root .maker-view main.screen .entre-page:has(.catalog-add-actions) .catalog-add-actions .entre-button.outline:hover{border-color:var(--brand-violet-deep);background:var(--brand-violet-soft);color:var(--brand-violet-deep);}
+
+/* Keep opportunity cards calm and their entry point easy to scan. */
+#root .maker-view main.screen .entre-page:has(.opportunity-list) .opportunity-hero{background:var(--brand-violet-gradient);}
+#root .maker-view main.screen .entre-page:has(.opportunity-list) .opportunity-hero h2{color:var(--white);}
+#root .maker-view main.screen .entre-page:has(.opportunity-list) .opportunity-hero p{color:#f3efff;}
+#root .maker-view main.screen .entre-page:has(.opportunity-list) .opportunity-card{border-color:var(--brand-violet-soft);}
+#root .maker-view main.screen .entre-page:has(.opportunity-list) .opportunity-side .entre-button{background:var(--brand-violet);border:1px solid var(--brand-violet);color:var(--white);}
+#root .maker-view main.screen .entre-page:has(.opportunity-list) .opportunity-side .entre-button:hover{background:var(--brand-violet-deep);border-color:var(--brand-violet-deep);}
 
 .maker-view .marketplace-list-panel{padding:20px 24px;background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(48,35,70,.05);}
 .maker-view .marketplace-list-toolbar{display:flex;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line);}

@@ -44,7 +44,8 @@ Route: delegated direct. Trigger evidence: implementation spans at least two non
 - RLC-1 commit: `9d8365c` (`style: compact business registration layout`).
 - RLC-2 verification: focused diff reviewed; Impeccable detector returned `[]` for changed UI styles. No test suite run as instructed.
 - RLC-2 commit: `c59460e` (`style: unify catalog violet palette`).
+- RLC-3 commit: `6f3d8f5` (`style: widen business registration panel`).
 - Follow-up feedback: screenshots show the registration panel still wastes horizontal space and input text clips; catalog buttons lack contrast/affordance and feel disconnected from the header. Engram project lookup also failed (`unknown project`); mirror remains pending.
 - Follow-up route: delegated direct. Trigger evidence: latest layout and palette understanding spans `src/App.jsx`, `src/styles.css`, `src/entrepreneur.css`, and `src/EntrepreneurScreens.jsx`; the last two also have concurrent uncommitted edits, so edits must stay narrowly scoped.
 - RLC-3–RLC-5 verification: focused diff reviewed; Impeccable detector returned `[]` for `src/styles.css` and `src/entrepreneur.css`. No tests run per session instructions.
-- Next step: commit the follow-up work units and preserve concurrent edits.
+- Next step: commit the catalog palette follow-up and preserve concurrent edits.
