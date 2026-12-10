@@ -1,16 +1,17 @@
+import { useEffect, useRef, useState } from 'react'
 import './community.css'
 import { photoAssets } from './photoAssets'
 import {
   Award, ArrowLeft, ArrowRight, Bell, Cake, Check, ChevronRight, Clock3, Coffee,
   Flower2, Gift, Heart, Home, ImagePlus, MapPin, MoreHorizontal, Package, Plus,
-  Send, Sparkles, Stamp, Star, Sun, Ticket, Users, Wallet, Wheat, Wrench,
+  Send, Sparkles, Stamp, Star, Sun, Ticket, Users, Wallet, Wheat, Wrench, X,
 } from 'lucide-react'
 
 function Badge({ children, tone = '' }) { return <span className={`community-badge ${tone}`}>{children}</span> }
 function Heading({ eyebrow, title, text, action }) { return <header className="community-heading"><div><div className="community-eyebrow">{eyebrow}</div><h1>{title}</h1>{text && <p>{text}</p>}</div>{action}</header> }
 function Cta({ children, onClick, secondary = false, icon: Icon = ArrowRight }) { return <button className={`community-cta ${secondary ? 'secondary' : ''}`} onClick={onClick}>{children}<Icon size={16}/></button> }
 
-function NeighborHome({ onNavigate }) {
+function NeighborHome({ onNavigate, stampCount }) {
   return <div className="community-page neighbor-home-page">
     <Heading eyebrow="BARRIO CENTRAL, QUITO" title="Hola, Daniel" text="Tu comunidad te espera." action={<button className="community-icon-action" aria-label="Notificaciones"><Bell size={18}/></button>}/>
     <section className="neighbor-question"><div><h2>¿Qué necesitas hoy?</h2><p>Describe lo que buscas y recibe propuestas de negocios confiables de tu sector.</p></div><Cta onClick={() => onNavigate('needs')} icon={Plus}>Publicar una necesidad</Cta></section>
@@ -19,7 +20,7 @@ function NeighborHome({ onNavigate }) {
       <section className="community-panel"><div className="panel-heading"><h2>Tus solicitudes recientes</h2><button className="community-text-button" onClick={() => onNavigate('requests')}>Ver todas <ArrowRight size={14}/></button></div><div className="neighbor-activity-card neighbor-birthday-activity"><img className="neighbor-birthday-photo" src={photoAssets.cake.src} alt={photoAssets.cake.alt} loading="lazy" decoding="async"/><div className="neighbor-birthday-copy"><Badge tone="answered">Propuesta disponible</Badge><h3>Cumpleaños para 15 personas</h3><p>Presupuesto <strong>$50</strong></p><button className="community-text-button" onClick={() => onNavigate('requests')}>Ver solicitud <ArrowRight size={14}/></button></div></div></section>
       <section className="community-panel"><div className="panel-heading"><h2>Propuestas recibidas</h2></div><div className="neighbor-activity-card"><Badge tone="green">Oferta colaborativa lista</Badge><h3>3 negocios participantes</h3><p>Todo cubierto · <strong>$50</strong></p><button className="community-text-button" onClick={() => onNavigate('proposal-detail')}>Ver propuesta <ArrowRight size={14}/></button></div></section>
     </div>
-    <section className="community-panel neighbor-stamp-summary"><div><span className="summary-icon"><Award size={20}/></span><span><strong>Sellos de beneficio</strong><small>3 sellos acumulados de 5</small></span></div><button className="community-text-button" onClick={() => onNavigate('rewards')}>Ver mis beneficios <ArrowRight size={14}/></button></section>
+    <section className="community-panel neighbor-stamp-summary"><div><span className="summary-icon"><Award size={20}/></span><span><strong>Sellos de beneficio</strong><small>{stampCount} sellos acumulados de 5</small></span></div><button className="community-text-button" onClick={() => onNavigate('rewards')}>Ver mis beneficios <ArrowRight size={14}/></button></section>
   </div>
 }
 function Needs({ onNavigate }) {
@@ -49,26 +50,69 @@ function Requests({ onNavigate }) {
     </div>
   </div>
 }
-function ProposalDetail({ onNavigate }) {
+function ProposalDetail({ onNavigate, confirmed, onConfirm, reviewSubmitted, rating, comment, onRatingChange, onCommentChange, onSubmitReview, reviewOpen, onReviewOpenChange }) {
+  const dialogRef = useRef(null)
+  const firstStarRef = useRef(null)
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (reviewOpen && dialog && !dialog.open) dialog.showModal()
+    if (reviewOpen) firstStarRef.current?.focus()
+    if (!reviewOpen && dialog?.open) dialog.close()
+  }, [reviewOpen])
   const shops = [['Dulces de Ana','$25','Pastel y bocaditos','4,9','36'],['Bazar Central','$10','Vasos, platos y cucharas','4,8','29'],['Papelería Creativa','$15','Decoración e invitaciones','4,9','41']]
   return <div className="community-page proposal-detail-page">
     <Heading eyebrow="BARRIO CENTRAL, QUITO" title="Tu propuesta colaborativa" text="Cumpleaños para 15 personas · 3 negocios participantes" action={<Badge tone="answered">Propuesta disponible</Badge>}/>
     <section className="community-panel proposal-shops">{shops.map(([name,price,items,rating,count],index)=><div className="proposal-shop-row" key={name}>{index === 0 ? <img className="shop-photo" src={photoAssets.ana.src} alt={photoAssets.ana.alt}/> : <span className={"shop-initial shop-"+index} aria-hidden="true">{name[0]}</span>}<span className="proposal-shop-copy"><strong>{name}</strong><small>{items}</small><small className="shop-rating"><Star size={14} fill="currentColor" aria-hidden="true"/><b>{rating}</b><span>({count} valoraciones)</span></small></span><b>{price}</b></div>)}</section>
-    <section className="community-panel proposal-total-panel"><div><span>Subtotal</span><strong>$50,00</strong></div><div><span>Total de la propuesta</span><strong>$50,00</strong></div><Badge tone="green"><Check size={13}/> Dentro de tu presupuesto ($50,00)</Badge><p>Fecha acordada: 20 de diciembre de 2026 · Modalidad de recepción: Retiro acordado</p><div className="proposal-actions"><Cta onClick={() => onNavigate('rewards')} icon={Check}>Confirmar pedido</Cta><button onClick={() => onNavigate('requests')}>Rechazar propuesta</button></div></section>
-    <section className="community-panel confirmation-card"><span className="confirmation-check"><Check size={20}/></span><h2>¡Tu pedido ha sido confirmado!</h2><p>Los tres establecimientos han recibido tu confirmación para el 20 de diciembre de 2026.</p><strong>Código de pedido AC-00025</strong><button className="community-text-button" onClick={() => onNavigate('rewards')}>Ver mis beneficios <ArrowRight size={14}/></button><button className="community-text-button" onClick={() => onNavigate('neighbor-home')}>Cerrar</button></section>
+    <section className="community-panel proposal-total-panel"><div><span>Subtotal</span><strong>$50,00</strong></div><div><span>Total de la propuesta</span><strong>$50,00</strong></div><Badge tone="green"><Check size={13}/> Dentro de tu presupuesto ($50,00)</Badge><p>Fecha acordada: 20 de diciembre de 2026 · Modalidad de recepción: Retiro acordado</p><div className="proposal-actions">{confirmed ? <Badge tone="gold"><Check size={13}/> Pedido confirmado</Badge> : <><Cta onClick={onConfirm} icon={Check}>Confirmar pedido</Cta><button onClick={() => onNavigate('requests')}>Rechazar propuesta</button></>}</div></section>
+    {confirmed && <section className="community-panel confirmation-card"><span className="confirmation-check"><Check size={20}/></span><h2>¡Tu pedido ha sido confirmado!</h2><p>Los tres establecimientos han recibido tu confirmación para el 20 de diciembre de 2026.</p><strong>Código de pedido AC-00025</strong>{reviewSubmitted ? <div className="review-saved-note"><Star size={16} fill="currentColor"/><span>Gracias por tu valoración de {rating} de 5 estrellas.</span><button className="community-text-button" onClick={() => onNavigate('rewards')}>Ver mis beneficios <ArrowRight size={14}/></button></div> : <div className="review-invite"><span>¿Cómo fue tu experiencia?</span><small>Cuéntanos y gana 1 sello de beneficio.</small><button className="community-cta" onClick={() => onReviewOpenChange(true)}>Calificar servicio <Star size={15}/></button></div>}</section>}
+    <dialog className="review-modal" ref={dialogRef} aria-labelledby="review-modal-title" onCancel={event => { event.preventDefault(); onReviewOpenChange(false) }}>
+      {!reviewSubmitted ? <form className="review-modal-content" onSubmit={event => { event.preventDefault(); if (rating > 0) onSubmitReview() }}>
+        <button className="review-modal-close" type="button" aria-label="Cerrar valoración" onClick={() => onReviewOpenChange(false)}><X size={18}/></button>
+        <span className="review-modal-check"><Check size={24}/></span>
+        <h2 id="review-modal-title">¡Pedido confirmado!</h2>
+        <p className="review-modal-intro">Los tres negocios ya recibieron tu confirmación. ¿Cómo fue tu experiencia?</p>
+        <div className="review-rating-label">Califica el servicio</div>
+        <div className="review-stars" role="group" aria-label="Calificación del servicio, de 1 a 5 estrellas">
+          {[1,2,3,4,5].map(value => <button ref={value === 1 ? firstStarRef : null} key={value} type="button" className={value <= rating ? 'selected' : ''} aria-label={`${value} ${value === 1 ? 'estrella' : 'estrellas'}`} aria-pressed={rating === value} onClick={() => onRatingChange(value)}><Star size={28} fill={value <= rating ? 'currentColor' : 'none'}/></button>)}
+        </div>
+        <label className="review-comment-label" htmlFor="proposal-review-comment">Deja un comentario <span>(opcional)</span></label>
+        <textarea id="proposal-review-comment" value={comment} onChange={event => onCommentChange(event.target.value)} maxLength={300} rows={3} placeholder="¿Qué destacarías de los negocios que te atendieron?"/>
+        <div className="review-modal-footer"><span className="review-stamp-reward"><Stamp size={18}/> +1 sello al enviar</span><button className="community-cta" type="submit" disabled={rating === 0}>Enviar valoración <ArrowRight size={16}/></button></div>
+      </form> : <div className="review-modal-content review-success" aria-live="polite">
+        <span className="review-success-mark"><Stamp size={29}/></span>
+        <h2 id="review-modal-title">¡Gracias por compartir!</h2>
+        <p>Tu valoración ayuda a que más vecinos conozcan los negocios de su barrio.</p>
+        <div className="review-earned-stamp"><span>+1</span><Stamp size={23}/><strong>Sello de beneficio</strong></div>
+        <button className="community-cta" type="button" onClick={() => { onReviewOpenChange(false); onNavigate('rewards') }}>Ver mis beneficios <ArrowRight size={16}/></button>
+      </div>}
+    </dialog>
   </div>
 }
-function Rewards({ onNavigate }) {
+function Rewards({ onNavigate, stampCount, reviewSubmitted }) {
+  const stampsRemaining = Math.max(0, 5 - stampCount)
   return <div className="community-page rewards-page">
     <Heading eyebrow="BARRIO CENTRAL" title="Mis beneficios" text="Acumula sellos digitales con cada compra completada en negocios de tu barrio."/>
-    <section className="community-panel stamp-balance"><div><div><h2>Sellos acumulados</h2><strong className="stamp-count">3 <small>de 5</small></strong></div><div className="stamp-row">{[1,2,3,4,5].map(stamp=><span className={stamp<=3?'filled':''} key={stamp}><Stamp size={19}/></span>)}</div></div><p>Te faltan 2 sellos para desbloquear tu recompensa.</p></section>
-    <section className="community-panel next-discount"><div className="reward-card-illustration"><Gift size={27}/></div><div><Badge tone="gold">RECOMPENSA</Badge><h2>Descuento en tu próxima compra</h2><p>Requiere 5 sellos acumulados</p><span className="stamps-insufficient">Sellos insuficientes</span></div><button disabled>Canjear</button></section>
-    <section className="community-panel stamp-history"><div className="panel-heading"><h2>Historial de sellos</h2></div>{[['Dulces de Ana','Compra completada'],['Bazar Central','Compra completada'],['Papelería Creativa','Compra completada']].map(([name,action])=><div className="stamp-history-row" key={name}><span className="stamp-check"><Check size={15}/></span><span><strong>{name}</strong><small>{action}</small></span><b>+1 sello</b></div>)}</section>
+    <section className="community-panel stamp-balance"><div><div><h2>Sellos acumulados</h2><strong className="stamp-count">{stampCount} <small>de 5</small></strong></div><div className="stamp-row">{[1,2,3,4,5].map(stamp=><span className={stamp<=stampCount?'filled':''} key={stamp}><Stamp size={19}/></span>)}</div></div><p>{stampsRemaining ? `Te faltan ${stampsRemaining} ${stampsRemaining === 1 ? 'sello' : 'sellos'} para desbloquear tu recompensa.` : '¡Tu recompensa está lista para canjear!'}</p></section>
+    <section className="community-panel next-discount"><div className="reward-card-illustration"><Gift size={27}/></div><div><Badge tone="gold">RECOMPENSA</Badge><h2>Descuento en tu próxima compra</h2><p>Requiere 5 sellos acumulados</p><span className={stampsRemaining ? 'stamps-insufficient' : 'stamps-ready'}>{stampsRemaining ? 'Sellos insuficientes' : '¡Lista para canjear!'}</span></div><button disabled={stampsRemaining > 0}>Canjear</button></section>
+    <section className="community-panel stamp-history"><div className="panel-heading"><h2>Historial de sellos</h2></div>{reviewSubmitted && <div className="stamp-history-row earned-review-stamp"><span className="stamp-check"><Check size={15}/></span><span><strong>Valoración de pedido AC-00025</strong><small>Gracias por compartir tu experiencia</small></span><b>+1 sello</b></div>}{[['Dulces de Ana','Compra completada'],['Bazar Central','Compra completada'],['Papelería Creativa','Compra completada']].map(([name,action])=><div className="stamp-history-row" key={name}><span className="stamp-check"><Check size={15}/></span><span><strong>{name}</strong><small>{action}</small></span><b>+1 sello</b></div>)}</section>
     <section className="community-panel stamp-how"><h2>¿Cómo funcionan los sellos?</h2><p>Cada vez que completas un pedido con un microemprendimiento local en Acolite recibes un sello digital. Al reunir cinco sellos puedes canjear un descuento en tu siguiente compra.</p><button className="community-text-button" onClick={() => onNavigate('neighbor-home')}>Volver al inicio <ArrowRight size={14}/></button></section>
   </div>
 }
 export default function CommunityScreens({ current, onNavigate }) {
+  const [stampCount, setStampCount] = useState(3)
+  const [confirmed, setConfirmed] = useState(false)
+  const [reviewOpen, setReviewOpen] = useState(false)
+  const [reviewSubmitted, setReviewSubmitted] = useState(false)
+  const [rating, setRating] = useState(0)
+  const [comment, setComment] = useState('')
   const screens = { 'neighbor-home': NeighborHome, needs: Needs, requests: Requests, 'proposal-detail': ProposalDetail, rewards: Rewards }
   const Screen = screens[current] || NeighborHome
-  return <Screen onNavigate={onNavigate}/>
+  const screenProps = { onNavigate, stampCount, reviewSubmitted }
+  if (current === 'proposal-detail') Object.assign(screenProps, {
+    confirmed, onConfirm: () => { setConfirmed(true); setReviewOpen(true) }, reviewOpen,
+    onReviewOpenChange: setReviewOpen, rating, comment, onRatingChange: setRating,
+    onCommentChange: setComment,
+    onSubmitReview: () => { if (!reviewSubmitted) { setReviewSubmitted(true); setStampCount(count => Math.min(5, count + 1)) } },
+  })
+  return <Screen {...screenProps}/>
 }

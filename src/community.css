@@ -251,3 +251,57 @@
 .community-view .reward-card-illustration,.community-view .reward-sun{color:var(--honey-ink);}
 .community-view .neighbor-mobile-nav{background:var(--white);border-top-color:var(--line);}
 .community-view .neighbor-mobile-nav button.selected{color:var(--deep-sage);}
+
+/* Violet guides actions; gold makes saved value and earned stamps easy to spot. */
+.community-view .community-page .community-cta{background:var(--brand-violet);color:#fff;}
+.community-view .community-page .community-cta:hover{background:var(--brand-violet-deep);}
+.community-view .community-page .community-cta:disabled{background:#d9d1e8;color:#5b5368;box-shadow:none;cursor:not-allowed;}
+.community-view .community-page .community-text-button{color:var(--brand-violet-ink);}
+.community-view .neighbor-mobile-nav button.selected{color:var(--brand-violet);}
+.community-view .neighbor-stamp-summary .summary-icon{background:var(--brand-gold-soft);color:var(--brand-gold-ink);}
+.community-view .confirmation-card{background:linear-gradient(135deg,var(--brand-violet-soft),var(--surface-cream) 76%);}
+.community-view .confirmation-card .confirmation-check{background:var(--brand-violet);color:#fff;}
+.community-view .confirmation-card .review-invite{background:#fffefa;border:1px solid #e4d9f2;border-radius:12px;padding:16px;display:grid;justify-items:start;gap:6px;margin-top:16px;}
+.community-view .review-invite>span{font-weight:800;color:var(--brand-violet-ink);}
+.community-view .review-invite>small{color:#655c71;}
+.community-view .review-invite .community-cta{margin-top:5px;}
+.community-view .review-saved-note{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;color:var(--brand-gold-ink);}
+.community-view .review-saved-note .community-text-button{margin-left:auto;}
+.community-view .stamp-count{color:var(--brand-gold-ink);}
+.community-view .stamp-row span.filled{color:var(--brand-gold-ink);background:var(--brand-gold-soft);}
+.community-view .next-discount button:not(:disabled){background:var(--brand-violet);color:#fff;}
+.community-view .stamps-ready{color:var(--brand-violet-ink);font-weight:800;}
+.community-view .earned-review-stamp{background:#fffcf4;}
+.community-view .earned-review-stamp .stamp-check{background:var(--brand-gold-soft);color:var(--brand-gold-ink);}
+
+.review-modal{width:min(100% - 32px,560px);max-width:560px;max-height:min(90vh,760px);padding:0;border:1px solid #e7deef;border-radius:20px;background:#fffefa;color:var(--navy);box-shadow:0 24px 80px rgba(35,24,58,.28);overflow:auto;}
+.review-modal::backdrop{background:rgba(31,23,46,.58);backdrop-filter:blur(2px);}
+.review-modal-content{position:relative;display:grid;gap:13px;padding:30px;}
+.review-modal-close{position:absolute;top:15px;right:15px;width:38px;height:38px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--brand-violet-soft);color:var(--brand-violet-ink);}
+.review-modal-check,.review-success-mark{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--brand-violet);color:#fff;box-shadow:0 7px 16px rgba(73,50,127,.2);}
+.review-modal-content h2{font:700 27px/1.15 var(--editorial);color:var(--navy);margin:2px 45px 0 0;}
+.review-modal-intro,.review-success>p{margin:0;color:#5d6a65;line-height:1.55;}
+.review-rating-label,.review-comment-label{font-weight:800;color:var(--navy);}
+.review-stars{display:flex;gap:8px;}
+.review-stars button{width:46px;height:46px;border:1px solid #e6dfeb;border-radius:12px;background:#fff;color:#8c7b9c;display:grid;place-items:center;}
+.review-stars button.selected{background:var(--brand-gold-soft);border-color:#efd995;color:var(--brand-gold-ink);}
+.review-comment-label span{font-weight:500;color:#69766f;}
+.review-modal-content textarea{width:100%;resize:vertical;min-height:92px;border:1px solid #dcd5e5;border-radius:10px;background:#fff;padding:12px;color:var(--navy);line-height:1.45;}
+.review-modal-content textarea::placeholder{color:#726a7c;}
+.review-modal-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:3px;}
+.review-stamp-reward{display:inline-flex;align-items:center;gap:7px;color:var(--brand-gold-ink);font-weight:800;}
+.review-earned-stamp{display:flex;align-items:center;gap:9px;padding:13px 15px;border-radius:12px;background:var(--brand-gold-soft);color:var(--brand-gold-ink);}
+.review-earned-stamp>span{font-size:19px;font-weight:900;}
+.review-earned-stamp strong{color:#433a2b;}
+.review-success>.community-cta{justify-self:start;margin-top:4px;}
+.review-modal :focus-visible{outline:3px solid #8b6bc4;outline-offset:3px;}
+@media(max-width:520px){
+  .review-modal{width:calc(100% - 24px);max-height:calc(100% - 24px);border-radius:17px;}
+  .review-modal-content{padding:25px 20px 21px;gap:12px;}
+  .review-modal-content h2{font-size:24px;}
+  .review-stars{gap:5px;}
+  .review-stars button{width:43px;height:43px;}
+  .review-modal-footer{align-items:stretch;}
+  .review-modal-footer .community-cta{width:100%;}
+  .community-view .review-saved-note .community-text-button{margin-left:0;}
+}

@@ -117,3 +117,23 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .auth-view .auth-aside{background:linear-gradient(135deg,var(--navy) 0%,#1d4c54 58%,var(--sage) 100%);}
 .auth-view .auth-aside h2 em{color:#f3d58d;}
 .auth-view .aside-flower{color:#f3d58d;}
+
+/* A brighter brand accent, with gold reserved for rewards and key metrics. */
+:root{
+  --brand-violet:#6546a8;
+  --brand-violet-deep:#49327f;
+  --brand-violet-soft:#eee8f8;
+  --brand-violet-ink:#4f397f;
+  --brand-gold:#e3b444;
+  --brand-gold-soft:#fbf1d6;
+  --brand-gold-ink:#76520b;
+}
+.side-nav{background:var(--brand-violet-deep);}
+.nav-link.active{box-shadow:inset 3px 0 var(--brand-gold);}
+.nav-index,.nav-note svg{color:#edcb72;}
+@media(max-width:800px){.topbar{background:var(--brand-violet-deep);}}
+.button-primary{background:var(--brand-violet);}
+.button-primary:hover{background:var(--brand-violet-deep);}
+.mobile-nav button.selected{color:var(--brand-violet);}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:var(--brand-violet);}
+::selection{background:var(--brand-violet-soft);color:var(--brand-violet-ink);}
