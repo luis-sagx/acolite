@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import EntrepreneurScreens from './EntrepreneurScreens'
 import CommunityScreens from './CommunityScreens'
+import NotificationCenter, { notificationItems } from './NotificationCenter'
 import { initialBusinessProfile, initialNeighborProfile, marketplaceOrders as initialMarketplaceOrders } from './marketplaceData'
 import './shell.css'
 import './fidelity.css'
@@ -39,6 +40,7 @@ const flows = [
   { id: 'received-proposals', label: 'Propuestas recibidas', group: 'Comunidad' },
   { id: 'proposal-detail', label: 'Detalle de propuesta', group: 'Comunidad' },
   { id: 'rewards', label: 'Mis recompensas', group: 'Comunidad' },
+  { id: 'notifications', label: 'Notificaciones', group: 'Compartido' },
 ]
 
 function Brand({ compact = false }) {
@@ -85,13 +87,13 @@ function ProductSidebar({ role, current, onNavigate }) {
     </aside>
 }
 
-function ProductHeader({ role, onNavigate }) {
+function ProductHeader({ role, onNavigate, unreadCount }) {
   const maker = role === 'entrepreneur'
   const profile = maker ? photoAssets.ana : photoAssets.daniel
   return <header className="product-header">
       <div className="mobile-brand"><Brand /></div>
       <div className="header-context"><span>{maker ? 'Tu negocio en La Floresta' : 'Tu comunidad en La Floresta'}</span></div>
-      <div className="header-actions"><button className="header-icon" aria-label="Notificaciones"><Bell size={20}/><i/></button><button className="header-profile" onClick={() => onNavigate(maker ? 'business-profile' : 'neighbor-profile')} aria-label={`Perfil de ${maker ? 'Ana Martínez' : 'Daniel'}`}><img src={profile.src} alt="" /></button></div>
+      <div className="header-actions"><button className="header-icon" onClick={() => onNavigate('notifications', { role })} aria-label={`Notificaciones${unreadCount ? `, ${unreadCount} sin leer` : ''}`}><Bell size={20}/>{unreadCount > 0 && <i/>}</button><button className="header-profile" onClick={() => onNavigate(maker ? 'business-profile' : 'neighbor-profile')} aria-label={`Perfil de ${maker ? 'Ana Martínez' : 'Daniel'}`}><img src={profile.src} alt="" /></button></div>
     </header>
 }
 
@@ -156,6 +158,7 @@ export default function App() {
   const [marketplaceOrders, setMarketplaceOrders] = useState(initialMarketplaceOrders)
   const [businessProfile, setBusinessProfile] = useState(initialBusinessProfile)
   const [neighborProfile, setNeighborProfile] = useState(initialNeighborProfile)
+  const [readNotificationIds, setReadNotificationIds] = useState([])
   const navigate = (id, context) => {
     if (context === 'maker' || context === 'neighbor') setSignupRole(context)
     setScreenContext(context && typeof context === 'object' ? context : {})
@@ -166,16 +169,21 @@ export default function App() {
     if (!order.participants.every(participant => ['Listo para retirar', 'Entregado'].includes(participant.status))) return order
     return { ...order, status: 'Entregado', statusGroup: 'Completados', participants: order.participants.map(participant => ({ ...participant, status: 'Entregado' })) }
   }))
+  const markNotificationRead = id => setReadNotificationIds(ids => ids.includes(id) ? ids : [...ids, id])
+  const markAllNotificationsRead = role => setReadNotificationIds(ids => [...new Set([...ids, ...(notificationItems[role] || []).map(item => item.id)])])
+  const notificationRole = screenContext.role === 'entrepreneur' ? 'entrepreneur' : 'neighbor'
+  const unreadCount = (notificationItems[notificationRole] || []).filter(item => !readNotificationIds.includes(item.id)).length
   const renderScreen = () => {
     if (current === 'login') return <Login onNavigate={navigate} />
     if (current === 'signup') return <Signup onNavigate={navigate} initialRole={signupRole} />
     if (current === 'microbusiness') return <BusinessForm onNavigate={navigate} />
+    if (current === 'notifications') return <NotificationCenter role={notificationRole} readIds={readNotificationIds} onMarkRead={markNotificationRead} onMarkAllRead={() => markAllNotificationsRead(notificationRole)} onNavigate={navigate}/>
     if (['dashboard', 'catalog', 'product', 'opportunities', 'opportunity-detail', 'proposals', 'offer', 'orders', 'order-detail', 'business-profile', 'performance'].includes(current)) return <EntrepreneurScreens current={current} onNavigate={navigate} selectedOrderId={screenContext.orderId} marketplaceOrders={marketplaceOrders} businessProfile={businessProfile} onBusinessProfileChange={setBusinessProfile} />
     if (['neighbor-home', 'needs', 'requests', 'request-detail', 'received-proposals', 'proposal-detail', 'neighbor-orders', 'neighbor-order-detail', 'neighbor-profile', 'rewards'].includes(current)) return <CommunityScreens current={current} onNavigate={navigate} selectedRequestId={screenContext.requestId} selectedProposalId={screenContext.proposalId} selectedOrderId={screenContext.orderId} marketplaceOrders={marketplaceOrders} onConfirmReceipt={confirmOrderReceipt} neighborProfile={neighborProfile} onNeighborProfileChange={setNeighborProfile} />
     return <Welcome onNavigate={navigate} />
   }
-  const makerView = ['dashboard', 'catalog', 'product', 'opportunities', 'opportunity-detail', 'proposals', 'offer', 'orders', 'order-detail', 'business-profile', 'performance'].includes(current)
-  const communityView = ['neighbor-home', 'needs', 'requests', 'request-detail', 'received-proposals', 'proposal-detail', 'neighbor-orders', 'neighbor-order-detail', 'neighbor-profile', 'rewards'].includes(current)
+  const makerView = ['dashboard', 'catalog', 'product', 'opportunities', 'opportunity-detail', 'proposals', 'offer', 'orders', 'order-detail', 'business-profile', 'performance'].includes(current) || (current === 'notifications' && notificationRole === 'entrepreneur')
+  const communityView = ['neighbor-home', 'needs', 'requests', 'request-detail', 'received-proposals', 'proposal-detail', 'neighbor-orders', 'neighbor-order-detail', 'neighbor-profile', 'rewards'].includes(current) || (current === 'notifications' && notificationRole === 'neighbor')
   const authView = ['login', 'signup', 'microbusiness'].includes(current)
   const appShellClass = `app-shell ${makerView ? 'maker-view' : ''} ${communityView ? 'community-view' : ''} ${authView ? 'auth-view' : ''}`
   const productRole = makerView ? 'entrepreneur' : 'neighbor'
@@ -183,7 +191,7 @@ export default function App() {
   return <div className={appShellClass}>
     {productView && <ProductSidebar role={productRole} current={current} onNavigate={navigate}/>}
     <div className="main-area">
-      {productView && <ProductHeader role={productRole} onNavigate={navigate}/>}
+      {productView && <ProductHeader role={productRole} onNavigate={navigate} unreadCount={(notificationItems[productRole] || []).filter(item => !readNotificationIds.includes(item.id)).length}/>}
       <main key={current} className={makerView ? 'screen screen-entrepreneur' : communityView ? 'screen screen-community' : current === 'welcome' ? 'screen screen-welcome' : 'screen screen-auth'}>{renderScreen()}</main>
       {productView && <ProductMobileNav role={productRole} current={current} onNavigate={navigate}/>}
     </div>
