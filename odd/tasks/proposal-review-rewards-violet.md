@@ -16,6 +16,6 @@
 
 ### Verification and completion
 
-- Work-unit commit identity: pending.
-- Review assessment: no RDD review run; continue under ordinary local delivery policy.
-- Next step: commit PR-01 and record its commit identity here. Engram resynchronization remains pending until its store is writable.
+- Work-unit commit identity: `c27a2fb` (`feat: add proposal review and reward flow`).
+- Review assessment: disabled/unmanaged; no RDD review was started, and delivery followed ordinary local policy.
+- Next step: resynchronize the full document to Engram topic `odd/proposal-review-rewards-violet/tasks` when its store is writable.
