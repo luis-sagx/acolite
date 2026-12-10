@@ -23,9 +23,9 @@ Runner: none configured for this task. Do not add tests or run tests unless requ
 Route: delegated direct. Trigger evidence: implementation spans at least two non-trivial UI files. Forecast: under 400 authored changed lines. Delivery strategy: ask-on-risk. RDD switch: not checked; no review process initiated.
 
 ## Acceptance criteria and checks
-- [ ] Wide registration form uses available horizontal space and shorter vertical flow; mobile remains a readable single column.
-- [ ] Catalog header and primary actions share one consistent violet token/treatment.
-- [ ] Review focused diff and run the Impeccable detector on changed UI files.
+- [x] Wide registration form uses available horizontal space and shorter vertical flow; mobile remains a readable single column.
+- [x] Catalog header and primary actions share one consistent violet token/treatment.
+- [x] Review focused diff and run the Impeccable detector on changed UI files; detector returned no findings.
 
 ## Tasks
 - [x] RLC-1 Reflow business registration fields responsively and compact excessive spacing. Implemented in `src/styles.css`; reviewed focused diff and Impeccable detector reported no findings for this file.
@@ -39,4 +39,5 @@ Route: delegated direct. Trigger evidence: implementation spans at least two non
 - RLC-1 verification: focused diff reviewed; Impeccable detector returned `[]` for changed UI styles. No test suite run as instructed.
 - RLC-1 commit: `9d8365c` (`style: compact business registration layout`).
 - RLC-2 verification: focused diff reviewed; Impeccable detector returned `[]` for changed UI styles. No test suite run as instructed.
-- Next step: close RLC-2 with a work-unit commit, then inspect final branch status.
+- RLC-2 commit: `c59460e` (`style: unify catalog violet palette`).
+- Next step: Engram mirror remains pending because its lock location is read-only; source changes are committed and unrelated workspace changes remain untouched.
