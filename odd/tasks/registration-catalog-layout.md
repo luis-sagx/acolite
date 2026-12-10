@@ -29,7 +29,7 @@ Route: delegated direct. Trigger evidence: implementation spans at least two non
 
 ## Tasks
 - [x] RLC-1 Reflow business registration fields responsively and compact excessive spacing. Implemented in `src/styles.css`; reviewed focused diff and Impeccable detector reported no findings for this file.
-- [ ] RLC-2 Normalize catalog violet styling and remove conflicting color overrides.
+- [x] RLC-2 Normalize catalog violet styling and remove conflicting color overrides. Scoped the catalog header and actions to the shared violet tokens in `src/entrepreneur.css`; focused diff reviewed and Impeccable detector reported no findings.
 
 ## Progress and evidence
 - Exploration: `BusinessForm` is in `src/App.jsx`; its width and layout are in `src/styles.css`. Catalog is in `src/EntrepreneurScreens.jsx` and `src/entrepreneur.css`.
@@ -37,4 +37,6 @@ Route: delegated direct. Trigger evidence: implementation spans at least two non
 - Engram mirror is pending: `engram save` could not acquire `/home/luissagnay/.engram/.instance-id.lock` because that location is read-only in this runtime. Local task file is preserved.
 - TDD source: no explicit setting found in inspected project context; effective mode treated as disabled.
 - RLC-1 verification: focused diff reviewed; Impeccable detector returned `[]` for changed UI styles. No test suite run as instructed.
-- Next step: close RLC-1 with a work-unit commit, then verify and close RLC-2.
+- RLC-1 commit: `9d8365c` (`style: compact business registration layout`).
+- RLC-2 verification: focused diff reviewed; Impeccable detector returned `[]` for changed UI styles. No test suite run as instructed.
+- Next step: close RLC-2 with a work-unit commit, then inspect final branch status.

@@ -539,3 +539,6 @@
 .maker-view .entre-page .featured-opportunity-copy .entre-button.primary{background:var(--white);color:var(--navy);box-shadow:none;}
 .maker-view .entre-page .featured-opportunity-copy .entre-button.primary:hover{background:#f4f2fc;color:var(--navy);}
 @media(max-width:800px){.maker-view .entre-page .dashboard-content-grid{gap:15px;}}
+#root .maker-view main.screen .entre-page:has(.catalog-add-actions) .entre-heading{background:var(--brand-violet-gradient);}
+#root .maker-view main.screen .entre-page:has(.catalog-add-actions) .catalog-add-actions .entre-button{border-color:var(--brand-violet);background:var(--brand-violet);color:var(--white);}
+#root .maker-view main.screen .entre-page:has(.catalog-add-actions) .catalog-add-actions .entre-button:hover{border-color:var(--brand-violet-deep);background:var(--brand-violet-deep);}
