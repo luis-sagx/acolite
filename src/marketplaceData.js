@@ -136,3 +136,15 @@ export const marketplaceOrders = [
 ]
 
 export const formatMoney = value => `$${Number(value).toFixed(2).replace('.', ',')}`
+
+export const initialBusinessProfile = {
+  name: 'Dulces de Ana', logo: '', description: 'Pastelería artesanal para celebraciones y reuniones del barrio.',
+  category: 'Pastelería y repostería', location: 'Barrio Central, Quito', phone: '099 999 9999',
+  email: 'ana@ejemplo.com', hours: 'Lun–Sáb · 08:00–18:00', delivery: true, pickup: true, available: true,
+}
+
+export const initialNeighborProfile = {
+  name: 'Daniel López', photo: '', phone: '098 765 4321', email: 'daniel@ejemplo.com',
+  address: 'Barrio Central, Quito', secondaryAddress: 'La Floresta, Quito', deliveryPreference: 'Retiro acordado',
+  orderUpdates: true, opportunityUpdates: true, rewardUpdates: true,
+}

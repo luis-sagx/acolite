@@ -372,6 +372,37 @@
 .community-view .receipt-action .community-cta:disabled{opacity:.52;cursor:not-allowed;}
 .community-view .receipt-action>small{color:var(--muted);font-size:12px;line-height:1.45;}
 @media(max-width:760px){.community-view .neighbor-order-layout{grid-template-columns:1fr;gap:14px;}.community-view .neighbor-order-products,.community-view .neighbor-order-status{padding:17px;}}
+.community-view .neighbor-profile-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(270px,.8fr);gap:20px;align-items:start;}
+.community-view .neighbor-profile-form,.community-view .neighbor-profile-summary{padding:22px;background:var(--white);border:1px solid var(--line);border-radius:18px;}
+.community-view .neighbor-profile-identity{display:flex;align-items:center;gap:12px;padding-bottom:18px;margin-bottom:17px;border-bottom:1px solid var(--line);}
+.community-view .neighbor-profile-identity img{width:54px;height:54px;object-fit:cover;border-radius:50%;}
+.community-view .neighbor-profile-identity>span{display:grid;gap:4px;flex:1;}
+.community-view .neighbor-profile-identity small{color:var(--muted);}
+.community-view .profile-photo-upload{position:relative;display:inline-flex;align-items:center;gap:5px;overflow:hidden;cursor:pointer;}
+.community-view .profile-photo-upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;}
+.community-view .neighbor-profile-form .community-field{margin-bottom:15px;}
+.community-view .neighbor-address-list{padding:13px;margin:2px 0 15px;border:1px solid var(--line);border-radius:13px;background:#fcfaff;}
+.community-view .neighbor-address-list>strong{display:block;margin-bottom:11px;color:var(--brand-violet-deep);font-size:13px;}
+.community-view .neighbor-address-list .community-field:last-child{margin-bottom:0;}
+.community-view .neighbor-profile-section{padding-top:15px;margin-top:14px;border-top:1px solid var(--line);}
+.community-view .neighbor-profile-section h2{margin:0 0 5px;font-size:18px;}
+.community-view .neighbor-profile-section>p{margin:0 0 11px;color:var(--muted);font-size:13px;}
+.community-view .profile-toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--navy);font-size:14px;}
+.community-view .profile-toggle input{width:18px;height:18px;accent-color:var(--brand-violet);}
+.community-view .security-card>div{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.community-view .security-card>div>span:last-child{display:grid;gap:3px;}
+.community-view .security-card small{color:var(--muted);font-size:12px;}
+.community-view .security-card .community-cta:disabled{opacity:.58;cursor:not-allowed;}
+.community-view .security-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#f0e9ff;color:var(--brand-violet);}
+.community-view .profile-save-note{margin:11px 0 0;color:var(--deep-sage);font-size:13px;}
+.community-view .neighbor-profile-summary{background:radial-gradient(ellipse at 90% 8%,#f5b72748 0%,transparent 29%),var(--brand-violet-gradient);border:0;box-shadow:0 15px 30px rgba(72,49,185,.16);}
+.community-view .neighbor-profile-summary h2,.community-view .neighbor-profile-summary p{color:#faf8ff;}
+.community-view .neighbor-profile-summary p{line-height:1.55;}
+.community-view .neighbor-profile-summary>div{display:flex;align-items:center;gap:9px;margin-top:13px;color:#f3efff;font-size:13px;}
+.community-view .neighbor-profile-summary .community-cta{margin-top:18px;background:var(--brand-gold-soft);color:var(--brand-gold-ink);}
+.community-view .neighbor-logout{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;padding:10px;border:1px solid #eadede;border-radius:11px;background:#fff9f7;color:#8b514d;font:inherit;cursor:pointer;}
+@media(max-width:760px){.community-view .neighbor-profile-layout{grid-template-columns:1fr;gap:14px;}.community-view .neighbor-profile-form,.community-view .neighbor-profile-summary{padding:17px;}}
+@media(max-width:540px){.community-view .neighbor-profile-identity{flex-wrap:wrap;}.community-view .neighbor-profile-identity .community-text-button{margin-left:66px;}}
 
 /* Brief, edge-only motion keeps the review controls clear during confirmation. */
 .confirmation-confetti{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none;}
