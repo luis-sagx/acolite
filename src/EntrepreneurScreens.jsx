@@ -34,7 +34,7 @@ function StatCard({ label, value, change, icon: Icon, tone }) { const isRating =
 function ProductCard({ product, onEdit }) { return <article className="product-photo-card"><img src={product.photo.src} alt={product.photo.alt} /><div className="product-photo-content"><div className="product-photo-name"><strong>{product.name}</strong><small>{product.type}</small></div><strong className="product-price">{product.price}</strong><Pill tone={product.stock === 'Agotado' ? 'muted' : 'available'}>{product.stock}</Pill><button className="row-action" onClick={onEdit}>Editar <ChevronRight size={15} /></button></div></article> }
 
 function Dashboard({ onNavigate }) {
-  return <div className="entre-page">
+  return <div className="entre-page dashboard-page">
     <SectionTitle eyebrow="DULCES DE ANA · PASTELERÍA Y REPOSTERÍA" title="Hola, Ana" text="Barrio Central, Quito" action={<button className="entre-notify" aria-label="Notificaciones"><Bell size={18}/><i/></button>}/>
     <div className="entre-stats"><StatCard label="Nuevas oportunidades" value="5" change="Compatibles con tu catálogo" icon={Eye} tone="mint"/><StatCard label="Pedidos activos" value="3" change="En coordinación" icon={ShoppingBag} tone="peach"/><StatCard label="Ingresos del mes" value="$480" change="Ventas de diciembre" icon={Coins} tone="lavender"/><StatCard label="Calificación" value="4,9" change="36 valoraciones" icon={Star} tone="gold"/></div>
     <div className="dashboard-content-grid">

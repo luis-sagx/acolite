@@ -113,17 +113,22 @@ function Welcome({ onNavigate }) {
   return <>
     <header className="welcome-brandbar"><div className="welcome-brand"><Brand/><span>Conectamos necesidades, impulsamos negocios locales</span></div><button className="welcome-login" onClick={() => onNavigate('login')}>Iniciar sesión <ArrowRight size={16}/></button></header>
     <div className="welcome-layout">
-    <section className="welcome-copy">
-      <div className="welcome-location">COMERCIO VECINAL EN QUITO</div>
-      <h1>Conectamos tu barrio</h1>
-      <p className="lead">Publica lo que necesitas en tu sector o haz crecer tu emprendimiento respondiendo a pedidos reales de vecinos cercanos.</p>
-      <h2 className="welcome-role-heading">¿Cómo deseas ingresar?</h2>
-      <div className="welcome-role-list">
-        <button className="welcome-role-card" onClick={() => onNavigate('signup', 'maker')}><span className="role-visual"><img src={photoAssets.ana.src} alt=""/><span className="role-icon"><Store size={16}/></span></span><span><strong>Soy emprendedor</strong><small>Recibe oportunidades de venta, colabora con otros locales y gestiona tus pedidos.</small></span><ArrowRight size={18}/></button>
-        <button className="welcome-role-card" onClick={() => onNavigate('signup', 'neighbor')}><span className="role-visual"><img src={photoAssets.daniel.src} alt=""/><span className="role-icon"><Users size={16}/></span></span><span><strong>Soy vecino</strong><small>Publica una necesidad, recibe propuestas a tu medida y acumula sellos de beneficio.</small></span><ArrowRight size={18}/></button>
-      </div>
-      <div className="welcome-demo"><span>Acceso rápido de demostración</span><button onClick={() => onNavigate('dashboard')}>Ana</button><button onClick={() => onNavigate('neighbor-home')}>Daniel</button></div>
-    </section>
+      <section className="welcome-copy">
+        <h1>Conectamos <span>tu barrio</span></h1>
+        <p className="lead">Publica lo que necesitas en tu sector o haz crecer tu emprendimiento respondiendo a pedidos reales de vecinos cercanos.</p>
+        <p className="welcome-location"><MapPin size={16} aria-hidden="true"/> Comercio vecinal en Quito</p>
+        <div className="welcome-market-mark" aria-hidden="true">
+          <img src="/isotipo-transparente.png" alt=""/>
+        </div>
+      </section>
+      <section className="welcome-entry" aria-labelledby="welcome-role-heading">
+        <h2 className="welcome-role-heading" id="welcome-role-heading">¿Cómo deseas ingresar?</h2>
+        <div className="welcome-role-list">
+          <button className="welcome-role-card" onClick={() => onNavigate('signup', 'maker')}><span className="role-visual"><img src={photoAssets.ana.src} alt=""/><span className="role-icon"><Store size={16}/></span></span><span><strong>Soy emprendedor</strong><small>Recibe oportunidades de venta, colabora con otros locales y gestiona tus pedidos.</small></span><ArrowRight size={18}/></button>
+          <button className="welcome-role-card" onClick={() => onNavigate('signup', 'neighbor')}><span className="role-visual"><img src={photoAssets.daniel.src} alt=""/><span className="role-icon"><Users size={16}/></span></span><span><strong>Soy vecino</strong><small>Publica una necesidad, recibe propuestas a tu medida y acumula sellos de beneficio.</small></span><ArrowRight size={18}/></button>
+        </div>
+        <div className="welcome-demo"><span>Acceso rápido de demostración</span><button onClick={() => onNavigate('dashboard')}>Ana</button><button onClick={() => onNavigate('neighbor-home')}>Daniel</button></div>
+      </section>
     </div>
   </>
 }
@@ -185,7 +190,7 @@ export default function App() {
   const makerView = ['dashboard', 'catalog', 'product', 'opportunities', 'opportunity-detail', 'proposals', 'offer', 'orders', 'order-detail', 'business-profile', 'performance'].includes(current) || (current === 'notifications' && notificationRole === 'entrepreneur')
   const communityView = ['neighbor-home', 'needs', 'requests', 'request-detail', 'received-proposals', 'proposal-detail', 'neighbor-orders', 'neighbor-order-detail', 'neighbor-profile', 'rewards'].includes(current) || (current === 'notifications' && notificationRole === 'neighbor')
   const authView = ['login', 'signup', 'microbusiness'].includes(current)
-  const appShellClass = `app-shell ${makerView ? 'maker-view' : ''} ${communityView ? 'community-view' : ''} ${authView ? 'auth-view' : ''}`
+  const appShellClass = `app-shell ${makerView ? 'maker-view' : ''} ${communityView ? 'community-view' : ''} ${authView ? 'auth-view' : ''} ${current === 'welcome' ? 'welcome-view' : ''}`
   const productRole = makerView ? 'entrepreneur' : 'neighbor'
   const productView = makerView || communityView
   return <div className={appShellClass}>
