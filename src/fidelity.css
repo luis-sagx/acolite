@@ -283,7 +283,11 @@
 .community-flow-header h1 { margin: 0; font: 700 24px var(--display); }
 .community-flow-header p { margin: 4px 0 0; font-size: 13px; }
 .community-flow-header .community-back { display: grid; width: 42px; height: 42px; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 6px; }
+.needs-page .community-back { flex: none; }
+.needs-page .community-back svg { transform: none; }
 .need-form { display: grid; gap: 14px; max-width: 850px; margin: 0 auto; padding: 20px; }
+.need-field-label { display: inline-flex; align-items: center; gap: 8px; }
+.need-field-label svg,.need-form .reference-upload svg { flex: none; color: var(--brand-violet); }
 .community-field { display: grid; gap: 6px; color: #334b50; font: 600 13px var(--body); }
 .community-field input,.community-field select,.community-field textarea { width: 100%; min-height: 42px; border: 1px solid var(--line); border-radius: 5px; padding: 9px 11px; color: var(--navy); background: #fff; font: 400 13px var(--body); }
 .community-field textarea { min-height: 88px; }

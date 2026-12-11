@@ -3,9 +3,9 @@ import './community.css'
 import { photoAssets } from './photoAssets'
 import { marketplaceProposals, marketplaceRequests } from './marketplaceData'
 import {
-  Award, ArrowLeft, ArrowRight, Bell, Cake, CalendarDays, Check, ChevronRight, Clock3, Coffee,
-  Flower2, Gift, Heart, Home, ImagePlus, MapPin, MoreHorizontal, Package, Plus, Search,
-  LockKeyhole, LogOut, Mail, Phone, Send, ShieldCheck, Sparkles, Stamp, Star, Sun, Ticket, Users, Wallet, Wheat, Wrench, X,
+  AlignLeft, Award, ArrowLeft, ArrowRight, Bell, Cake, CalendarDays, Check, ChevronRight, Clock3, Coffee,
+  FileText, Flower2, Gift, Heart, Home, ImagePlus, MapPin, MessageSquareText, MoreHorizontal, Package, Plus, Search,
+  LockKeyhole, LogOut, Mail, Phone, Send, ShieldCheck, Sparkles, Stamp, Star, Sun, Tag, Ticket, Users, Wallet, Wheat, Wrench, X,
 } from 'lucide-react'
 
 function Badge({ children, tone = '' }) { return <span className={`community-badge ${tone}`}>{children}</span> }
@@ -45,19 +45,26 @@ function NeighborHome({ onNavigate, stampCount }) {
     <section className="community-panel neighbor-stamp-summary"><div><span className="summary-icon"><Award size={20}/></span><span><strong>Sellos de beneficio</strong><small>{stampCount} sellos acumulados de 5</small></span></div><button className="community-text-button" onClick={() => onNavigate('rewards')}>Ver mis beneficios <ArrowRight size={14}/></button></section>
   </div>
 }
+function NeedFieldLabel({ icon: Icon, children }) {
+  return <span className="need-field-label"><Icon size={16} aria-hidden="true"/> {children}</span>
+}
+
 function Needs({ onNavigate }) {
   return <div className="community-page needs-page">
-    <header className="community-flow-header"><button className="community-back" onClick={() => onNavigate('neighbor-home')}><ArrowLeft size={17}/></button><div><h1>Cuéntanos qué necesitas</h1><p>Buscaremos negocios cercanos para ayudarte</p></div></header>
+    <header className="community-flow-header"><button className="community-back" type="button" aria-label="Volver al inicio" onClick={() => onNavigate('neighbor-home')}><ArrowLeft size={17} aria-hidden="true"/></button><div><h1>Cuéntanos qué necesitas</h1><p>Buscaremos negocios cercanos para ayudarte</p></div></header>
     <form className="community-panel need-form" onSubmit={event => { event.preventDefault(); onNavigate('requests') }}>
-      <label className="community-field"><span>Título de la solicitud</span><input defaultValue="Cumpleaños para 15 personas"/></label>
-      <label className="community-field"><span>Descripción detallada</span><textarea defaultValue="Necesito pastel, bocaditos variados, vasos, platos, cucharas, decoración sencilla e invitaciones para un cumpleaños familiar." rows="4"/></label>
-      <label className="community-field"><span>Categoría</span><select defaultValue="Celebraciones"><option>Celebraciones</option><option>Alimentación</option><option>Hogar</option><option>Servicios</option></select></label>
-      <label className="community-field"><span>Presupuesto máximo ($)</span><input defaultValue="50,00"/></label>
-      <div className="community-field-row"><label className="community-field"><span>Ubicación</span><input defaultValue="Barrio Central, Quito"/></label><label className="community-field"><span>Fecha requerida</span><input defaultValue="20 de diciembre de 2026"/></label></div>
-      <label className="community-field"><span>Cantidad / personas</span><input defaultValue="15 personas"/></label>
-      <fieldset className="receipt-options"><legend>Modalidad de recepción</legend><label><input type="radio" name="receipt" defaultChecked/> Retiro acordado</label><label><input type="radio" name="receipt"/> Entrega a domicilio</label></fieldset>
-      <div className="community-field"><span>Imágenes de referencia (opcional)</span><button className="reference-upload" type="button"><ImagePlus size={19}/> Adjuntar foto de referencia</button></div>
-      <label className="community-field"><span>Observaciones</span><textarea placeholder="Agrega detalles para los negocios del sector" rows="3"/></label>
+      <label className="community-field"><NeedFieldLabel icon={FileText}>Título de la solicitud</NeedFieldLabel><input defaultValue="Cumpleaños para 15 personas"/></label>
+      <label className="community-field"><NeedFieldLabel icon={AlignLeft}>Descripción detallada</NeedFieldLabel><textarea defaultValue="Necesito pastel, bocaditos variados, vasos, platos, cucharas, decoración sencilla e invitaciones para un cumpleaños familiar." rows="4"/></label>
+      <label className="community-field"><NeedFieldLabel icon={Tag}>Categoría</NeedFieldLabel><select defaultValue="Celebraciones"><option>Celebraciones</option><option>Alimentación</option><option>Hogar</option><option>Servicios</option></select></label>
+      <label className="community-field"><NeedFieldLabel icon={Wallet}>Presupuesto máximo ($)</NeedFieldLabel><input defaultValue="50,00"/></label>
+      <div className="community-field-row">
+        <label className="community-field"><NeedFieldLabel icon={MapPin}>Ubicación</NeedFieldLabel><input defaultValue="Barrio Central, Quito"/></label>
+        <label className="community-field"><NeedFieldLabel icon={CalendarDays}>Fecha requerida</NeedFieldLabel><input defaultValue="20 de diciembre de 2026"/></label>
+      </div>
+      <label className="community-field"><NeedFieldLabel icon={Users}>Cantidad / personas</NeedFieldLabel><input defaultValue="15 personas"/></label>
+      <fieldset className="receipt-options"><legend><NeedFieldLabel icon={Package}>Modalidad de recepción</NeedFieldLabel></legend><label><input type="radio" name="receipt" defaultChecked/> Retiro acordado</label><label><input type="radio" name="receipt"/> Entrega a domicilio</label></fieldset>
+      <div className="community-field"><span>Imágenes de referencia (opcional)</span><button className="reference-upload" type="button"><ImagePlus size={19} aria-hidden="true"/> Adjuntar foto de referencia</button></div>
+      <label className="community-field"><NeedFieldLabel icon={MessageSquareText}>Observaciones</NeedFieldLabel><textarea placeholder="Agrega detalles para los negocios del sector" rows="3"/></label>
       <div className="editor-actions"><button type="button" className="community-cta secondary" onClick={() => onNavigate('neighbor-home')}>Cancelar</button><Cta onClick={() => onNavigate('requests')} icon={Send}>Publicar solicitud</Cta></div>
     </form>
   </div>
