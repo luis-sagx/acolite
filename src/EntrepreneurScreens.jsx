@@ -33,10 +33,75 @@ function SectionTitle({ eyebrow, title, text, action }) { return <div className=
 function StatCard({ label, value, change, icon: Icon, tone }) { const isRating = tone === 'gold'; return <article className={`entre-stat${isRating ? ' rating-stat' : ''}`}><span className={`stat-icon ${tone}`}><Icon size={18} /></span><span className="stat-label">{label}</span><strong>{isRating && <Star className="score-star" size={17} fill="currentColor" aria-hidden="true"/>}{value}</strong><small><TrendingUp size={13} /> {change}</small></article> }
 function ProductCard({ product, onEdit }) { return <article className="product-photo-card"><img src={product.photo.src} alt={product.photo.alt} /><div className="product-photo-content"><div className="product-photo-name"><strong>{product.name}</strong><small>{product.type}</small></div><strong className="product-price">{product.price}</strong><Pill tone={product.stock === 'Agotado' ? 'muted' : 'available'}>{product.stock}</Pill><button className="row-action" onClick={onEdit}>Editar <ChevronRight size={15} /></button></div></article> }
 
+function DashboardMetric({ label, value, description, icon: Icon, emphasis = false, children }) {
+  return <div className={`dashboard-metric${emphasis ? ' dashboard-metric-income' : ''}`}>
+    <dt><Icon size={15} aria-hidden="true" />{label}</dt>
+    <dd className="dashboard-metric-value">{value}{children}</dd>
+    <dd className="dashboard-metric-note">{description}</dd>
+  </div>
+}
+
+const commercialActivity = [
+  { label: 'Solicitudes recibidas', value: 28 },
+  { label: 'Pedidos completados', value: 24 },
+]
+const commercialActivityScale = [0, 10, 20, 30]
+
+function CommercialSummary() {
+  return <section className="entre-panel commercial-summary" aria-labelledby="commercial-summary-title">
+    <div className="panel-heading">
+      <div>
+        <h2 id="commercial-summary-title">Resumen comercial</h2>
+        <p>El movimiento de Dulces de Ana</p>
+      </div>
+    </div>
+    <div className="commercial-summary-grid">
+      <figure className="commercial-activity">
+        <figcaption>Actividad comercial</figcaption>
+        <dl className="commercial-bars">
+          {commercialActivity.map(({ label, value }) => <div className="commercial-bar" key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+            <dd className="commercial-track" aria-hidden="true">
+              <span style={{ width: `${100 * value / commercialActivityScale.at(-1)}%` }} />
+            </dd>
+          </div>)}
+        </dl>
+        <div className="commercial-scale" aria-hidden="true">
+          {commercialActivityScale.map(tick => <span key={tick}>{tick}</span>)}
+        </div>
+      </figure>
+      <dl className="commercial-growth">
+        <dt><ArrowUpRight size={17} aria-hidden="true" />Evolución de ingresos</dt>
+        <dd className="commercial-growth-value">+14%</dd>
+        <dd className="commercial-growth-period">Este mes</dd>
+      </dl>
+    </div>
+    <figure className="commercial-review">
+      <blockquote>“Excelente presentación y sabor puntual para nuestra reunión.”</blockquote>
+      <figcaption><Star size={14} fill="currentColor" aria-hidden="true" />Valoración 5,0 · Vecina del sector</figcaption>
+    </figure>
+  </section>
+}
+
 function Dashboard({ onNavigate }) {
+  const rating = 4.9
   return <div className="entre-page dashboard-page">
     <SectionTitle eyebrow="DULCES DE ANA · PASTELERÍA Y REPOSTERÍA" title="Hola, Ana" text="Barrio Central, Quito" action={<button className="entre-notify" aria-label="Notificaciones"><Bell size={18}/><i/></button>}/>
-    <div className="entre-stats"><StatCard label="Nuevas oportunidades" value="5" change="Compatibles con tu catálogo" icon={Eye} tone="mint"/><StatCard label="Pedidos activos" value="3" change="En coordinación" icon={ShoppingBag} tone="peach"/><StatCard label="Ingresos del mes" value="$480" change="Ventas de diciembre" icon={Coins} tone="lavender"/><StatCard label="Calificación" value="4,9" change="36 valoraciones" icon={Star} tone="gold"/></div>
+    <dl className="dashboard-metrics">
+      <DashboardMetric label="Nuevas oportunidades" value="5" description="Compatibles con tu catálogo" icon={Eye} />
+      <DashboardMetric label="Pedidos activos" value="3" description="En coordinación" icon={ShoppingBag} />
+      <DashboardMetric label="Ingresos del mes" value="$480" description="Ventas de diciembre" icon={Coins} emphasis />
+      <DashboardMetric label="Calificación" value={`${String(rating).replace('.', ',')} / 5`} description="36 valoraciones" icon={Star}>
+        <span className="dashboard-rating-stars" aria-hidden="true">
+          {Array.from({ length: 5 }, (_, index) => <span className="dashboard-rating-star" key={index}>
+            <Star size={13} />
+            <Star size={13} fill="currentColor" style={{ clipPath: `inset(0 ${Math.max(0, index + 1 - rating) * 100}% 0 0)` }} />
+          </span>)}
+        </span>
+      </DashboardMetric>
+    </dl>
+    <CommercialSummary />
     <div className="dashboard-content-grid">
       <section className="entre-panel featured-opportunity"><div className="featured-opportunity-image"><img src={photoAssets.cake.src} alt={photoAssets.cake.alt}/></div><div className="featured-opportunity-copy"><div className="panel-heading"><div><h2>Oportunidad destacada</h2><p>Una solicitud compatible con tu catálogo.</p></div><button className="text-action" onClick={() => onNavigate('opportunities')}>Ver todas <ArrowRight size={14}/></button></div><Pill tone="available">Compatible con tu catálogo · $50</Pill><h3>Cumpleaños para 15 personas</h3><p>Barrio Central · A 800 metros · 20 de diciembre de 2026</p><p className="compatible-products">Pastel personalizado y bocaditos</p><Button onClick={() => onNavigate('opportunity-detail')} icon={ArrowRight}>Ver oportunidad</Button></div></section>
       <section className="entre-panel quick-access"><div className="panel-heading"><div><h2>Accesos rápidos</h2></div></div>
@@ -46,7 +111,6 @@ function Dashboard({ onNavigate }) {
         <button className="quick-action-tile" onClick={() => onNavigate('performance')}><span className="quick-action-icon"><TrendingUp size={18}/></span><span className="quick-action-copy"><strong>Rendimiento comercial</strong><small>Revisa tus ventas y colaboraciones</small></span><ArrowRight className="quick-action-arrow" size={17}/></button>
       </section>
     </div>
-    <section className="entre-panel commercial-summary"><div className="panel-heading"><div><h2>Resumen comercial</h2><p>El movimiento de Dulces de Ana</p></div></div><div className="commercial-summary-grid"><div><span>Solicitudes recibidas</span><strong>28</strong></div><div><span>Pedidos completados</span><strong>24</strong></div><div><span>Evolución de ingresos</span><strong>+14%</strong><small>este mes · Sep Oct Nov Dic</small></div><blockquote>“Excelente presentación y sabor puntual para nuestra reunión.”<small className="review-rating"><Star size={14} fill="currentColor" aria-hidden="true"/> Valoración 5,0 · Vecina del sector</small></blockquote></div></section>
   </div>
 }
 

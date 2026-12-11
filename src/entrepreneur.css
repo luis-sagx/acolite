@@ -165,19 +165,6 @@
 }
 .maker-view .rating-stat .score-star{flex:none;color:var(--star-gold);}
 .maker-view .stat-icon.gold{background:var(--star-gold-soft);color:var(--star-gold);}
-.maker-view .commercial-summary-grid blockquote{
-  background:linear-gradient(125deg,#fbf4e8 0%,#f7f1e6 100%);
-  border:1px solid #eadfca;
-}
-.maker-view .commercial-summary-grid .review-rating{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  color:var(--muted);
-  font-size:var(--type-meta);
-  font-weight:600;
-}
-.maker-view .review-rating svg{flex:none;color:var(--star-gold);}
 .maker-view .welcome-maker{
   background:radial-gradient(ellipse at 88% 18%,#b27a5940 0%,transparent 31%),linear-gradient(108deg,#564a65 0%,#655a72 58%,var(--honey-soft) 100%);
 }
@@ -406,72 +393,6 @@
 .maker-view .entre-page .opportunity-request-content h2{font-family:var(--editorial);}
 .maker-view .entre-page .opportunity-request-photo{background:var(--honey-soft);}
 
-/* Separate the dashboard metrics from its customer voice without extra cards. */
-.maker-view .entre-page .commercial-summary-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:20px;
-  margin-top:16px;
-}
-.maker-view .entre-page .commercial-summary-grid>div{
-  display:grid;
-  align-content:start;
-  gap:6px;
-  min-width:0;
-  padding:5px 0;
-}
-.maker-view .entre-page .commercial-summary-grid>div>span{
-  color:var(--muted);
-  font-size:var(--type-label);
-  line-height:1.35;
-}
-.maker-view .entre-page .commercial-summary-grid>div>strong{
-  display:block;
-  color:var(--ink);
-  font-size:clamp(1.25rem,1.8vw,1.5rem);
-  line-height:1.1;
-  font-variant-numeric:tabular-nums;
-}
-.maker-view .entre-page .commercial-summary-grid>div>small{
-  display:block;
-  color:var(--muted);
-  font-size:var(--type-meta);
-  line-height:1.4;
-}
-.maker-view .entre-page .commercial-summary-grid blockquote{
-  grid-column:1/-1;
-  display:grid;
-  gap:9px;
-  min-width:0;
-  margin:16px 0 0;
-  padding:15px 18px;
-  border:0;
-  border-top:1px solid #eadfca;
-  border-radius:0;
-  background:linear-gradient(100deg,#fbf4e8 0%,#fffefa 78%);
-  color:var(--muted);
-  font-size:var(--type-body);
-  line-height:1.5;
-}
-.maker-view .entre-page .commercial-summary-grid .review-rating{
-  display:flex;
-  align-items:center;
-  gap:7px;
-  color:#654c1b;
-  font-size:var(--type-meta);
-  line-height:1.4;
-  font-weight:600;
-}
-@media(max-width:800px){
-  .maker-view .entre-page .commercial-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
-  .maker-view .entre-page .commercial-summary-grid>div{padding:11px 12px;}
-}
-@media(max-width:520px){
-  .maker-view .entre-page .commercial-summary-grid{grid-template-columns:1fr;gap:7px;}
-  .maker-view .entre-page .commercial-summary-grid>div{padding:10px 12px;}
-  .maker-view .entre-page .commercial-summary-grid blockquote{margin-top:9px;padding:13px 14px;}
-}
-
 /* Violet marks available states; gold marks preparation and deadlines. */
 .maker-view .entre-page{color:var(--ink);}
 .maker-view .entre-page h1,.maker-view .entre-page h2,.maker-view .entre-page h3{color:var(--ink);}
@@ -488,11 +409,10 @@
 .maker-view .stat-icon.mint{background:var(--pale);color:var(--deep-sage);}
 .maker-view .stat-icon.peach{background:var(--terracotta-soft);color:var(--terracotta-ink);}
 .maker-view .stat-icon.gold{background:var(--honey-soft);color:var(--star-gold);}
-.maker-view .rating-stat .score-star,.maker-view .review-rating svg{color:var(--star-gold);}
+.maker-view .rating-stat .score-star{color:var(--star-gold);}
 .maker-view .welcome-maker{background:radial-gradient(ellipse at 88% 18%,#d9664b35 0%,transparent 31%),linear-gradient(108deg,var(--navy) 0%,#513a7a 58%,var(--brand-violet) 100%);}
 .maker-view .featured-opportunity,.maker-view .opportunity-request-content{background:linear-gradient(120deg,var(--surface-warm) 0%,var(--surface-cream) 48%,var(--pale) 100%);border-color:#e7ded0;}
 .maker-view .entre-page .featured-opportunity .entre-pill.available,.maker-view .entre-page .opportunity-request-content .entre-pill.available{background:var(--pale);color:var(--deep-sage);}
-.maker-view .commercial-summary-grid blockquote{background:linear-gradient(125deg,var(--surface-warm),var(--surface-cream));border-color:#e8d6c6;}
 .maker-view .product-photo-card{border-color:var(--line);background:var(--white);}
 .maker-view .catalog-tabs button.selected,.maker-view .opportunity-tabs button.selected{border-bottom-color:var(--sage);color:var(--deep-sage);}
 .maker-view .order-filters button.selected{background:var(--pale);color:var(--deep-sage);}
