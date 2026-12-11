@@ -1,7 +1,7 @@
 .app-shell {
   display: flex;
   min-height: 100vh;
-  background: #f6f4ee;
+  background: var(--paper);
 }
 
 .main-area {
@@ -25,7 +25,7 @@
   height: 100vh;
   min-height: 620px;
   background: #fffefa;
-  border-right: 1px solid #e2e6de;
+  border-right: 1px solid var(--line);
   z-index: 20;
 }
 
@@ -38,8 +38,8 @@
   justify-content: center;
   padding: 0;
   border: 0;
-  border-bottom: 1px solid #e2e6de;
-  color: #1c3247;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
   background: transparent;
   cursor: pointer;
 }
@@ -50,7 +50,7 @@
   height: 32px;
   border-radius: 6px;
   color: #fff;
-  background: #1c3247;
+  background: var(--navy);
 }
 
 .product-side-links,
@@ -68,7 +68,7 @@
   border: 0;
   border-radius: 6px;
   border-left: 2px solid transparent;
-  color: #53626c;
+  color: var(--muted);
   background: transparent;
   font: 600 13px var(--body);
   text-align: left;
@@ -76,16 +76,16 @@
   cursor: pointer;
 }
 .product-side-links button.active {
-  border-left-color: #648575;
-  color: #486a59;
-  background: #e8ede8;
+  border-left-color: var(--brand-violet);
+  color: var(--brand-violet-deep);
+  background: var(--brand-violet-wash);
 }
 .product-side-links button:hover,
-.sidebar-bottom button:hover { color: #1c3247; background: #f3f5f1; }
+.sidebar-bottom button:hover { color: var(--ink); background: var(--paper); }
 .product-side-links button span,
 .sidebar-bottom button span { display: none; }
-.sidebar-bottom { border-top: 1px solid #e2e6de; }
-.sidebar-bottom .switch-role { color: #486a59; }
+.sidebar-bottom { border-top: 1px solid var(--line); }
+.sidebar-bottom .switch-role { color: var(--brand-violet-deep); }
 
 .product-header {
   position: sticky;
@@ -100,8 +100,8 @@
   justify-content: space-between;
   gap: 18px;
   padding: 0 32px;
-  border-bottom: 1px solid #e2e6de;
-  color: #1c3247;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
   background: #fffefa;
 }
 
@@ -112,7 +112,7 @@
 .mobile-brand { display: none; }
 .header-context { display: flex; flex-direction: column; gap: 2px; }
 .header-context strong { font: 700 14px var(--display); }
-.header-context span { color: #6d7d74; font: 400 12px var(--body); }
+.header-context span { color: var(--muted); font: 400 12px var(--body); }
 .header-actions { display: flex; align-items: center; gap: 16px; }
 .header-icon {
   position: relative;
@@ -120,14 +120,14 @@
   width: 40px;
   height: 40px;
   place-items: center;
-  border: 1px solid #e2e6de;
+  border: 1px solid var(--line);
   border-radius: 6px;
   color: #344d59;
   background: #fffefa;
   cursor: pointer;
 }
-.header-icon i { position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; border: 1px solid white; border-radius: 50%; background: #648575; }
-.header-profile { display: flex; align-items: center; gap: 9px; border: 0; color: #1c3247; background: transparent; font: 600 13px var(--body); cursor: pointer; }
+.header-icon i { position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; border: 1px solid white; border-radius: 50%; background: var(--brand-violet); }
+.header-profile { display: flex; align-items: center; gap: 9px; border: 0; color: var(--ink); background: transparent; font: 600 13px var(--body); cursor: pointer; }
 .header-profile img { display: block; width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: center 38%; }
 
 .product-mobile-nav { display: none; }
@@ -140,31 +140,31 @@
   justify-content: space-between;
   gap: 20px;
   margin: 0 auto 10px;
-  color: #1c3247;
+  color: var(--ink);
 }
 .welcome-brand { display: flex; align-items: center; gap: 18px; }
 .welcome-brand .brand { gap: 10px; font-size: 23px; }
-.welcome-brand .brand-mark { width: 40px; height: 40px; border-radius: 7px; color: white; background: #1c3247; }
+.welcome-brand .brand-mark { width: 40px; height: 40px; border-radius: 7px; color: white; background: var(--navy); }
 .brand-logo { display: block; flex: none; object-fit: contain; }
 .brand-isotype { width: 40px; height: 40px; }
 .brand-compact .brand-isotype { width: 32px; height: 32px; }
 .brand-wordmark { width: 150px; height: 50px; }
 .mobile-brand .brand-wordmark { width: 126px; height: 42px; }
-.welcome-brand > span { padding-left: 18px; border-left: 1px solid #dce2d9; color: #65766d; font: 400 13px var(--body); }
+.welcome-brand > span { padding-left: 18px; border-left: 1px solid var(--line); color: var(--muted); font: 400 13px var(--body); }
 .welcome-login {
   display: inline-flex;
   min-height: 42px;
   align-items: center;
   gap: 9px;
   padding: 0 15px;
-  border: 1px solid #dce2d9;
+  border: 1px solid var(--line);
   border-radius: 6px;
-  color: #1c3247;
+  color: var(--ink);
   background: #fffefa;
   font: 600 13px var(--body);
   cursor: pointer;
 }
-.welcome-login:hover { background: #e8ede8; }
+.welcome-login:hover { background: var(--brand-violet-wash); }
 
 .screen-entrepreneur,
 .screen-community { min-width: 0; }
@@ -179,7 +179,7 @@
   .product-sidebar { flex-basis: 224px; width: 224px; }
   .sidebar-brand { justify-content: flex-start; padding-left: 16px; gap: 10px; }
   .sidebar-brand .brand { gap: 10px; }
-  .sidebar-brand .brand > span:last-child { display: block; font: 700 20px var(--display); color: #1c3247; }
+  .sidebar-brand .brand > span:last-child { display: block; font: 700 20px var(--display); color: var(--ink); }
   .product-side-links,
   .sidebar-bottom { padding-inline: 12px; }
   .product-side-links button,
@@ -198,8 +198,8 @@
     height: 64px;
     min-height: 64px;
     padding: 0 20px;
-    border-bottom: 1px solid #e2e6de;
-    box-shadow: 0 3px 12px #1c324710;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 3px 12px var(--navy)10;
   }
   .mobile-brand { display: block; }
   .mobile-brand .brand { gap: 8px; font-size: 20px; }
@@ -217,7 +217,7 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     min-height: 64px;
     padding: 0 0 env(safe-area-inset-bottom);
-    border-top: 1px solid #e2e6de;
+    border-top: 1px solid var(--line);
     background: #fffefa;
   }
   .product-mobile-nav button {
@@ -230,13 +230,13 @@
     justify-content: center;
     gap: 5px;
     border: 0;
-    color: #53626c;
+    color: var(--muted);
     background: transparent;
     font: 500 14px var(--body);
     cursor: pointer;
   }
-  .product-mobile-nav button.active { color: #486a59; font-weight: 700; }
-  .product-mobile-nav button.active::before { position: absolute; top: 0; left: 16px; right: 16px; height: 2px; background: #648575; content: ''; }
+  .product-mobile-nav button.active { color: var(--brand-violet-deep); font-weight: 700; }
+  .product-mobile-nav button.active::before { position: absolute; top: 0; left: 16px; right: 16px; height: 2px; background: var(--brand-violet); content: ''; }
   .screen-entrepreneur,
   .screen-community { padding-bottom: 94px; }
   .welcome-brandbar { min-height: 46px; margin-bottom: 0; }
@@ -262,13 +262,25 @@
 
 /* Keep role navigation aligned with the shared Mercado cálido tokens. */
 .product-sidebar{background:var(--white);border-right-color:var(--line);}
-.sidebar-brand{border-bottom-color:var(--line);color:var(--navy);}
+.sidebar-brand{border-bottom-color:var(--line);color:var(--ink);}
 .sidebar-brand .brand-mark{background:var(--navy);}
-.product-side-links button.active{border-left-color:var(--sage);color:var(--deep-sage);background:var(--pale);}
-.product-side-links button:hover,.sidebar-bottom button:hover{color:var(--navy);background:var(--surface-sage);}
+.product-side-links button.active{border-left-color:var(--brand-violet);color:var(--brand-violet-deep);background:var(--brand-violet-soft);}
+.product-side-links button:hover,.sidebar-bottom button:hover{color:var(--ink);background:var(--brand-violet-wash);}
 .sidebar-bottom{border-top-color:var(--line);}
 .sidebar-bottom .switch-role{color:var(--deep-sage);}
-.product-header{border-bottom-color:var(--line);color:var(--navy);background:var(--white);}
+.product-header{border-bottom-color:var(--line);color:var(--ink);background:var(--white);}
 .product-mobile-nav{background:var(--white);border-top-color:var(--line);}
 .product-mobile-nav button.active{color:var(--deep-sage);}
 .product-mobile-nav button.active::before{background:var(--sage);}
+
+.product-side-links button.active,.product-mobile-nav button.active{color:var(--brand-violet-deep);}
+.product-side-links button.active{border-left-color:var(--brand-gold-ink);background:var(--brand-violet-soft);}
+.product-mobile-nav button.active::before{background:var(--brand-violet);}
+.product-side-links button.active{box-shadow:inset 0 0 0 1px #ded1f1;}
+.sidebar-bottom .switch-role{color:var(--ink);}
+
+/* Bring the selected route closer to the bright violet language of Acolite. */
+.product-side-links button.active{border-left-color:transparent;background:var(--brand-violet-gradient);color:var(--white);box-shadow:0 7px 16px rgba(91,66,243,.24);}
+.product-side-links button.active svg{color:inherit;}
+.product-mobile-nav button.active{color:var(--brand-violet-strong);}
+.product-mobile-nav button.active::before{background:var(--brand-violet-strong);}

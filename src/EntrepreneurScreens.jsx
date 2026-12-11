@@ -1,5 +1,7 @@
 import './entrepreneur.css'
+import { useState } from 'react'
 import { photoAssets } from './photoAssets'
+import { marketplaceOrders, marketplaceRequests, marketplaceProposals } from './marketplaceData'
 import {
   ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Bell, CalendarDays,
   Cake, Check, ChevronRight, CircleHelp, Clock3, Coins, Coffee, Ellipsis, Eye,
@@ -31,19 +33,84 @@ function SectionTitle({ eyebrow, title, text, action }) { return <div className=
 function StatCard({ label, value, change, icon: Icon, tone }) { const isRating = tone === 'gold'; return <article className={`entre-stat${isRating ? ' rating-stat' : ''}`}><span className={`stat-icon ${tone}`}><Icon size={18} /></span><span className="stat-label">{label}</span><strong>{isRating && <Star className="score-star" size={17} fill="currentColor" aria-hidden="true"/>}{value}</strong><small><TrendingUp size={13} /> {change}</small></article> }
 function ProductCard({ product, onEdit }) { return <article className="product-photo-card"><img src={product.photo.src} alt={product.photo.alt} /><div className="product-photo-content"><div className="product-photo-name"><strong>{product.name}</strong><small>{product.type}</small></div><strong className="product-price">{product.price}</strong><Pill tone={product.stock === 'Agotado' ? 'muted' : 'available'}>{product.stock}</Pill><button className="row-action" onClick={onEdit}>Editar <ChevronRight size={15} /></button></div></article> }
 
+function DashboardMetric({ label, value, description, icon: Icon, emphasis = false, children }) {
+  return <div className={`dashboard-metric${emphasis ? ' dashboard-metric-income' : ''}`}>
+    <dt><Icon size={15} aria-hidden="true" />{label}</dt>
+    <dd className="dashboard-metric-value">{value}{children}</dd>
+    <dd className="dashboard-metric-note">{description}</dd>
+  </div>
+}
+
+const commercialActivity = [
+  { label: 'Solicitudes recibidas', value: 28 },
+  { label: 'Pedidos completados', value: 24 },
+]
+const commercialActivityScale = [0, 10, 20, 30]
+
+function CommercialSummary() {
+  return <section className="entre-panel commercial-summary" aria-labelledby="commercial-summary-title">
+    <div className="panel-heading">
+      <div>
+        <h2 id="commercial-summary-title">Resumen comercial</h2>
+        <p>El movimiento de Dulces de Ana</p>
+      </div>
+    </div>
+    <div className="commercial-summary-grid">
+      <figure className="commercial-activity">
+        <figcaption>Actividad comercial</figcaption>
+        <dl className="commercial-bars">
+          {commercialActivity.map(({ label, value }) => <div className="commercial-bar" key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+            <dd className="commercial-track" aria-hidden="true">
+              <span style={{ width: `${100 * value / commercialActivityScale.at(-1)}%` }} />
+            </dd>
+          </div>)}
+        </dl>
+        <div className="commercial-scale" aria-hidden="true">
+          {commercialActivityScale.map(tick => <span key={tick}>{tick}</span>)}
+        </div>
+      </figure>
+      <dl className="commercial-growth">
+        <dt><ArrowUpRight size={17} aria-hidden="true" />Evolución de ingresos</dt>
+        <dd className="commercial-growth-value">+14%</dd>
+        <dd className="commercial-growth-period">Este mes</dd>
+      </dl>
+    </div>
+    <figure className="commercial-review">
+      <blockquote>“Excelente presentación y sabor puntual para nuestra reunión.”</blockquote>
+      <figcaption><Star size={14} fill="currentColor" aria-hidden="true" />Valoración 5,0 · Vecina del sector</figcaption>
+    </figure>
+  </section>
+}
+
 function Dashboard({ onNavigate }) {
-  return <div className="entre-page">
+  const rating = 4.9
+  return <div className="entre-page dashboard-page">
     <SectionTitle eyebrow="DULCES DE ANA · PASTELERÍA Y REPOSTERÍA" title="Hola, Ana" text="Barrio Central, Quito" action={<button className="entre-notify" aria-label="Notificaciones"><Bell size={18}/><i/></button>}/>
-    <div className="entre-stats"><StatCard label="Nuevas oportunidades" value="5" change="Compatibles con tu catálogo" icon={Eye} tone="mint"/><StatCard label="Pedidos activos" value="3" change="En coordinación" icon={ShoppingBag} tone="peach"/><StatCard label="Ingresos del mes" value="$480" change="Ventas de diciembre" icon={Coins} tone="lavender"/><StatCard label="Calificación" value="4,9" change="36 valoraciones" icon={Star} tone="gold"/></div>
+    <dl className="dashboard-metrics">
+      <DashboardMetric label="Nuevas oportunidades" value="5" description="Compatibles con tu catálogo" icon={Eye} />
+      <DashboardMetric label="Pedidos activos" value="3" description="En coordinación" icon={ShoppingBag} />
+      <DashboardMetric label="Ingresos del mes" value="$480" description="Ventas de diciembre" icon={Coins} emphasis />
+      <DashboardMetric label="Calificación" value={`${String(rating).replace('.', ',')} / 5`} description="36 valoraciones" icon={Star}>
+        <span className="dashboard-rating-stars" aria-hidden="true">
+          {Array.from({ length: 5 }, (_, index) => <span className="dashboard-rating-star" key={index}>
+            <Star size={13} />
+            <Star size={13} fill="currentColor" style={{ clipPath: `inset(0 ${Math.max(0, index + 1 - rating) * 100}% 0 0)` }} />
+          </span>)}
+        </span>
+      </DashboardMetric>
+    </dl>
+    <CommercialSummary />
     <div className="dashboard-content-grid">
       <section className="entre-panel featured-opportunity"><div className="featured-opportunity-image"><img src={photoAssets.cake.src} alt={photoAssets.cake.alt}/></div><div className="featured-opportunity-copy"><div className="panel-heading"><div><h2>Oportunidad destacada</h2><p>Una solicitud compatible con tu catálogo.</p></div><button className="text-action" onClick={() => onNavigate('opportunities')}>Ver todas <ArrowRight size={14}/></button></div><Pill tone="available">Compatible con tu catálogo · $50</Pill><h3>Cumpleaños para 15 personas</h3><p>Barrio Central · A 800 metros · 20 de diciembre de 2026</p><p className="compatible-products">Pastel personalizado y bocaditos</p><Button onClick={() => onNavigate('opportunity-detail')} icon={ArrowRight}>Ver oportunidad</Button></div></section>
       <section className="entre-panel quick-access"><div className="panel-heading"><div><h2>Accesos rápidos</h2></div></div>
         <button className="quick-action-tile" onClick={() => onNavigate('product')}><span className="quick-action-icon"><Plus size={19}/></span><span className="quick-action-copy"><strong>Agregar producto</strong><small>Publica algo nuevo en tu catálogo</small></span><ArrowRight className="quick-action-arrow" size={17}/></button>
         <button className="quick-action-tile" onClick={() => onNavigate('opportunities')}><span className="quick-action-icon"><BriefcaseBusiness size={18}/></span><span className="quick-action-copy"><strong>Ver oportunidades</strong><small>Encuentra pedidos de tu sector</small></span><ArrowRight className="quick-action-arrow" size={17}/></button>
         <button className="quick-action-tile" onClick={() => onNavigate('orders')}><span className="quick-action-icon"><Package size={18}/></span><span className="quick-action-copy"><strong>Consultar pedido</strong><small>Revisa la coordinación actual</small></span><ArrowRight className="quick-action-arrow" size={17}/></button>
+        <button className="quick-action-tile" onClick={() => onNavigate('performance')}><span className="quick-action-icon"><TrendingUp size={18}/></span><span className="quick-action-copy"><strong>Rendimiento comercial</strong><small>Revisa tus ventas y colaboraciones</small></span><ArrowRight className="quick-action-arrow" size={17}/></button>
       </section>
     </div>
-    <section className="entre-panel commercial-summary"><div className="panel-heading"><div><h2>Resumen comercial</h2><p>El movimiento de Dulces de Ana</p></div></div><div className="commercial-summary-grid"><div><span>Solicitudes recibidas</span><strong>28</strong></div><div><span>Pedidos completados</span><strong>24</strong></div><div><span>Evolución de ingresos</span><strong>+14%</strong><small>este mes · Sep Oct Nov Dic</small></div><blockquote>“Excelente presentación y sabor puntual para nuestra reunión.”<small className="review-rating"><Star size={14} fill="currentColor" aria-hidden="true"/> Valoración 5,0 · Vecina del sector</small></blockquote></div></section>
   </div>
 }
 
@@ -88,15 +155,55 @@ function Offer({ onNavigate }) {
   </div>
 }
 
-function Orders() {
-  return <div className="entre-page"><SectionTitle eyebrow="PEDIDO COLABORATIVO" title="Pedido AC-00025" text="Cumpleaños para 15 personas · En preparación" action={<Pill tone="preparing">En preparación</Pill>} />
-    <section className="entre-panel order-detail-summary"><div><strong>Comprador: Daniel</strong><span>Barrio Central · 20 dic 2026 · Retiro acordado</span></div><Button kind="outline" icon={MessageCircle}>Contactar</Button></section>
-    <div className="order-detail-grid"><section className="entre-panel order-list"><div className="panel-heading"><div><h2>Productos de Dulces de Ana</h2></div><Pill tone="available">Total Dulces de Ana $25,00</Pill></div><div className="order-product"><Package size={18}/><span><strong>1 × Pastel personalizado</strong></span><b>$15,00</b></div><div className="order-product"><Package size={18}/><span><strong>1 × Bocaditos surtidos (30 u.)</strong></span><b>$10,00</b></div><h3>Otros negocios participantes</h3><div className="collab-person"><span className="collab-avatar avatar-peach">B</span><span><strong>Bazar Central</strong><small>Vasos, platos y cucharas</small></span><Pill tone="ready">Listo para retirar</Pill></div><div className="collab-person"><span className="collab-avatar avatar-sage">P</span><span><strong>Papelería Creativa</strong><small>Decoración e invitaciones</small></span><Pill tone="preparing">En preparación</Pill></div></section><aside className="entre-panel order-timeline"><h2>Seguimiento del pedido</h2>{['Confirmado','En preparación (actual)','Listo para retirar','Entregado'].map((step,index)=><div className={`timeline-step ${index<2?'done':''}`} key={step}><i/>{step}</div>)}<Button onClick={() => onNavigate('offer')}>Ver oferta colaborativa</Button><Button kind="outline" icon={MessageCircle}>Contactar</Button></aside></div>
+function Orders({ onNavigate, marketplaceOrders = seededOrders }) {
+  const [query, setQuery] = useState('')
+  const [status, setStatus] = useState('Todos')
+  const visibleOrders = marketplaceOrders.filter(order => {
+    const matchesQuery = `${order.id} ${order.buyer} ${order.businessProducts.map(product => product.name).join(' ')}`.toLowerCase().includes(query.toLowerCase())
+    return matchesQuery && (status === 'Todos' || order.statusGroup === status)
+  })
+  return <div className="entre-page"><SectionTitle eyebrow="DULCES DE ANA" title="Gestión de pedidos" text="Consulta tus aportaciones y el estado de cada pedido." />
+    <section className="entre-panel marketplace-list-panel"><div className="marketplace-list-toolbar"><label className="marketplace-search"><Search size={17}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Buscar código, comprador o producto" aria-label="Buscar pedidos"/></label><label className="marketplace-filter">Estado<select value={status} onChange={event => setStatus(event.target.value)}><option>Todos</option><option>Activos</option><option>Completados</option><option>Cancelados</option></select></label></div>
+      <div className="marketplace-record-list">{visibleOrders.map(order => <article className="marketplace-record" key={order.id}><div className="marketplace-record-main"><div className="marketplace-record-heading"><span className="record-code">{order.id}</span><Pill tone={order.status === 'En preparación' ? 'preparing' : order.status === 'Entregado' ? 'ready' : 'muted'}>{order.status}</Pill></div><h2>{order.buyer}</h2><p>{order.businessProducts.map(item => `${item.detail} · ${item.name}`).join(' / ')}</p><div className="marketplace-record-meta"><span><CalendarDays size={14}/>{order.deliveryDate}</span><span><Package size={14}/>{order.businessProducts.length} productos</span></div></div><div className="marketplace-record-value"><small>Valor de tu negocio</small><strong>{order.businessValue}</strong><button className="text-action" onClick={() => onNavigate('order-detail', { orderId: order.id })}>Ver detalle <ArrowRight size={14}/></button></div></article>)}</div>
+      {visibleOrders.length === 0 && <div className="marketplace-empty">No hay pedidos que coincidan con la búsqueda.</div>}
+    </section>
   </div>
 }
 
-export default function EntrepreneurScreens({ current, onNavigate }) {
-  const screens = { dashboard: Dashboard, catalog: Catalog, product: ProductEditor, opportunities: Opportunities, 'opportunity-detail': OpportunityDetail, proposals: Proposals, offer: Offer, orders: Orders }
+function OrderDetail({ onNavigate, selectedOrderId, marketplaceOrders = seededOrders }) {
+  const order = marketplaceOrders.find(item => item.id === selectedOrderId) || marketplaceOrders[0]
+  const offerRoute = order.proposalId === 'PROP-00032' ? 'offer' : 'orders'
+  return <div className="entre-page"><button className="back-action" onClick={() => onNavigate('orders')}><ArrowLeft size={16}/> Volver a pedidos</button><SectionTitle eyebrow="PEDIDO COLABORATIVO" title={`Pedido ${order.id}`} text={`${order.requestId} · ${order.status}`} action={<Pill tone={order.status === 'En preparación' ? 'preparing' : order.status === 'Entregado' ? 'ready' : 'muted'}>{order.status}</Pill>} />
+    <section className="entre-panel order-detail-summary"><div><strong>Comprador: {order.buyer}</strong><span>{order.buyerLocation} · {order.deliveryDate} · {order.fulfillment}</span></div><Button kind="outline" icon={MessageCircle}>Contactar</Button></section>
+    <div className="order-detail-grid"><section className="entre-panel order-list"><div className="panel-heading"><div><h2>Productos de Dulces de Ana</h2></div><Pill tone="available">Total Dulces de Ana {order.businessValue}</Pill></div>{order.businessProducts.map(product => <div className="order-product" key={product.name}><Package size={18}/><span><strong>{product.detail} × {product.name}</strong></span><b>{product.amount}</b></div>)}<h3>Otros negocios participantes</h3>{order.participants.filter(participant => participant.name !== 'Dulces de Ana').map((participant,index) => <div className="collab-person" key={participant.name}><span className={`collab-avatar ${index % 2 ? 'avatar-sage' : 'avatar-peach'}`}>{participant.name[0]}</span><span><strong>{participant.name}</strong><small>{participant.products}</small></span><Pill tone={participant.status === 'Listo para retirar' ? 'ready' : participant.status === 'Cancelado' ? 'muted' : 'preparing'}>{participant.status}</Pill></div>)}</section><aside className="entre-panel order-timeline"><h2>Seguimiento del pedido</h2>{['Confirmado','En preparación','Listo para retirar','Entregado'].map((step,index)=><div className={`timeline-step ${index <= (order.status === 'Entregado' ? 3 : order.status === 'En preparación' ? 1 : 0) ? 'done' : ''}`} key={step}><i/>{step}{step === order.status && ' (actual)'}</div>)}<Button onClick={() => onNavigate(offerRoute)}>Ver oferta colaborativa</Button><Button kind="outline" icon={MessageCircle}>Contactar</Button></aside></div>
+  </div>
+}
+
+function BusinessProfile({ onNavigate, businessProfile, onBusinessProfileChange }) {
+  const [saved, setSaved] = useState(false)
+  const update = (field, value) => { onBusinessProfileChange(profile => ({ ...profile, [field]: value })); setSaved(false) }
+  const field = (label, key, placeholder = '') => <label className="field-block"><span>{label}</span><input value={businessProfile[key]} placeholder={placeholder} onChange={event => update(key, event.target.value)}/></label>
+  return <div className="entre-page"><button className="back-action" onClick={() => onNavigate('dashboard')}><ArrowLeft size={16}/> Volver al inicio</button><SectionTitle eyebrow="CONFIGURACIÓN DEL NEGOCIO" title={`Perfil de ${businessProfile.name}`} text="Mantén al día la información que ven los vecinos." action={<Pill tone={businessProfile.available ? 'available' : 'muted'}>{businessProfile.available ? 'Disponible' : 'Pausado'}</Pill>}/><div className="business-profile-layout"><section className="entre-panel business-profile-form"><div className="business-profile-brand"><img src={businessProfile.logo || photoAssets.ana.src} alt={`Logotipo de ${businessProfile.name}`}/><span><strong>Logotipo del negocio</strong><small>Imagen de muestra · editable en este prototipo</small></span><label className="entre-button outline profile-upload">Cambiar imagen<input type="file" accept="image/*" aria-label="Cambiar logotipo" onChange={event => { const file = event.target.files?.[0]; if (file) update('logo', URL.createObjectURL(file)) }}/></label></div>{field('Nombre comercial','name')}<div className="field-block"><label htmlFor="business-description">Descripción</label><textarea id="business-description" value={businessProfile.description} onChange={event => update('description',event.target.value)} rows="3"/></div><div className="field-row"><div className="field-block"><label htmlFor="business-category">Categoría</label><select id="business-category" value={businessProfile.category} onChange={event => update('category',event.target.value)}><option>Pastelería y repostería</option><option>Alimentación preparada</option><option>Papelería y detalles</option><option>Bazar y suministros</option></select></div>{field('Ubicación','location')}</div><div className="field-row">{field('Teléfono','phone')}{field('Correo electrónico','email')}</div>{field('Horarios de atención','hours')}<fieldset className="business-delivery-settings"><legend>Modalidades de entrega</legend><label><input type="checkbox" checked={businessProfile.pickup} onChange={event => update('pickup',event.target.checked)}/> Retiro en el negocio</label><label><input type="checkbox" checked={businessProfile.delivery} onChange={event => update('delivery',event.target.checked)}/> Entrega en el sector</label></fieldset><label className="business-availability"><input type="checkbox" checked={businessProfile.available} onChange={event => update('available',event.target.checked)}/><span><strong>Negocio disponible</strong><small>Recibir solicitudes compatibles</small></span></label><div className="editor-actions"><Button kind="quiet" onClick={() => onNavigate('dashboard')}>Cancelar</Button><Button icon={Check} onClick={() => setSaved(true)}>Guardar cambios</Button></div>{saved && <p className="profile-save-note" role="status">Cambios guardados durante esta sesión.</p>}</section><aside className="entre-panel business-profile-preview"><Pill tone={businessProfile.available ? 'available' : 'muted'}>{businessProfile.available ? 'Abierto a pedidos' : 'No disponible'}</Pill><h2>{businessProfile.name}</h2><p>{businessProfile.description}</p><div><Store size={15}/>{businessProfile.category}</div><div><MapPin size={15}/>{businessProfile.location}</div><div><Clock3 size={15}/>{businessProfile.hours}</div></aside></div></div>
+}
+
+function BusinessPerformance({ onNavigate, marketplaceOrders, businessProfile }) {
+  const nonCancelled = marketplaceOrders.filter(order => order.statusGroup !== 'Cancelados')
+  const completed = nonCancelled.filter(order => order.statusGroup === 'Completados')
+  const income = completed.reduce((sum, order) => sum + Number(order.businessValue.replace('$','').replace(',','.')), 0)
+  const acceptedRatio = Math.round((nonCancelled.length / Math.max(1, marketplaceProposals.length)) * 100)
+  const collaborators = [...new Set(nonCancelled.flatMap(order => order.participants.map(item => item.name)).filter(name => name !== businessProfile.name))]
+  const activity = marketplaceOrders.map(order => ({ id: order.id, date: order.deliveryDate.split(' ')[0], amount: Number(order.businessValue.replace('$','').replace(',','.')), status: order.status }))
+  const maxValue = Math.max(...activity.map(item => item.amount), 1)
+  const productCounts = nonCancelled.flatMap(order => order.businessProducts.map(item => item.name)).reduce((counts, name) => ({ ...counts, [name]: (counts[name] || 0) + 1 }), {})
+  const topProducts = Object.entries(productCounts).sort(([,a], [,b]) => b - a).slice(0,4)
+  return <div className="entre-page"><button className="back-action" onClick={() => onNavigate('dashboard')}><ArrowLeft size={16}/> Volver al inicio</button><SectionTitle eyebrow="DULCES DE ANA · DATOS DE MUESTRA" title="Rendimiento comercial" text="Una vista de los pedidos y oportunidades que aparecen en este prototipo." action={<Button kind="outline" onClick={() => onNavigate('business-profile')} icon={Store}>Perfil del negocio</Button>}/><div className="performance-stat-grid"><StatCard label="Ingresos completados" value={formatPerformanceMoney(income)} change="Según pedidos completados" icon={Coins} tone="gold"/><StatCard label="Solicitudes recibidas" value={String(marketplaceRequests.length)} change="Solicitudes de muestra" icon={Eye} tone="lavender"/><StatCard label="Conversión a pedido" value={`${acceptedRatio}%`} change={`${nonCancelled.length} pedidos de ${marketplaceProposals.length} propuestas`} icon={TrendingUp} tone="mint"/><StatCard label="Pedidos completados" value={String(completed.length)} change="En los datos de muestra" icon={Package} tone="peach"/></div><div className="performance-content-grid"><section className="entre-panel performance-chart-panel"><div className="panel-heading"><div><h2>Ventas vinculadas a pedidos</h2><p>Valor de la aportación por código de pedido</p></div><Pill tone="deadline">Muestra local</Pill></div><div className="performance-bars">{activity.map(item=><div className="performance-bar-row" key={item.id}><span>{item.id}<small>{item.date} dic · {item.status}</small></span><div className="performance-track"><i style={{width:`${Math.max(8,item.amount/maxValue*100)}%`}}/></div><strong>{formatPerformanceMoney(item.amount)}</strong></div>)}</div><p className="performance-footnote">Los importes ilustran el valor de cada aportación registrada en los pedidos de ejemplo.</p></section><aside className="entre-panel performance-side"><div className="panel-heading"><div><h2>Resumen del negocio</h2></div></div><div className="performance-side-stat"><span>Calificación de muestra</span><strong><Star size={16} fill="currentColor"/> 4,9</strong></div><div className="performance-side-stat"><span>Negocios colaboradores</span><strong>{collaborators.length}</strong></div><div className="collaborator-chips">{collaborators.map(name=><Pill key={name} tone="available">{name}</Pill>)}</div><h3>Productos más vendidos</h3>{topProducts.map(([product,count])=><div className="performance-product" key={product}><Package size={15}/><span>{product}</span><b>{count} pedidos</b></div>)}</aside></div></div>
+}
+
+const formatPerformanceMoney = value => `$${value.toFixed(2).replace('.', ',')}`
+
+const seededOrders = marketplaceOrders
+export default function EntrepreneurScreens({ current, onNavigate, selectedOrderId, marketplaceOrders: sharedOrders, businessProfile, onBusinessProfileChange }) {
+  const screens = { dashboard: Dashboard, catalog: Catalog, product: ProductEditor, opportunities: Opportunities, 'opportunity-detail': OpportunityDetail, proposals: Proposals, offer: Offer, orders: Orders, 'order-detail': OrderDetail, 'business-profile': BusinessProfile, performance: BusinessPerformance }
   const Screen = screens[current] || Dashboard
-  return <Screen current={current} onNavigate={onNavigate}/>
+  return <Screen current={current} onNavigate={onNavigate} selectedOrderId={selectedOrderId} marketplaceOrders={sharedOrders || seededOrders} businessProfile={businessProfile} onBusinessProfileChange={onBusinessProfileChange}/>
 }
