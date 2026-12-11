@@ -67,7 +67,6 @@
 .welcome-market-mark img {
   display: block;
   width: 61%;
-  filter: brightness(0) saturate(100%) invert(14%) sepia(38%) saturate(2739%) hue-rotate(245deg);
 }
 .welcome-market-mark::before,
 .welcome-market-mark::after {
