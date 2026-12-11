@@ -1,5 +1,5 @@
-.notification-page{width:min(100%,1120px);margin:0 auto;padding:24px 32px 44px;color:var(--navy);}
-.notification-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:8px 0;border:0;background:transparent;color:var(--brand-violet-deep);font:600 13px var(--body);cursor:pointer;}
+.notification-page{width:min(100%,1120px);margin:0 auto;padding:24px 32px 44px;color:var(--ink);}
+.notification-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:8px 0;border:0;background:transparent;color:var(--ink);font:600 13px var(--body);cursor:pointer;}
 .notification-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:22px;padding:23px 27px;border-radius:18px;background:radial-gradient(ellipse at 87% 12%,#f5b72748 0%,transparent 25%),var(--brand-violet-gradient);box-shadow:0 14px 28px rgba(72,49,185,.18);}
 .notification-heading>div>span{color:#fff0bd;font-size:11px;font-weight:800;letter-spacing:.1em;}
 .notification-heading h1{margin:6px 0 4px;color:#fff;font:700 34px/1.08 var(--display);letter-spacing:-.025em;}
@@ -25,9 +25,9 @@
 .notification-pedidos{background:#e8f3ef;color:#2a7263;}
 .notification-copy{min-width:0;}
 .notification-item-meta{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px;}
-.notification-item-meta>span{color:var(--brand-violet-deep);font-weight:700;}
-.notification-item-meta time{color:#8a8490;}
-.notification-copy h2{margin:5px 0 3px;color:var(--navy);font-size:15px;line-height:1.3;}
+.notification-item-meta>span{color:var(--ink);font-weight:700;}
+.notification-item-meta time{color:var(--muted);}
+.notification-copy h2{margin:5px 0 3px;color:var(--ink);font-size:15px;line-height:1.3;}
 .notification-copy p{margin:0;color:var(--muted);font-size:13px;line-height:1.5;}
 .notification-action{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:0;border:0;background:transparent;color:var(--brand-violet-deep);font:700 12px var(--body);cursor:pointer;}
 .notification-read-state{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:10px;white-space:nowrap;}
