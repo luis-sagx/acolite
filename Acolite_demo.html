@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acolíte | Demo interactivo</title>
+<style>
+:root{
+  --primary:#5b42f3;
+  --primary-dark:#462fd6;
+  --accent:#19b5a6;
+  --coral:#ff8a7a;
+  --gold:#f5b727;
+  --bg:#f2f0fc;
+  --card:#ffffff;
+  --soft:#f5f3ff;
+  --mint:#e8faf6;
+  --ink:#1e1b3a;
+  --muted:#686584;
+  --line:#e5e1f7;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at top left,#e9e4ff 0%,#f4f2fc 55%,#eef8f6 100%);
+  font-family:Inter,system-ui,-apple-system,Arial,sans-serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+header{
+  background:linear-gradient(110deg,#5b42f3,#7a5cff 65%,#19b5a6);
+  color:#fff;
+  padding:16px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+  box-shadow:0 8px 24px rgba(91,66,243,.18);
+}
+.brand-wrap{display:flex;align-items:center;gap:12px}
+.logo-badge{
+  width:44px;height:44px;border-radius:13px;
+  background:#fff;color:var(--primary);
+  display:grid;place-items:center;font-weight:900;font-size:21px;
+  box-shadow:0 4px 12px rgba(0,0,0,.12);position:relative;
+}
+.logo-badge::after{
+  content:"🏪";font-size:13px;position:absolute;top:-5px;right:-5px;
+  background:#fff;border-radius:99px;padding:1px 3px;
+}
+.brand{font-size:24px;font-weight:900;letter-spacing:.3px;line-height:1.05}
+.brand-sub{font-size:12px;opacity:.92}
+.tag{
+  font-size:12px;font-weight:700;background:rgba(255,255,255,.18);
+  padding:7px 12px;border-radius:999px;backdrop-filter:blur(4px);
+}
+main{
+  max-width:1120px;margin:24px auto;padding:0 16px;
+  display:grid;grid-template-columns:265px 1fr;gap:20px;align-items:start;
+}
+nav,.panel{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:22px;box-shadow:0 10px 30px rgba(30,27,58,.06);
+}
+nav{padding:16px;position:sticky;top:16px}
+nav h3{margin:4px 8px 10px;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.navbtn{
+  width:100%;text-align:left;border:0;background:transparent;
+  padding:11px 12px;border-radius:13px;margin:2px 0;
+  color:var(--ink);font-weight:700;font-size:13.5px;cursor:pointer;
+  display:flex;align-items:center;gap:8px;transition:.15s;
+}
+.navbtn:hover{background:var(--soft);color:var(--primary)}
+.navbtn.active{background:var(--primary);color:#fff;box-shadow:0 6px 16px rgba(91,66,243,.25)}
+.role-pill{
+  margin:14px 4px 4px;padding:12px;border-radius:15px;background:var(--soft);
+  border:1px solid var(--line);font-size:12px;
+}
+.role-pill b{display:block;color:var(--primary);margin-bottom:4px}
+.panel{padding:24px;min-height:640px}
+.eyebrow{color:var(--primary);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.9px}
+h1{font-size:26px;margin:6px 0 8px}
+h2{font-size:19px;margin:0 0 8px}
+p{color:var(--muted);line-height:1.5;margin:0 0 12px}
+
+/* Vista Inicio Cliente */
+.top-greet{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.user-chip{display:flex;align-items:center;gap:10px}
+.avatar{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,#ffd6e0,#ffe8b3);
+  display:grid;place-items:center;font-size:22px;border:2px solid var(--line);
+}
+.coin-pill{
+  background:#fff8e1;border:1px solid #f7df94;color:#8a5a00;
+  font-weight:800;font-size:13px;padding:7px 12px;border-radius:999px;
+}
+.search-box{
+  display:flex;align-items:center;gap:8px;background:var(--soft);
+  border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:16px;
+}
+.search-box input{border:0;background:transparent;padding:0;outline:none;font-size:14px}
+.promo-banner{
+  background:linear-gradient(115deg,#664cf7,#8668ff);color:#fff;
+  border-radius:20px;padding:18px 20px;display:flex;align-items:center;
+  justify-content:space-between;gap:14px;margin-bottom:18px;
+}
+.promo-banner p{color:rgba(255,255,255,.9);margin:4px 0 12px;font-size:13.5px}
+.cake-art{font-size:64px;line-height:1;filter:drop-shadow(0 8px 14px rgba(0,0,0,.18))}
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin:16px 0 10px}
+.sec-head h3{margin:0;font-size:16px}
+.link-btn{border:0;background:none;color:var(--primary);font-weight:800;font-size:13px;cursor:pointer}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cat-card{
+  background:var(--soft);border:1px solid var(--line);border-radius:16px;
+  padding:12px 8px;text-align:center;cursor:pointer;transition:.15s;
+}
+.cat-card:hover,.cat-card.selected{border-color:var(--primary);background:#ece7ff}
+.cat-card span{display:block;font-size:26px;margin-bottom:4px}
+.cat-card b{font-size:12.5px}
+
+/* Tarjetas y listas */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+.card{
+  border:1px solid var(--line);border-radius:17px;overflow:hidden;
+  background:#fff;transition:.15s;
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(30,27,58,.07)}
+.photo{
+  height:104px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#f6f3ff,#e7faf6);font-size:44px;
+}
+.cardbody{padding:12px}
+.cardbody h3{font-size:15px;margin:0 0 3px}
+.meta{font-size:12px;color:var(--muted)}
+.stars{color:#e59e10;font-weight:800;font-size:12.5px;margin:5px 0}
+.price{font-weight:900;color:var(--primary);font-size:18px}
+
+/* Selector de perfil */
+.role-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:18px 0}
+.role-card{
+  border:2px solid var(--line);border-radius:20px;padding:20px;
+  background:#fff;text-align:left;cursor:pointer;transition:.15s;
+}
+.role-card:hover,.role-card.active{border-color:var(--primary);background:var(--soft)}
+.role-card .ico{font-size:44px;margin-bottom:8px}
+.role-card h3{margin:0 0 6px;font-size:18px}
+
+/* Chat Asistente Acolíte */
+.chat-box{
+  border:1px solid var(--line);border-radius:20px;background:#faf9ff;
+  padding:16px;margin:14px 0;display:flex;flex-direction:column;gap:12px;
+}
+.msg{max-width:82%;padding:12px 15px;border-radius:16px;font-size:13.5px;line-height:1.45}
+.msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start}
+.msg.user{background:var(--primary);color:#fff;align-self:flex-end}
+.proposal-mini{
+  margin-top:8px;background:var(--soft);border:1px solid var(--line);
+  border-radius:13px;padding:10px 12px;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+
+/* Proforma / Filas */
+.row{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:12px 0;border-bottom:1px solid var(--line);
+}
+.item-info{display:flex;align-items:center;gap:12px}
+.item-thumb{
+  width:46px;height:46px;border-radius:13px;background:var(--soft);
+  display:grid;place-items:center;font-size:24px;flex-shrink:0;
+}
+.total{font-size:24px;font-weight:900;color:var(--primary)}
+.notice{
+  background:var(--soft);border:1px solid var(--line);
+  padding:14px 16px;border-radius:15px;margin:14px 0;font-size:13.5px;
+}
+.notice.mint{background:var(--mint);border-color:#bceee3;color:#125c4d}
+
+/* Panel Negocio y Flujo de Pedidos */
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:14px 0}
+.stat-box{
+  background:linear-gradient(135deg,#5b42f3,#7a5cff);color:#fff;
+  border-radius:18px;padding:18px;
+}
+.stat-box .big{font-size:28px;font-weight:900;margin:4px 0}
+.menu-list .row{cursor:pointer;transition:.12s}
+.menu-list .row:hover,.menu-list .row.active-row{
+  background:var(--soft);padding-left:10px;padding-right:10px;border-radius:11px;
+}
+.badge-red{
+  background:#ff4d67;color:#fff;font-size:11px;font-weight:800;
+  padding:2px 8px;border-radius:999px;
+}
+.order-card{
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:15px;margin:10px 0;box-shadow:0 4px 12px rgba(30,27,58,.04);
+}
+.order-top{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+  margin-bottom:8px;
+}
+.status-pill{
+  font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;
+  white-space:nowrap;
+}
+.st-nuevo{background:#fff0f3;color:#d92648;border:1px solid #ffc9d4}
+.st-prep{background:#fff7e0;color:#996500;border:1px solid #fae09e}
+.st-listo{background:#ece7ff;color:#462fd6;border:1px solid #cfc4ff}
+.st-entregado{background:var(--mint);color:#126e53;border:1px solid #b5ebdc}
+
+.stepper{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 12px;
+}
+.step-bar{
+  font-size:11px;font-weight:700;text-align:center;padding:5px 4px;
+  border-radius:8px;background:#f1effa;color:var(--muted);
+}
+.step-bar.done{background:var(--primary);color:#fff}
+.step-bar.done.final{background:var(--accent)}
+
+/* Recompensas */
+.reward-hero{
+  background:linear-gradient(135deg,#fff9e4,#f3efff);
+  border:1px solid var(--line);border-radius:20px;padding:22px;
+  text-align:center;margin:14px 0;
+}
+.coin-big{font-size:52px;line-height:1}
+.coin-val{font-size:32px;font-weight:900;color:#b87d00;margin:8px 0 4px}
+.earn-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:11px 14px;background:#fff;border:1px solid var(--line);
+  border-radius:13px;margin:8px 0;font-size:13.5px;
+}
+.pts-tag{background:#fff4cc;color:#996500;font-weight:800;padding:4px 10px;border-radius:999px;font-size:12px}
+
+/* Formularios y botones */
+label{display:block;font-weight:700;font-size:13px;margin:14px 0 6px}
+input,select,textarea{
+  width:100%;padding:12px 14px;border:1px solid #d5d0ee;
+  border-radius:12px;font:inherit;color:var(--ink);background:#fff;
+}
+textarea{min-height:90px;resize:vertical}
+.btn{
+  border:0;background:var(--primary);color:#fff;border-radius:13px;
+  padding:11px 16px;font-weight:800;font-size:13px;cursor:pointer;transition:.15s;
+}
+.btn:hover{background:var(--primary-dark)}
+.btn.sm{padding:8px 13px;font-size:12.5px;border-radius:10px}
+.btn.secondary{background:var(--soft);color:var(--primary)}
+.btn.secondary:hover{background:#e7e1ff}
+.btn.mint{background:var(--accent);color:#fff}
+.btn.full{width:100%}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.success{text-align:center;padding:18px 10px}
+.check{
+  width:64px;height:64px;border-radius:50%;background:var(--mint);
+  color:#139a6e;font-size:34px;font-weight:900;display:grid;place-items:center;
+  margin:0 auto 10px;
+}
+.rating{display:flex;gap:8px;margin:10px 0}
+.star{border:0;background:none;font-size:34px;color:#d2cee8;cursor:pointer;padding:0}
+.star.selected{color:var(--gold)}
+.bottom-dock{
+  margin-top:22px;padding-top:12px;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+}
+.dock-btn{
+  border:0;background:transparent;border-radius:12px;padding:8px 4px;
+  cursor:pointer;font-size:11.5px;font-weight:700;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+}
+.dock-btn span{font-size:18px}
+.dock-btn.active,.dock-btn:hover{background:var(--soft);color:var(--primary)}
+
+footer{text-align:center;color:var(--muted);font-size:12px;padding:6px 16px 26px}
+
+@media(max-width:820px){
+  main{grid-template-columns:1fr;margin:14px auto}
+  nav{position:static;display:flex;overflow-x:auto;gap:6px;padding:10px}
+  nav h3,.role-pill{display:none}
+  .navbtn{width:auto;white-space:nowrap;padding:9px 12px;font-size:12px}
+  .panel{padding:18px;min-height:auto}
+  .cards,.cats,.role-grid,.stats-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+  .cards,.role-grid,.stats-grid,.stepper{grid-template-columns:1fr}
+  .promo-banner{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand-wrap">
+    <div class="logo-badge">á</div>
+    <div>
+      <div class="brand">Acolíte</div>
+      <div class="brand-sub">Tu aliado en compras locales · Compra, apoya y celebra lo local</div>
+    </div>
+  </div>
+  <div class="tag">Demo interactivo · Ecosistema de emprendimientos locales</div>
+</header>
+
+<main>
+  <nav>
+    <h3>RECORRIDO ACOLÍTE</h3>
+    <button class="navbtn active" data-step="0">👤 Perfil y bienvenida</button>
+    <button class="navbtn" data-step="1">🏠 Inicio cliente</button>
+    <button class="navbtn" data-step="2">🤖 Asistente y solicitud</button>
+    <button class="navbtn" data-step="3">📋 Tu proforma conjunta</button>
+    <button class="navbtn" data-step="4">✅ Confirmación</button>
+    <button class="navbtn" data-step="5">🏪 Mi negocio</button>
+    <button class="navbtn" data-step="6">🪙 Mis recompensas</button>
+    <button class="navbtn" data-step="7">🙋‍♀️ Mi perfil</button>
+
+    <div class="role-pill">
+      <b>Perfil activo</b>
+      <span id="sidebar-role">Cliente · Ana Torres</span>
+    </div>
+  </nav>
+
+  <section class="panel" id="screen"></section>
+</main>
+
+<footer>
+  Prototipo académico de <strong>Acolíte</strong>. Negocios, proformas, métricas y monedas son datos simulados; no se realizan pagos ni entregas reales.
+</footer>
+
+<script>
+const screen = document.getElementById('screen');
+let step = 0;
+let profileType = 'cliente';
+let selectedCat = 'Fiestas';
+let searchText = '';
+let need = 'Cumpleaños con presupuesto de $80';
+let budget = '80';
+let chatPrompt = 'Un cumpleaños para una mujer, con un presupuesto de $80';
+let chatReply = '¡Perfecto! ✨ Aquí tienes una propuesta personalizada colaborativa:';
+let rating = 5;
+let review = '';
+let recommend = true;
+let submitted = false;
+let coins = 250;
+let redeemedMsg = '';
+
+// Estado interactivo de Mi Negocio (Dulce Encanto)
+let bizSubView = 'pedidos'; // 'pedidos' | 'productos' | 'perfil' | 'calificaciones' | 'ganancias'
+let ordersToday = 12;
+let monthSales = 245;
+let bizFeedback = 'Selecciona un pedido recibido para aceptar, preparar y confirmar su entrega.';
+let incomingOrders = [
+  {
+    id: 'AC-104',
+    client: 'Ana Torres',
+    item: 'Pastel Personalizado (Temática floral)',
+    combo: 'Propuesta conjunta con Detalles y Fiestas + Snack House',
+    delivery: 'Hoy · 16:30 · Sangolquí (1.2 km)',
+    amount: 25,
+    status: 0 // 0: Nuevo, 1: En preparación, 2: Listo para entrega, 3: Entregado
+  },
+  {
+    id: 'AC-103',
+    client: 'Carlos Mendoza',
+    item: 'Box 12 Cupcakes Artesanales',
+    combo: 'Pedido individual local',
+    delivery: 'Hoy · 18:00 · San Rafael (2.1 km)',
+    amount: 16,
+    status: 1
+  },
+  {
+    id: 'AC-102',
+    client: 'Valeria Ruiz',
+    item: 'Mini Torta de Cumpleaños + Vela',
+    combo: 'Propuesta conjunta con Minimarket La Esquina',
+    delivery: 'Hoy · 19:15 · Valle de los Chillos (1.8 km)',
+    amount: 20,
+    status: 2
+  }
+];
+
+const extraSampleOrders = [
+  {
+    client: 'Sofía Paredes',
+    item: 'Torta Red Velvet Personalizada',
+    combo: 'Propuesta conjunta con Detalles y Fiestas',
+    delivery: 'Mañana · 11:00 · Sangolquí (0.9 km)',
+    amount: 28
+  },
+  {
+    client: 'Diego Castro',
+    item: 'Pack Postres para Evento (20 unid.)',
+    combo: 'Propuesta conjunta con Snack House + Minimarket La Esquina',
+    delivery: 'Mañana · 15:00 · Conocoto (3.2 km)',
+    amount: 34
+  }
+];
+let sampleIdx = 0;
+
+const categories = [
+  { name: 'Fiestas', emoji: '🎉' },
+  { name: 'Comida', emoji: '🍔' },
+  { name: 'Decoración', emoji: '🎈' },
+  { name: 'Regalos', emoji: '🎁' }
+];
+
+const proformaItems = [
+  { name: 'Pastel Personalizado', biz: 'Dulce Encanto', dist: '1.2 km', qty: 1, price: 25, emoji: '🎂', cat: 'Fiestas' },
+  { name: 'Kit de Decoración', biz: 'Detalles y Fiestas', dist: '1.4 km', qty: 1, price: 18, emoji: '🎈', cat: 'Decoración' },
+  { name: 'Bandeja de Bocaditos', biz: 'Snack House', dist: '1.0 km', qty: 1, price: 22, emoji: '🥪', cat: 'Comida' },
+  { name: 'Bebidas', biz: 'Minimarket La Esquina', dist: '0.8 km', qty: 1, price: 10, emoji: '🥤', cat: 'Regalos' }
+];
+
+const nearbyBusinesses = [
+  { name: 'Dulce Encanto', kind: 'Pastelería y Repostería', stars: '4.8', reviews: 124, dist: '1.2 km', price: 25, emoji: '🧁' },
+  { name: 'Snack House', kind: 'Bocaditos y catering local', stars: '4.9', reviews: 89, dist: '1.0 km', price: 22, emoji: '🥐' },
+  { name: 'Detalles y Fiestas', kind: 'Decoración temática', stars: '4.7', reviews: 64, dist: '1.4 km', price: 18, emoji: '🎀' }
+];
+
+function totalProforma() {
+  return proformaItems.reduce((acc, item) => acc + item.price * item.qty, 0);
+}
+
+function go(n) {
+  step = n;
+  render();
+}
+
+function syncNav() {
+  document.querySelectorAll('.navbtn').forEach(b => b.classList.toggle('active', +b.dataset.step === step));
+  document.getElementById('sidebar-role').textContent =
+    profileType === 'cliente' ? 'Cliente · Ana Torres' : 'Negocio · Dulce Encanto';
+}
+
+function bottomDock(activeTab) {
+  return `
+    <div class="bottom-dock">
+      <button class="dock-btn ${activeTab==='inicio'?'active':''}" onclick="go(1)"><span>🏠</span>Inicio</button>
+      <button class="dock-btn ${activeTab==='pedidos'?'active':''}" onclick="go(3)"><span>📋</span>Pedidos</button>
+      <button class="dock-btn ${activeTab==='recompensas'?'active':''}" onclick="go(6)"><span>🪙</span>Recompensas</button>
+      <button class="dock-btn ${activeTab==='perfil'?'active':''}" onclick="go(7)"><span>👤</span>Perfil</button>
+    </div>
+  `;
+}
+
+function renderBusinessOrders() {
+  const statusMeta = [
+    { label: 'Nuevo pedido', cls: 'st-nuevo', btn: 'Aceptar pedido →', btnCls: 'btn sm' },
+    { label: 'En preparación', cls: 'st-prep', btn: 'Marcar listo para entrega →', btnCls: 'btn sm' },
+    { label: 'Listo para entrega', cls: 'st-listo', btn: 'Confirmar entrega ✓', btnCls: 'btn sm mint' },
+    { label: 'Entregado y liquidado', cls: 'st-entregado', btn: '', btnCls: '' }
+  ];
+
+  return `
+    <div class="sec-head" style="margin-top:18px">
+      <h3>📥 Flujo de pedidos recibidos</h3>
+      <button class="btn sm secondary" onclick="simulateNewOrder()">+ Simular nuevo pedido recibido</button>
+    </div>
+    <div class="notice mint" style="margin-top:8px">${bizFeedback}</div>
+
+    ${incomingOrders.map((ord, idx) => {
+      const st = statusMeta[ord.status];
+      return `
+        <div class="order-card">
+          <div class="order-top">
+            <div>
+              <div class="meta"><b>#${ord.id}</b> · Cliente: <b>${ord.client}</b></div>
+              <div style="font-weight:800;font-size:15px;margin:2px 0">${ord.item}</div>
+              <div class="meta">🤝 ${ord.combo}</div>
+              <div class="meta">🕒 ${ord.delivery}</div>
+            </div>
+            <div style="text-align:right">
+              <span class="status-pill ${st.cls}">${st.label}</span>
+              <div class="price" style="margin-top:6px">$${ord.amount.toFixed(2)}</div>
+            </div>
+          </div>
+
+          <div class="stepper">
+            <div class="step-bar ${ord.status>=0?'done':''}">1. Recibido</div>
+            <div class="step-bar ${ord.status>=1?'done':''}">2. Preparando</div>
+            <div class="step-bar ${ord.status>=2?'done':''}">3. Listo</div>
+            <div class="step-bar ${ord.status>=3?'done final':''}">4. Entregado</div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="meta">${ord.status < 3 ? 'Avanza el estado para coordinar con tus aliados locales.' : 'Pedido completado y acreditado en tus ventas del mes.'}</span>
+            <div style="display:flex;gap:8px">
+              ${ord.status === 0 ? `<button class="btn sm secondary" onclick="rejectOrder(${idx})">Rechazar</button>` : ''}
+              ${ord.status < 3 ? `<button class="${st.btnCls}" onclick="advanceOrder(${idx})">${st.btn}</button>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('')}
+  `;
+}
+
+function renderBusinessSubContent() {
+  if (bizSubView === 'pedidos') return renderBusinessOrders();
+
+  if (bizSubView === 'productos') {
+    return `
+      <div class="notice" style="margin-top:16px">
+        <h3>🍰 Mis Productos Activos</h3>
+        <div class="row"><span><b>Pastel Personalizado</b> · Disponible para propuestas conjuntas</span><b>$25.00</b></div>
+        <div class="row"><span><b>Box 12 Cupcakes Artesanales</b> · Entrega mismo día</span><b>$16.00</b></div>
+        <div class="row" style="border-bottom:0"><span><b>Mini Torta de Cumpleaños</b> · Incluye topper</span><b>$20.00</b></div>
+      </div>
+    `;
+  }
+
+  if (bizSubView === 'perfil') {
+    return `
+      <div class="notice" style="margin-top:16px">
+        <h3>🏪 Mi Perfil de Negocio</h3>
+        <p><b>Dulce Encanto</b> · Pastelería y Repostería Artesanal</p>
+        <p>📍 Ubicación: Sangolquí, Ecuador (radio de cobertura: 5 km)</p>
+        <p>🤝 Modo colaboración activo: participa automáticamente en proformas de <b>Fiestas</b> y <b>Regalos</b>.</p>
+      </div>
+    `;
+  }
+
+  if (bizSubView === 'calificaciones') {
+    return `
+      <div class="notice" style="margin-top:16px">
+        <h3>⭐ Calificaciones de Clientes (4.8 ★ · 124 reseñas)</h3>
+        <div class="row"><span><b>Ana Torres:</b> "Excelente presentación y puntualidad en la entrega conjunta."</span><span class="stars">★★★★★</span></div>
+        <div class="row" style="border-bottom:0"><span><b>Carlos Mendoza:</b> "Muy buen sabor y coordinación con los demás negocios."</span><span class="stars">★★★★★</span></div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="notice mint" style="margin-top:16px">
+      <h3>💰 Mis Ganancias</h3>
+      <div class="row"><span>Ventas acumuladas del mes</span><b>$${monthSales.toFixed(2)} USD</b></div>
+      <div class="row"><span>Pedidos entregados hoy</span><b>${ordersToday} pedidos</b></div>
+      <div class="row" style="border-bottom:0"><span>Comisión plataforma (demo académico)</span><b>$0.00</b></div>
+    </div>
+  `;
+}
+
+function render() {
+  syncNav();
+  const total = totalProforma();
+
+  if (step === 0) {
+    screen.innerHTML = `
+      <div class="eyebrow">Acolíte · Tu aliado en compras locales</div>
+      <h1>¿Cómo deseas continuar?</h1>
+      <p>Compra, apoya y celebra lo local. Selecciona tu perfil para explorar el recorrido de Acolíte.</p>
+
+      <div class="role-grid">
+        <button class="role-card ${profileType==='cliente'?'active':''}" onclick="chooseRole('cliente')">
+          <div class="ico">🙋‍♀️</div>
+          <h3>Soy Cliente</h3>
+          <p>Busco productos y servicios, armo propuestas conjuntas y gano Monedas Acolíte.</p>
+          <span class="link-btn">Continuar como cliente →</span>
+        </button>
+        <button class="role-card ${profileType==='negocio'?'active':''}" onclick="chooseRole('negocio')">
+          <div class="ico">🧑‍🍳</div>
+          <h3>Soy un Negocio</h3>
+          <p>Vendo mis productos, recibo pedidos conjuntos y gestiono mis entregas locales.</p>
+          <span class="link-btn">Simular flujo en Mi Negocio →</span>
+        </button>
+      </div>
+
+      <div class="notice mint">
+        <b>¿Qué hace especial a Acolíte?</b> Conecta tus necesidades, presupuesto y ubicación con emprendimientos compatibles para crear propuestas conjuntas, calificar experiencias y canjear beneficios.
+      </div>
+    `;
+  }
+
+  if (step === 1) {
+    const filteredBiz = nearbyBusinesses.filter(b =>
+      !searchText.trim() ||
+      b.name.toLowerCase().includes(searchText.toLowerCase()) ||
+      b.kind.toLowerCase().includes(searchText.toLowerCase())
+    );
+    screen.innerHTML = `
+      <div class="top-greet">
+        <div class="user-chip">
+          <div class="avatar">👩🏽</div>
+          <div>
+            <div class="eyebrow">Inicio</div>
+            <h1 style="margin:0;font-size:22px">¡Hola, Ana!</h1>
+            <div class="meta">¿Qué necesitas hoy? · Sangolquí, Ecuador</div>
+          </div>
+        </div>
+        <div class="coin-pill">🪙 ${coins} monedas</div>
+      </div>
+
+      <div class="search-box">
+        <span>🔍</span>
+        <input id="qInput" placeholder="Buscar productos o servicios..." value="${searchText}" oninput="updateSearch(this.value)">
+      </div>
+
+      <div class="promo-banner">
+        <div>
+          <span class="tag">Propuesta colaborativa</span>
+          <h2 style="color:#fff;margin-top:8px">Planifica tu cumpleaños con Acolíte ✨</h2>
+          <p>Combina repostería, decoración y bocaditos de negocios cercanos en una sola proforma.</p>
+          <button class="btn" style="background:#fff;color:var(--primary)" onclick="go(2)">Crear pedido</button>
+        </div>
+        <div class="cake-art">🎂</div>
+      </div>
+
+      <div class="sec-head">
+        <h3>Categorías</h3>
+        <button class="link-btn" onclick="go(2)">Ver todas &gt;</button>
+      </div>
+      <div class="cats">
+        ${categories.map(c => `
+          <div class="cat-card ${selectedCat===c.name?'selected':''}" onclick="pickCat('${c.name}')">
+            <span>${c.emoji}</span>
+            <b>${c.name}</b>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="sec-head">
+        <h3>Negocios cercanos</h3>
+        <button class="link-btn" onclick="go(3)">Ver proforma &gt;</button>
+      </div>
+      <div class="cards">
+        ${filteredBiz.map(b => `
+          <article class="card">
+            <div class="photo">${b.emoji}</div>
+            <div class="cardbody">
+              <h3>${b.name}</h3>
+              <div class="meta">${b.kind}</div>
+              <div class="stars">★ ${b.stars} (${b.reviews}) · 📍 ${b.dist}</div>
+              <div class="price">Desde $${b.price}</div>
+            </div>
+          </article>
+        `).join('')}
+      </div>
+
+      ${bottomDock('inicio')}
+    `;
+  }
+
+  if (step === 2) {
+    screen.innerHTML = `
+      <div class="eyebrow">Asistente Acolíte · Solicitud inteligente</div>
+      <h1>Asistente Acolíte</h1>
+      <p>Cuéntanos qué necesitas, tu presupuesto y tu ubicación para armar una propuesta conjunta con emprendimientos compatibles.</p>
+
+      <div class="chat-box">
+        <div class="msg bot">
+          🤖 <b>Asistente Acolíte:</b> ¡Hola! Cuéntame qué necesitas y tu presupuesto para ayudarte ✨
+        </div>
+        <div class="msg user">
+          ${chatPrompt}
+        </div>
+        <div class="msg bot">
+          ${chatReply}
+          <div class="proposal-mini">
+            <div>
+              <b>🎉 Cumpleaños Soñado</b>
+              <div class="meta">4 emprendimientos locales · Incluye pastel, decoración y bocaditos</div>
+            </div>
+            <div style="text-align:right">
+              <div class="price">$${total.toFixed(2)}</div>
+              <button class="link-btn" onclick="go(3)">Ver proforma →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <label>Escribe tu solicitud o ajuste de presupuesto (USD)</label>
+      <div style="display:grid;grid-template-columns:1fr 140px;gap:10px">
+        <input id="chatReqInput" value="${need}" placeholder="Ej. Cumpleaños con presupuesto de $80">
+        <input id="budgetInput" type="number" min="1" value="${budget}" placeholder="Presupuesto">
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="sendAssistantPrompt()">Enviar al Asistente Acolíte</button>
+        <button class="btn secondary" onclick="go(3)">Ir a Tu Proforma →</button>
+      </div>
+    `;
+  }
+
+  if (step === 3) {
+    const withinBudget = Number(budget) >= total;
+    screen.innerHTML = `
+      <div class="eyebrow">Propuesta conjunta · Colaboración local</div>
+      <h1>Tu Proforma</h1>
+      <p>¡Lista tu propuesta! Revisa los detalles de los emprendimientos aliados y confirma tu compra.</p>
+
+      ${proformaItems.map(item => `
+        <div class="row">
+          <div class="item-info">
+            <div class="item-thumb">${item.emoji}</div>
+            <div>
+              <b>${item.name}</b>
+              <div class="meta">${item.biz} · 📍 ${item.dist}</div>
+            </div>
+          </div>
+          <div style="text-align:right">
+            <div class="meta">Cant. ${item.qty}</div>
+            <b>$${(item.price * item.qty).toFixed(2)}</b>
+          </div>
+        </div>
+      `).join('')}
+
+      <div class="row" style="border-bottom:0;padding-top:16px">
+        <b style="font-size:17px">Total</b>
+        <span class="total">$${total.toFixed(2)}</span>
+      </div>
+
+      <div class="notice ${withinBudget ? 'mint' : ''}">
+        Presupuesto indicado: <b>$${Number(budget).toFixed(2)}</b> ·
+        ${withinBudget
+          ? 'La propuesta conjunta está dentro de tu presupuesto y reúne 4 emprendimientos locales.'
+          : 'La propuesta supera tu presupuesto indicado; puedes ajustar el monto en el Asistente Acolíte.'}
+      </div>
+
+      <div class="actions">
+        <button class="btn full" onclick="confirmClientOrder()">Aceptar propuesta</button>
+      </div>
+      ${bottomDock('pedidos')}
+    `;
+  }
+
+  if (step === 4) {
+    screen.innerHTML = `
+      <div class="success">
+        <div class="check">✓</div>
+        <div class="eyebrow">Pedido confirmado</div>
+        <h1>¡Tu compra local está en marcha!</h1>
+        <p>Tu pedido fue enviado a <strong>Dulce Encanto</strong> y sus negocios aliados en <strong>Acolíte</strong>.</p>
+      </div>
+
+      <div class="notice mint">
+        <div class="row"><span>Emprendimientos aliados</span><b>4 negocios</b></div>
+        <div class="row"><span>Total de la proforma</span><b>$${total.toFixed(2)}</b></div>
+        <div class="row" style="border-bottom:0"><span>Estado en Mi Negocio</span><b>Recibido por Dulce Encanto</b></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" onclick="chooseRole('negocio')">Ver cómo lo recibe Mi Negocio →</button>
+        <button class="btn secondary" onclick="go(6)">Calificar y ganar Monedas Acolíte</button>
+      </div>
+    `;
+  }
+
+  if (step === 5) {
+    const activeOrdersCount = incomingOrders.filter(o => o.status < 3).length;
+    screen.innerHTML = `
+      <div class="eyebrow">Soy un Negocio · Gestión de emprendimiento</div>
+      <h1>Mi Negocio</h1>
+      <div class="meta" style="margin-bottom:12px">
+        <b style="color:var(--ink);font-size:16px">Dulce Encanto</b> · Pastelería y Repostería · <span class="stars">★ 4.8 (124)</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div style="opacity:.9;font-size:13px">📦 Pedidos hoy</div>
+          <div class="big">${ordersToday}</div>
+          <div style="font-size:12px;opacity:.9">${activeOrdersCount} activos en curso</div>
+        </div>
+        <div class="stat-box" style="background:linear-gradient(135deg,#4832d6,#19b5a6)">
+          <div style="opacity:.9;font-size:13px">📈 Ventas del mes</div>
+          <div class="big">$${monthSales}</div>
+          <div style="font-size:12px;opacity:.9">Actualizado al confirmar entregas</div>
+        </div>
+      </div>
+
+      <div class="menu-list">
+        <div class="row ${bizSubView==='pedidos'?'active-row':''}" onclick="setBizSubView('pedidos')">
+          <span>📥 <b>Pedidos Recibidos</b></span><span class="badge-red">${activeOrdersCount}</span>
+        </div>
+        <div class="row ${bizSubView==='productos'?'active-row':''}" onclick="setBizSubView('productos')">
+          <span>🍰 <b>Mis Productos</b></span><span>&gt;</span>
+        </div>
+        <div class="row ${bizSubView==='perfil'?'active-row':''}" onclick="setBizSubView('perfil')">
+          <span>🏪 <b>Mi Perfil de Negocio</b></span><span>&gt;</span>
+        </div>
+        <div class="row ${bizSubView==='calificaciones'?'active-row':''}" onclick="setBizSubView('calificaciones')">
+          <span>⭐ <b>Calificaciones</b></span><span>&gt;</span>
+        </div>
+        <div class="row ${bizSubView==='ganancias'?'active-row':''}" onclick="setBizSubView('ganancias')">
+          <span>💰 <b>Mis Ganancias</b></span><span>&gt;</span>
+        </div>
+      </div>
+
+      ${renderBusinessSubContent()}
+      ${bottomDock('inicio')}
+    `;
+  }
+
+  if (step === 6) {
+    const bonusPts = 10 + (review.trim() ? 15 : 0) + (recommend ? 25 : 0);
+    screen.innerHTML = `
+      <div class="eyebrow">Fidelización y comunidad</div>
+      <h1>Mis Recompensas</h1>
+      <p>Sigue comprando y calificando para ganar más monedas y canjear descuentos en compras locales.</p>
+
+      <div class="reward-hero">
+        <div class="coin-big">🪙</div>
+        <div style="font-weight:800;color:var(--primary);margin-top:6px">Tus Monedas Acolíte</div>
+        <div class="coin-val">${coins}</div>
+        <p style="font-size:13px">¡Sigue comprando y calificando para ganar más!</p>
+        <button class="btn" onclick="redeemCoins()">Canjear mis monedas</button>
+        ${redeemedMsg ? `<div class="notice mint" style="margin-top:12px;margin-bottom:0">${redeemedMsg}</div>` : ''}
+      </div>
+
+      <h3>¿Cómo obtener más?</h3>
+      <div class="earn-row"><span>✅ Califica tus compras</span><span class="pts-tag">+50</span></div>
+      <div class="earn-row"><span>🤝 Invita a tus amigos</span><span class="pts-tag">+100</span></div>
+      <div class="earn-row"><span>🛍️ Compra en negocios locales</span><span class="pts-tag">+50</span></div>
+
+      <div class="notice" style="margin-top:16px">
+        <b>Califica tu último pedido</b>
+        <div class="rating">
+          ${[1,2,3,4,5].map(n => `<button class="star ${n<=rating?'selected':''}" onclick="setRating(${n})">★</button>`).join('')}
+        </div>
+        <textarea id="revInput" placeholder="Comparte tu experiencia con los emprendimientos...">${review}</textarea>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:10px">
+          <input id="recInput" type="checkbox" style="width:auto" ${recommend?'checked':''}>
+          Recomiendo estos negocios locales en Acolíte
+        </label>
+        <div class="actions">
+          <button class="btn mint" onclick="sendReview()">Enviar calificación (+${bonusPts} monedas)</button>
+        </div>
+        ${submitted ? `<div class="notice mint" style="margin-bottom:0">¡Gracias por tu reseña! Se sumaron <b>+${bonusPts} monedas</b> a tu saldo.</div>` : ''}
+      </div>
+
+      ${bottomDock('recompensas')}
+    `;
+  }
+
+  if (step === 7) {
+    screen.innerHTML = `
+      <div class="eyebrow">Cuenta y preferencias</div>
+      <h1>Mi Perfil</h1>
+
+      <div class="user-chip" style="padding:14px 0;border-bottom:1px solid var(--line)">
+        <div class="avatar" style="width:56px;height:56px;font-size:28px">👩🏽</div>
+        <div>
+          <h2 style="margin:0">Ana Torres</h2>
+          <div class="meta">ana.torres@email.com · 🪙 ${coins} Monedas Acolíte</div>
+        </div>
+      </div>
+
+      <div class="menu-list">
+        <div class="row" onclick="go(3)"><span>🛍️ <b>Mis Pedidos</b></span><span>&gt;</span></div>
+        <div class="row" onclick="go(6)"><span>⭐ <b>Mis Calificaciones</b></span><span>&gt;</span></div>
+        <div class="row" onclick="go(6)"><span>🪙 <b>Mis Recompensas</b></span><span>&gt;</span></div>
+        <div class="row" onclick="go(0)"><span>🔄 <b>Cambiar perfil (Cliente / Negocio)</b></span><span>&gt;</span></div>
+        <div class="row" onclick="alert('Configuración guardada para Ana Torres en Sangolquí, Ecuador.')"><span>⚙️ <b>Configuración</b></span><span>&gt;</span></div>
+        <div class="row" onclick="alert('Centro de ayuda Acolíte: soporte en compras conjuntas y canje de monedas.')"><span>❓ <b>Ayuda</b></span><span>&gt;</span></div>
+      </div>
+
+      ${bottomDock('perfil')}
+    `;
+  }
+}
+
+function chooseRole(role) {
+  profileType = role;
+  if (role === 'negocio') bizSubView = 'pedidos';
+  go(role === 'negocio' ? 5 : 1);
+}
+
+function updateSearch(val) {
+  searchText = val;
+  render();
+  const inp = document.getElementById('qInput');
+  if (inp) { inp.focus(); inp.setSelectionRange(val.length, val.length); }
+}
+
+function pickCat(cat) {
+  selectedCat = cat;
+  need = `Pedido de categoría ${cat} con presupuesto de $${budget}`;
+  render();
+}
+
+function sendAssistantPrompt() {
+  const reqEl = document.getElementById('chatReqInput');
+  const budEl = document.getElementById('budgetInput');
+  if (reqEl && reqEl.value.trim()) need = reqEl.value.trim();
+  if (budEl && Number(budEl.value) > 0) budget = budEl.value;
+  chatPrompt = `${need} (presupuesto de $${Number(budget).toFixed(0)})`;
+  chatReply = `¡Listo! ✨ Armé esta propuesta colaborativa local por $${totalProforma().toFixed(2)}:`;
+  render();
+}
+
+function confirmClientOrder() {
+  // Asegura que el pedido de Ana Torres esté visible como recién recibido en Mi Negocio
+  const exists = incomingOrders.some(o => o.id === 'AC-104');
+  if (!exists) {
+    incomingOrders.unshift({
+      id: 'AC-104',
+      client: 'Ana Torres',
+      item: 'Pastel Personalizado (Temática floral)',
+      combo: 'Propuesta conjunta con Detalles y Fiestas + Snack House',
+      delivery: 'Hoy · 16:30 · Sangolquí (1.2 km)',
+      amount: 25,
+      status: 0
+    });
+    ordersToday += 1;
+  }
+  bizFeedback = '¡Nuevo pedido recibido de Ana Torres (#AC-104)! Acéptalo para iniciar la preparación.';
+  go(4);
+}
+
+function setBizSubView(view) {
+  bizSubView = view;
+  render();
+}
+
+function advanceOrder(idx) {
+  const ord = incomingOrders[idx];
+  if (!ord || ord.status >= 3) return;
+  ord.status += 1;
+
+  if (ord.status === 1) {
+    bizFeedback = `Pedido #${ord.id} de ${ord.client} aceptado. Estado actualizado a "En preparación".`;
+  } else if (ord.status === 2) {
+    bizFeedback = `Pedido #${ord.id} marcado como "Listo para entrega" y sincronizado con los emprendimientos aliados.`;
+  } else if (ord.status === 3) {
+    monthSales += ord.amount;
+    bizFeedback = `Pedido #${ord.id} entregado con éxito. Se acreditaron +$${ord.amount.toFixed(2)} a Ventas del mes.`;
+  }
+  render();
+}
+
+function rejectOrder(idx) {
+  const ord = incomingOrders[idx];
+  if (!ord) return;
+  incomingOrders.splice(idx, 1);
+  ordersToday = Math.max(0, ordersToday - 1);
+  bizFeedback = `Pedido #${ord.id} rechazado. El cliente será notificado para reasignar otro aliado local.`;
+  render();
+}
+
+function simulateNewOrder() {
+  const tpl = extraSampleOrders[sampleIdx % extraSampleOrders.length];
+  sampleIdx += 1;
+  const newId = `AC-${105 + sampleIdx}`;
+  incomingOrders.unshift({
+    id: newId,
+    client: tpl.client,
+    item: tpl.item,
+    combo: tpl.combo,
+    delivery: tpl.delivery,
+    amount: tpl.amount,
+    status: 0
+  });
+  ordersToday += 1;
+  bizSubView = 'pedidos';
+  bizFeedback = `🔔 ¡Nueva solicitud recibida (#${newId}) de ${tpl.client} por $${tpl.amount.toFixed(2)}!`;
+  render();
+}
+
+function setRating(n) {
+  rating = n;
+  render();
+}
+
+function sendReview() {
+  const revEl = document.getElementById('revInput');
+  const recEl = document.getElementById('recInput');
+  if (revEl) review = revEl.value;
+  if (recEl) recommend = recEl.checked;
+  if (!review.trim()) {
+    alert('Escribe una breve opinión antes de enviar tu calificación.');
+    return;
+  }
+  const gained = 10 + (review.trim() ? 15 : 0) + (recommend ? 25 : 0);
+  if (!submitted) {
+    coins += gained;
+    submitted = true;
+  }
+  render();
+}
+
+function redeemCoins() {
+  if (coins < 100) {
+    redeemedMsg = 'Necesitas al menos 100 Monedas Acolíte para aplicar un cupón de descuento.';
+  } else {
+    coins -= 100;
+    redeemedMsg = '¡Canje exitoso! Aplicaste 100 monedas por un cupón de $5.00 en tu próxima compra local.';
+  }
+  render();
+}
+
+document.querySelectorAll('.navbtn').forEach(b => b.addEventListener('click', () => go(+b.dataset.step)));
+render();
+</script>
+</body>
+</html>

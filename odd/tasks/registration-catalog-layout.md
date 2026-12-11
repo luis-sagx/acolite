@@ -36,6 +36,18 @@ Route: delegated direct. Trigger evidence: implementation spans at least two non
 - [x] RLC-5 Align catalog header and action colors into one coherent palette. Implemented in `src/entrepreneur.css`.
 - [x] RLC-6 Replace the cramped business registration layout, align commercial and location fields, and give contact and actions a clear place in the form. Chrome rendered the three sections at 1440, 900 and 390 px without horizontal overflow. At 1440 × 900 the entire form fit on screen.
 - [x] RLC-7 Darken shared page heading backgrounds and give both catalog actions the same gold treatment. Chrome showed the shared gradient on catalog and opportunities and the same gold fill and dark label on both catalog actions. Button text contrast is 7.95:1.
+- [x] RLC-8 Brighten the business order price color while keeping it readable on white. Set the business order total to a brighter amber (`#a86d00`) and confirmed the Impeccable detector returned no findings.
+- [x] RLC-9 Style both catalog actions like the light gold “Mis pedidos” button, with a gold border, pale fill and dark gold label.
+- [ ] RLC-10 Brighten gold accents and amounts across the shown reward, offer, and opportunity screens while retaining readable contrast.
+- [ ] RLC-11 Blend the proposal action strip into its warm parent surface instead of showing a white block.
+- [ ] RLC-12 Make the four offer overview/coordination panels equal width.
+- Scope update: gold uses the shared `--brand-gold-ink` token, so brightening that token will update the reward, offer, and opportunity amounts shown in the captures. The offer page already uses two equal panels on top; its lower 1.35:0.68 split is the unequal pair to correct, producing four equal panels across the 2×2 layout. The proposal action strip needs a transparent/warm surface so it inherits its surrounding container.
+- [x] RLC-10 Brighten gold accents and amounts across the shown reward, offer, and opportunity screens while retaining readable contrast. Shared ink is now `#916300` and remains above 4.5:1 on white and pale gold.
+- [x] RLC-11 Blend the proposal action strip into its warm parent surface instead of showing a white block. The action row background is transparent.
+- [x] RLC-12 Make the four offer overview/coordination panels equal width. Lower offer panels now match the equal two-column summary above and stack on narrow screens.
+- [x] RLC-13 Add spacing between registration actions and give Cancel a visible outlined button style. Desktop column gap increased; Cancel has a 44px target, pale background, visible border, and violet hover.
+- [x] RLC-14 Increase text contrast on the proposal budget panel, business profile preview, and rewards balance. Light foregrounds now override the global heading color on dark gradient surfaces.
+- Route: delegated direct for RLC-13–14 because the changes touch three distinct style contexts in multiple files. Forecast under 100 authored lines.
 
 ## Progress and evidence
 - Exploration: `BusinessForm` is in `src/App.jsx`; its width and layout are in `src/styles.css`. Catalog is in `src/EntrepreneurScreens.jsx` and `src/entrepreneur.css`.
@@ -54,3 +66,4 @@ Route: delegated direct. Trigger evidence: implementation spans at least two non
 - Latest screenshots reopen the registration layout and palette work. RLC-6 and RLC-7 use delegated direct because the mapping spans four source files and implementation touches multiple stylesheets. Forecast for this pass is under 150 authored lines. Existing task runner remains unset and Engram recovery is unavailable for this project.
 - Follow-up verification: Vite build succeeded in a temporary directory. Impeccable returned no findings and the CSS diff passed the whitespace check. Chrome captures validated layout and computed colors. The local-file capture could not load the root-relative logo. No automated suite is configured. RDD is disabled by default and unmanaged for this work.
 - Engram mirror remains pending because the memory store is read-only in this runtime.
+- RLC-6 and RLC-7 commit: `c8724fa` (`style: rework registration and unify title colors`).

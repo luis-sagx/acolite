@@ -540,8 +540,8 @@
 .maker-view .entre-page .featured-opportunity-copy .entre-button.primary:hover{background:#f4f2fc;color:var(--navy);}
 @media(max-width:800px){.maker-view .entre-page .dashboard-content-grid{gap:15px;}}
 #root .maker-view main.screen .entre-page:has(.catalog-add-actions) .entre-heading{background:var(--brand-violet-gradient);}
-#root .maker-view main.screen .entre-page:has(.catalog-add-actions) .catalog-add-actions .entre-button{min-height:48px;border:2px solid #e8cb83;background:#e8cb83;color:var(--navy);font-weight:800;}
-#root .maker-view main.screen .entre-page:has(.catalog-add-actions) .catalog-add-actions .entre-button:hover{border-color:#d9b96e;background:#d9b96e;}
+#root .maker-view main.screen .entre-page:has(.catalog-add-actions) .catalog-add-actions .entre-button{min-height:48px;border:2px solid var(--brand-gold);background:var(--brand-gold-soft);color:var(--brand-gold-ink);font-weight:800;}
+#root .maker-view main.screen .entre-page:has(.catalog-add-actions) .catalog-add-actions .entre-button:hover{border-color:#d8ad32;background:#f4e4b4;}
 #root .maker-view main.screen .entre-page:has(.catalog-add-actions) .catalog-add-actions .entre-button:focus-visible{outline:3px solid var(--brand-gold-soft);outline-offset:3px;}
 
 /* Keep opportunity cards calm and their entry point easy to scan. */
@@ -617,3 +617,8 @@
 .maker-view .performance-product b{color:var(--brand-gold-ink);font-size:12px;white-space:nowrap;}
 @media(max-width:850px){.maker-view .performance-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.maker-view .business-profile-layout,.maker-view .performance-content-grid{grid-template-columns:1fr;}}
 @media(max-width:560px){.maker-view .business-profile-form,.maker-view .business-profile-preview,.maker-view .performance-chart-panel,.maker-view .performance-side{padding:16px;}.maker-view .business-profile-brand{flex-wrap:wrap;}.maker-view .business-profile-brand .entre-button{margin-left:66px;}.maker-view .performance-bar-row{grid-template-columns:84px minmax(35px,1fr) 60px;gap:7px;}.maker-view .performance-stat-grid{gap:9px;}}
+.maker-view .entre-page .offer-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+@media(max-width:800px){.maker-view .entre-page .offer-grid{grid-template-columns:1fr;}}
+#root .maker-view main.screen .proposal-aside h3{color:var(--white);}
+#root .maker-view main.screen .proposal-aside .aside-stat small{color:#e6e1ed;}
+#root .maker-view main.screen .business-profile-preview h2{color:var(--white);}

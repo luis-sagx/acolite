@@ -123,7 +123,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   --brand-violet:#7652bf;
   --brand-violet-strong:#5b42f3;
   --brand-violet-strong-hover:#462fd6;
-  --brand-violet-gradient:linear-gradient(110deg,#48316f 0%,#624392 100%);
+  --brand-violet-gradient:linear-gradient(110deg,#503978 0%,#68499b 100%);
   --brand-violet-gradient-soft:linear-gradient(135deg,#e9e4ff 0%,#f4f2fc 100%);
   --brand-violet-deep:#392957;
   --brand-violet-soft:#f0eafa;
@@ -131,7 +131,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   --brand-violet-ink:#392957;
   --brand-gold:#f5c542;
   --brand-gold-soft:#fff2c4;
-  --brand-gold-ink:#76520b;
+  --brand-gold-ink:#916300;
   --honey:#f5c542;
   --honey-soft:#fff2c4;
   --star-gold:#bd8500;
@@ -176,6 +176,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .business-content .business-section:nth-child(3){grid-template-columns:repeat(2,minmax(0,1fr));}
   .business-content .form-submit,.business-content .back-link{grid-row:auto;}
 }
+.business-content .back-link{min-height:44px;align-self:center;padding:0 18px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--navy);font-size:14px;font-weight:700;}
+.business-content .back-link:hover{background:var(--brand-violet-wash);border-color:var(--brand-violet);}
+@media(min-width:801px){.business-content form{column-gap:36px;}}
+@media(max-width:800px){.business-content .back-link{align-self:center;}}
 .button-primary{background:var(--brand-violet);}
 .button-primary:hover{background:var(--brand-violet-deep);}
 .mobile-nav button.selected{color:var(--brand-violet);}
