@@ -13,18 +13,25 @@ const cameraSafeRanges = [
   [141, 149],
   [154, 181.72],
 ] as const;
+const cameraInsetRanges = [
+  [41.32, 46],
+  [83, 87.64],
+  [93.12, 100],
+  [116.52, 121.32],
+] as const;
 
 export function PitchScene({shot, frame, footage}: SceneProps) {
   const {fps} = useVideoConfig();
   const sourceTime = (shot.start * fps + frame) / fps;
   const showCamera = cameraSafeRanges.some(([start, end]) => sourceTime >= start && sourceTime < end);
+  const showPresenterInset = cameraInsetRanges.some(([start, end]) => sourceTime >= start && sourceTime < end);
   const enter = interpolate(frame, [0, 0.66 * fps], [0, 1], {
     ...clamp, easing: Easing.bezier(.18,.76,.19,1),
   });
   const pan = interpolate(frame, [0, (shot.end - shot.start) * fps], [1.005, 1.015], clamp);
-  const video = (className: string) => (
+  const video = (className: string, zoom = pan) => (
     <div className={className}>
-      <div className="pitch-footage" style={{scale: pan}}>{footage}</div>
+      <div className="pitch-footage" style={{scale: zoom}}>{footage}</div>
     </div>
   );
   const heading = (
@@ -91,6 +98,7 @@ export function PitchScene({shot, frame, footage}: SceneProps) {
           {shot.screen && <Product screen={shot.screen} frame={frame} focus={shot.focus} />}
           {shot.diagram && <Network variant={shot.diagram} frame={frame} />}
         </div>
+        {showPresenterInset && <div className="pitch-presenter-inset">{video("pitch-inset-frame", 1)}</div>}
         <div className="pitch-corner-brand"><Brand /></div>
       </AbsoluteFill>
     );
