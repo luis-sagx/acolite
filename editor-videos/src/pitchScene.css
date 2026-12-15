@@ -72,3 +72,41 @@
 .pitch-orbit::after { border-top-color: #a98032b0; }
 .pitch-brand-copy > .acolite-brand { flex: 0 0 auto; width: 445px; height: 110px; }
 .pitch-opening .pitch-brand-copy > .acolite-brand { width: 470px; height: 123px; }
+/* Keep the source camera close to its native detail. It also limits visibility
+   of the compression blocks already present in the recording. */
+.pitch-camera {
+  background: radial-gradient(ellipse at 96% 73%, #e5d6f7 0%, #fbfaf7 68%);
+}
+.pitch-camera .pitch-full-frame {
+  inset: 145px auto auto 82px;
+  width: 760px;
+  height: 428px;
+  border: 1px solid #fff;
+  border-radius: 30px;
+  box-shadow: 0 28px 80px #170a2d38;
+}
+.pitch-camera .pitch-footage { transform-origin: center; }
+.pitch-camera .pitch-shade { display: none; }
+.pitch-camera .pitch-camera-brand {
+  top: 66px;
+  right: 84px;
+  width: 165px;
+}
+.pitch-camera .pitch-lower-third {
+  left: 932px;
+  right: 108px;
+  top: 0;
+  bottom: 155px;
+  align-self: center;
+  width: 770px;
+  height: fit-content;
+  max-width: 780px;
+  padding: 24px 30px;
+  color: var(--plum);
+  background: #ffffffd9;
+  border-left-color: var(--purple);
+  box-shadow: 0 20px 48px #39295716;
+}
+.pitch-camera .pitch-lower-third h1 { font-size: 57px; }
+.pitch-camera .pitch-lower-third .pitch-kicker { color: #6443a5; }
+.pitch-camera .pitch-lower-third p { color: #443455; font-size: 28px; }
