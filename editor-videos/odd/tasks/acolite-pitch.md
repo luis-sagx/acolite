@@ -25,4 +25,4 @@ Modo TDD: no se encontró activación; verificación funcional con TypeScript, R
 
 - [x] AP-6. Reincorporar el presentador en las tarjetas durante los tramos visualmente más limpios y cubrir solo los intervalos con artefactos fuertes. Mantener las 25 escenas, los subtítulos y la pista de voz. Validar la selección visual, los fotogramas y sincronía de audio.
 
-  Evidencia: cámara visible en 0–5,6 s, 33–94 s, 109–126 s y 177–194 s del original. Los intervalos más corruptos usan tarjetas de marca, productos o diagramas. Se revisaron 20 fotogramas del MP4, ESLint y TypeScript pasaron. Salida H.264/AAC 1920×1080 a 25 fps, duración 180,80 s y huella de audio igual a la exportación previa. Commit: pendiente.
+  Evidencia: commit 0f38c7c. Cámara visible en 0–5,6 s, 33–94 s, 109–126 s y 177–194 s del original. Los intervalos más corruptos usan tarjetas de marca, productos o diagramas. Se revisaron 20 fotogramas del MP4, ESLint y TypeScript pasaron. Salida H.264/AAC 1920×1080 a 25 fps, duración 180,80 s y huella de audio igual a la exportación previa.
