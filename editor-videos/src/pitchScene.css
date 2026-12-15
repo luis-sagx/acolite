@@ -193,8 +193,34 @@
   background: #211b2a;
   box-shadow: 0 14px 36px #3929572b;
 }
+.pitch-presenter-inset--small {
+  width: 280px;
+  height: 158px;
+  border-radius: 15px;
+}
 .pitch-inset-frame {
   border-radius: 16px;
+}
+.pitch-presenter-inset--small .pitch-inset-frame {
+  border-radius: 13px;
+}
+.pitch-title-only-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 1250px;
+  padding: 60px;
+}
+.pitch-title-only-copy--with-inset {
+  position: absolute;
+  left: 390px;
+  right: 100px;
+  top: 140px;
+  bottom: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: none;
+  padding: 35px;
 }
 .pitch-explainer .pitch-feature-art {
   left: 735px;

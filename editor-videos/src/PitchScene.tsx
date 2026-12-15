@@ -19,12 +19,17 @@ const cameraInsetRanges = [
   [93.12, 100],
   [116.52, 121.32],
 ] as const;
+const smallCameraInsetRanges = [
+  [6.4, 27.6],
+  [125.76, 141],
+] as const;
 
 export function PitchScene({shot, frame, footage}: SceneProps) {
   const {fps} = useVideoConfig();
   const sourceTime = (shot.start * fps + frame) / fps;
   const showCamera = cameraSafeRanges.some(([start, end]) => sourceTime >= start && sourceTime < end);
-  const showPresenterInset = cameraInsetRanges.some(([start, end]) => sourceTime >= start && sourceTime < end);
+  const smallPresenterInset = smallCameraInsetRanges.some(([start, end]) => sourceTime >= start && sourceTime < end);
+  const showPresenterInset = smallPresenterInset || cameraInsetRanges.some(([start, end]) => sourceTime >= start && sourceTime < end);
   const enter = interpolate(frame, [0, 0.66 * fps], [0, 1], {
     ...clamp, easing: Easing.bezier(.18,.76,.19,1),
   });
@@ -32,6 +37,11 @@ export function PitchScene({shot, frame, footage}: SceneProps) {
   const video = (className: string, zoom = pan) => (
     <div className={className}>
       <div className="pitch-footage" style={{scale: zoom}}>{footage}</div>
+    </div>
+  );
+  const presenterInset = showPresenterInset && (
+    <div className={`pitch-presenter-inset${smallPresenterInset ? " pitch-presenter-inset--small" : ""}`}>
+      {video("pitch-inset-frame", 1)}
     </div>
   );
   const heading = (
@@ -47,11 +57,12 @@ export function PitchScene({shot, frame, footage}: SceneProps) {
     return (
       <AbsoluteFill className="pitch-scene pitch-brand-scene" style={{alignItems: "center", justifyContent: "center", textAlign: "center"}}>
         <div className="pitch-orbit" />
-        <div style={{position: "relative", zIndex: 1, maxWidth: 1250, padding: 60}}>
+        <div className={showPresenterInset ? "pitch-title-only-copy pitch-title-only-copy--with-inset" : "pitch-title-only-copy"}>
           <div className="pitch-kicker" style={{marginBottom: 18}}>{shot.chapter}</div>
           <h1 style={{font: "640 82px/.99 Fraunces, Georgia, serif", letterSpacing: "-.04em", whiteSpace: "pre-line", margin: "0 0 20px"}}>{shot.title}</h1>
           {shot.detail && <p style={{fontSize: 30, margin: 0}}>{shot.detail}</p>}
         </div>
+        {presenterInset}
         <div className="pitch-corner-brand"><Brand /></div>
       </AbsoluteFill>
     );
@@ -73,11 +84,11 @@ export function PitchScene({shot, frame, footage}: SceneProps) {
     const reveal = interpolate(frame, opening ? [2.4*fps, 3.36*fps] : [0, .7*fps], [0,1], {
       ...clamp, easing: Easing.bezier(.22,1,.36,1),
     });
-    const introCameraOpacity = interpolate(frame, [4.05*fps, 4.4*fps], [1, 0], clamp);
+    const introCameraOpacity = interpolate(frame, [5.9*fps, 6.4*fps], [1, 0], clamp);
     return (
       <AbsoluteFill className={`pitch-scene pitch-brand-scene ${opening ? "pitch-opening" : "pitch-closing"}`}>
         <div className="pitch-orbit" style={{rotate: `${frame * .08}deg`}} />
-        {opening && sourceTime < 4.4 && <div className="pitch-intro-shot" style={{opacity: reveal * introCameraOpacity}}>{video("pitch-box")}</div>}
+        {opening && sourceTime < 6.4 && <div className="pitch-intro-shot" style={{opacity: reveal * introCameraOpacity}}>{video("pitch-box")}</div>}
         <div className="pitch-brand-copy" style={{opacity: reveal, translate: `0 ${(1-reveal)*28}px`}}>
           <Brand />
           <Interactive.Div name="Mensaje de marca" className="pitch-brand-title">{shot.title}</Interactive.Div>
@@ -98,7 +109,7 @@ export function PitchScene({shot, frame, footage}: SceneProps) {
           {shot.screen && <Product screen={shot.screen} frame={frame} focus={shot.focus} />}
           {shot.diagram && <Network variant={shot.diagram} frame={frame} />}
         </div>
-        {showPresenterInset && <div className="pitch-presenter-inset">{video("pitch-inset-frame", 1)}</div>}
+        {presenterInset}
         <div className="pitch-corner-brand"><Brand /></div>
       </AbsoluteFill>
     );
@@ -107,6 +118,7 @@ export function PitchScene({shot, frame, footage}: SceneProps) {
   return (
     <AbsoluteFill className="pitch-scene pitch-split">
       <div className="pitch-split-image">{video("pitch-box")}</div>
+      {presenterInset}
       <div className="pitch-split-copy">
         {heading}
         {shot.cards?.map((card, index) => {
