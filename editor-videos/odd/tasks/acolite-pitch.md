@@ -18,3 +18,7 @@ Modo TDD: no se encontró activación; verificación funcional con TypeScript, R
 
 - [x] AP-4. Reducir los bloques negros percibidos en los planos de cámara y conservar la edición. La comparación confirmó que los macro bloques ya aparecen en la fuente original. Se aplicó mediana espacial al material y se redujo el tamaño en pantalla en escenas con presentador. Se volvió a exportar en cuatro segmentos y se ensambló el video. Revisé cinco fotogramas del resultado. Evidencia: H.264, AAC, 1920×1080, 25 fps, 4.520 fotogramas y 180,80 s.
 - El daño de compresión original sigue algo visible, pero ahora ocupa menos pantalla y los bloques negros grandes se suavizan.
+
+- [x] AP-5. Mantener un saludo con el tramo inicial de cámara más limpio y cubrir los demás planos dañados con visuales de Acolite. Conservar la voz, los cortes y los subtítulos. Ruta delegada para plan de escenas y el montaje, con exportación y revisión de fotogramas por el orquestador. Comprobar el punto de salida de cámara, la continuidad y el MP4.
+
+  Evidencia: salida de cámara a los 2,00 s del montaje. Revisé el saludo, la transición y fotogramas de las 25 escenas. ESLint, TypeScript y git diff --check pasaron. MP4 H.264 1920×1080 a 25 fps y 180,80 s. La huella de audio AAC coincidió con la exportación anterior. El render en paralelo se interrumpió y se completó en ocho tramos consecutivos.
