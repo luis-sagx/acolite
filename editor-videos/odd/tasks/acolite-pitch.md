@@ -22,3 +22,7 @@ Modo TDD: no se encontró activación; verificación funcional con TypeScript, R
 - [x] AP-5. Mantener un saludo con el tramo inicial de cámara más limpio y cubrir los demás planos dañados con visuales de Acolite. Conservar la voz, los cortes y los subtítulos. Ruta delegada para plan de escenas y el montaje, con exportación y revisión de fotogramas por el orquestador. Comprobar el punto de salida de cámara, la continuidad y el MP4.
 
   Evidencia: salida de cámara a los 2,00 s del montaje. Revisé el saludo, la transición y fotogramas de las 25 escenas. ESLint, TypeScript y git diff --check pasaron. MP4 H.264 1920×1080 a 25 fps y 180,80 s. La huella de audio AAC coincidió con la exportación anterior. El render en paralelo se interrumpió y se completó en ocho tramos consecutivos.
+
+- [x] AP-6. Reincorporar el presentador en las tarjetas durante los tramos visualmente más limpios y cubrir solo los intervalos con artefactos fuertes. Mantener las 25 escenas, los subtítulos y la pista de voz. Validar la selección visual, los fotogramas y sincronía de audio.
+
+  Evidencia: cámara visible en 0–5,6 s, 33–94 s, 109–126 s y 177–194 s del original. Los intervalos más corruptos usan tarjetas de marca, productos o diagramas. Se revisaron 20 fotogramas del MP4, ESLint y TypeScript pasaron. Salida H.264/AAC 1920×1080 a 25 fps, duración 180,80 s y huella de audio igual a la exportación previa. Commit: pendiente.
