@@ -7,10 +7,11 @@ import "./pitchScene.css";
 type SceneProps = {shot: Shot; sourceFrame: number; frame: number; footage: ReactNode};
 const clamp = {extrapolateLeft: "clamp", extrapolateRight: "clamp"} as const;
 const cameraSafeRanges = [
-  [0, 5.6],
-  [33, 94],
-  [109, 126],
-  [177, 194],
+  [29, 46],
+  [87.64, 94],
+  [109, 117],
+  [141, 149],
+  [154, 181.72],
 ] as const;
 
 export function PitchScene({shot, frame, footage}: SceneProps) {
@@ -20,7 +21,7 @@ export function PitchScene({shot, frame, footage}: SceneProps) {
   const enter = interpolate(frame, [0, 0.66 * fps], [0, 1], {
     ...clamp, easing: Easing.bezier(.18,.76,.19,1),
   });
-  const pan = interpolate(frame, [0, (shot.end - shot.start) * fps], [1.055, 1.10], clamp);
+  const pan = interpolate(frame, [0, (shot.end - shot.start) * fps], [1.005, 1.015], clamp);
   const video = (className: string) => (
     <div className={className}>
       <div className="pitch-footage" style={{scale: pan}}>{footage}</div>
@@ -65,10 +66,11 @@ export function PitchScene({shot, frame, footage}: SceneProps) {
     const reveal = interpolate(frame, opening ? [2.4*fps, 3.36*fps] : [0, .7*fps], [0,1], {
       ...clamp, easing: Easing.bezier(.22,1,.36,1),
     });
+    const introCameraOpacity = interpolate(frame, [4.05*fps, 4.4*fps], [1, 0], clamp);
     return (
       <AbsoluteFill className={`pitch-scene pitch-brand-scene ${opening ? "pitch-opening" : "pitch-closing"}`}>
         <div className="pitch-orbit" style={{rotate: `${frame * .08}deg`}} />
-        {opening && <div className="pitch-intro-shot" style={{opacity: reveal}}>{video("pitch-box")}</div>}
+        {opening && sourceTime < 4.4 && <div className="pitch-intro-shot" style={{opacity: reveal * introCameraOpacity}}>{video("pitch-box")}</div>}
         <div className="pitch-brand-copy" style={{opacity: reveal, translate: `0 ${(1-reveal)*28}px`}}>
           <Brand />
           <Interactive.Div name="Mensaje de marca" className="pitch-brand-title">{shot.title}</Interactive.Div>

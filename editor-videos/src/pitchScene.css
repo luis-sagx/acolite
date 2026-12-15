@@ -42,104 +42,117 @@
 .pitch-kicker {
   color: #6443a5;
 }
-/* The intro keeps the clean widescreen camera excerpt at a modest scale. */
+.pitch-box,
+.pitch-full-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #211b2a;
+}
+.pitch-box {
+  border-radius: 34px;
+  border: 1px solid #fff7;
+}
+.pitch-footage {
+  width: 100%;
+  height: 100%;
+  transform-origin: center 13%;
+}
+.pitch-camera .pitch-footage {
+  transform-origin: center 4%;
+}
+.pitch-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    #180d26ce 0%,
+    #180d265f 20%,
+    transparent 48%
+  );
+}
+.pitch-camera-brand {
+  position: absolute;
+  right: 80px;
+  top: 67px;
+  width: 196px;
+}
+.pitch-lower-third {
+  position: absolute;
+  left: 82px;
+  bottom: 197px;
+  max-width: 530px;
+  color: white;
+  padding: 17px 25px;
+  border-left: 5px solid var(--gold);
+  background: #211633e0;
+  border-radius: 0 14px 14px 0;
+}
+.pitch-lower-third h1 {
+  font:
+    750 36px/1.12 Manrope,
+    "Source Sans 3",
+    Lato,
+    sans-serif;
+  margin: 8px 0 0;
+  letter-spacing: -0.025em;
+}
+.pitch-lower-third p {
+  font-size: 22px;
+  margin: 6px 0 0;
+}
+.pitch-lower-third .pitch-kicker {
+  color: var(--gold);
+  font-size: 17px;
+}
+.pitch-split {
+  background: linear-gradient(118deg, #2e2049, #473267 58%, #62458d);
+  color: #fffaf7;
+}
+.pitch-split-image,
 .pitch-intro-shot {
   position: absolute;
-  left: 98px;
-  top: 235px;
-  width: 740px;
-  height: 416.25px;
-  overflow: hidden;
-  border: 1px solid #fff;
-  border-radius: 28px;
-  background: #392957;
-  box-shadow: 0 22px 56px #39295732;
+  left: 85px;
+  top: 206px;
+  width: 916px;
+  height: 516px;
+  border-radius: 34px;
+  box-shadow: 0 28px 80px #170a2d56;
 }
-.pitch-card-scene {
-  background: radial-gradient(
-    ellipse at 83% 52%,
-    #5e4285 0%,
-    #392957 58%,
-    #2e2049 100%
-  );
-  color: #fbfaf7;
-}
-.pitch-card-scene .pitch-kicker {
-  color: var(--gold);
-}
-.pitch-card-scene .pitch-orbit {
-  right: -18px;
-  top: -102px;
-  border-color: #e8dafa26;
-}
-.pitch-card-layout {
+.pitch-split-copy {
   position: absolute;
-  inset: 0 125px 170px;
-  display: grid;
-  grid-template-columns: 1fr 720px;
-  gap: 100px;
-  align-items: center;
+  left: 1080px;
+  top: 0;
+  width: 748px;
+  height: 886px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
-.pitch-card-layout h1 {
-  font-size: 91px;
-}
-.pitch-card-stack {
-  display: grid;
-  gap: 22px;
+.pitch-split .pitch-kicker {
+  color: var(--gold);
 }
 .pitch-card {
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 25px 28px;
-  background: #f8f5fc12;
-  border: 1px solid #f8f5fc45;
-  border-radius: 20px;
-  font-size: 35px;
-  font-weight: 700;
+  gap: 21px;
+  width: fit-content;
+  padding: 15px 24px;
+  background: #f8f5fc14;
+  border: 1px solid #f8f5fc42;
+  border-radius: 15px;
+  font-size: 29px;
+  margin-top: 14px;
 }
-.pitch-card > span {
-  display: grid;
-  width: 64px;
-  height: 64px;
-  flex: 0 0 auto;
-  place-items: center;
+.pitch-card svg {
   color: var(--gold);
-  background: #ffda8c13;
-  border: 1px solid #ffda8c55;
-  border-radius: 16px;
 }
-.pitch-title-scene {
-  background: radial-gradient(ellipse at 82% 38%, #eee2fb 0%, #fbfaf7 67%);
-}
-.pitch-title-scene .pitch-orbit {
-  opacity: 0.6;
-}
-.pitch-title-copy {
-  position: absolute;
-  inset: 0 230px 155px;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  text-align: center;
-}
-.pitch-title-copy h1 {
-  font-size: 105px;
-}
-.pitch-title-copy p {
-  max-width: 1050px;
-  margin: 24px auto 0;
-}
-.pitch-title-icon {
-  display: grid;
-  place-items: center;
-  width: 106px;
-  height: 106px;
-  color: #65429d;
-  background: #e9dcf5;
-  border: 1px solid #d5c1ec;
-  border-radius: 27px;
-  margin-bottom: 32px;
+.pitch-accent-rule {
+  margin-top: 18px;
+  width: 120px;
+  height: 4px;
+  background: var(--gold);
+  transform-origin: left;
 }
 .pitch-feature {
   background: radial-gradient(ellipse at 97% 73%, #e8dcf7 0%, #fbfaf7 64%);
@@ -194,6 +207,12 @@
   justify-content: center;
   text-align: center;
 }
+.pitch-opening .pitch-brand-copy {
+  left: 1035px;
+  right: 95px;
+  align-items: flex-start;
+  text-align: left;
+}
 .pitch-opening .pitch-brand-title {
   font-size: 94px;
 }
@@ -236,4 +255,53 @@
 .pitch-opening .pitch-brand-copy > .acolite-brand {
   width: 470px;
   height: 123px;
+}
+/* Keep the source camera close to its native detail. It also limits visibility
+   of the compression blocks already present in the recording. */
+.pitch-camera {
+  background: radial-gradient(ellipse at 96% 73%, #e5d6f7 0%, #fbfaf7 68%);
+}
+.pitch-camera .pitch-full-frame {
+  inset: 145px auto auto 82px;
+  width: 760px;
+  height: 428px;
+  border: 1px solid #fff;
+  border-radius: 30px;
+  box-shadow: 0 28px 80px #170a2d38;
+}
+.pitch-camera .pitch-footage {
+  transform-origin: center;
+}
+.pitch-camera .pitch-shade {
+  display: none;
+}
+.pitch-camera .pitch-camera-brand {
+  top: 66px;
+  right: 84px;
+  width: 165px;
+}
+.pitch-camera .pitch-lower-third {
+  left: 932px;
+  right: 108px;
+  top: 0;
+  bottom: 155px;
+  align-self: center;
+  width: 770px;
+  height: fit-content;
+  max-width: 780px;
+  padding: 24px 30px;
+  color: var(--plum);
+  background: #ffffffd9;
+  border-left-color: var(--purple);
+  box-shadow: 0 20px 48px #39295716;
+}
+.pitch-camera .pitch-lower-third h1 {
+  font-size: 57px;
+}
+.pitch-camera .pitch-lower-third .pitch-kicker {
+  color: #6443a5;
+}
+.pitch-camera .pitch-lower-third p {
+  color: #443455;
+  font-size: 28px;
 }

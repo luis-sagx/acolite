@@ -73,7 +73,7 @@ const ScenePart = ({
       footage={
         <OffthreadVideo
           name="Presentador · cámara original"
-          src={staticFile("acolite/presenter.mp4")}
+          src={staticFile("SagnayLuis_Pitch.mp4")}
           trimBefore={startFrame}
           muted
           style={{
