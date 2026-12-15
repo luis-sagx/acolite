@@ -1,6 +1,6 @@
 # Transcripción del pitch Acolite
 
-Transcripción en español con marcas en el video original y en el montaje. Se corrigieron errores de reconocimiento, puntuación y duplicados de Whisper. Las marcas por palabra están en `src/captions.json`, en milisegundos del original. La edición conserva la voz y acorta pausas detectadas con FFmpeg.
+Transcripción en español con marcas en el video original y en el montaje. Se corrigieron errores de reconocimiento, puntuación y duplicados de Whisper. Las marcas por palabra están en `src/captions.json`, en milisegundos del original. La edición conserva la voz y acorta pausas detectadas con FFmpeg. La [salida cruda](Whisper_Original.json) se obtuvo con Whisper Small en CPU, con el modelo en caché y sin acceso a modelos remotos. Al cotejar las 393 palabras coincidentes con la transcripción corregida, la diferencia mediana de inicio fue de 0 ms y el percentil 95 quedó en 40 ms.
 
 | Tiempo original | Tiempo editado | Discurso |
 | --- | --- | --- |

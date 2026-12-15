@@ -4,12 +4,12 @@ Objetivo: entregar un pitch editable y H.264/AAC en 1920×1080, con voz original
 
 - [x] AP-1. Preparar transcripción corregida, cortes y guion con tiempos. Ruta delegada: varios archivos de datos y documentación. Comprobar palabras/pausas y los límites de los cortes.
 - [x] AP-2. Componer el montaje y los recursos editables. Ruta delegada: varios componentes, recursos y secuencias. Comprobar Studio, tipos y fotogramas de cada escena.
-- [ ] AP-3. Exportar MP4 y revisar continuidad y voz. Ruta directa para render/verificación. Comprobar dimensiones, códecs, duración, sincronía y niveles.
+- [x] AP-3. Exportar MP4 y revisar continuidad y voz. Ruta directa para render/verificación. Comprobar dimensiones, códecs, duración, sincronía y niveles.
 
-Modo TDD: no se encontró activación; verificación funcional con TypeScript, Remotion CLI y FFmpeg. RDD sin habilitación explícita. Estrategia de entrega: exception-ok para la entrega local, sin PR. Estimación: ~400 líneas de código editorial, sin contar datos de Whisper y medios generados. Rama feature/acolite-pitch-edit. Espejo Engram pendiente por bloqueo de escritura del almacén.
+Modo TDD: no se encontró activación; verificación funcional con TypeScript, Remotion CLI y FFmpeg. RDD sin habilitación explícita. Estrategia de entrega: exception-ok para la entrega local, sin PR. Estimación: ~400 líneas de código editorial, sin contar datos de Whisper y medios generados. Rama feature/acolite-pitch-edit. Espejo local Engram asociado al tema odd/acolite-pitch/tasks.
 
 ## Evidencia
 
-- AP-1: commit 2e4d9bd. 419 palabras, siete tramos, 4.520 fotogramas. Se comprobó que los subtítulos quedan dentro de los tramos y no se superponen. Pausas medidas con FFmpeg.
-- AP-2: TypeScript y ESLint pasaron. Se comprobó que los 4.520 fotogramas tienen una única escena asignada. Se generaron y revisaron 25 capturas. Tras la revisión se redujeron el logotipo de portada y cierre, y el acercamiento al prototipo.
-- AP-3: exportación en curso. Siguiente paso: validar códecs, niveles y audio, y revisar las capturas de la exportación.
+- AP-1: commit 2e4d9bd. 419 palabras, siete tramos, 4.520 fotogramas. Se comprobó que los subtítulos quedan dentro de los tramos y no se superponen. Pausas medidas con FFmpeg. Whisper Small completó una segunda transcripción local en CPU. Se guardó la salida y se compararon 393 palabras coincidentes (mediana de 0 ms y percentil 95 de 40 ms).
+- AP-2: commit 28cdfb5. TypeScript y ESLint pasaron. Se comprobó que los 4.520 fotogramas tienen una única escena asignada. Se generaron y revisaron 25 capturas. Tras la revisión se redujeron el logotipo de portada y cierre, y el acercamiento al prototipo.
+- AP-3: output/Acolite_Pitch_Editado.mp4, 1920×1080, 25 fps, 4.520 fotogramas, 180,80 s, H.264 y AAC mono a 48 kHz. Remotion Studio compiló AcolitePitch y ESLint/TypeScript pasaron. Se revisaron 25 fotogramas extraídos del MP4 final. Tras limitar los picos, FFmpeg midió −16,7 LUFS y −2,2 dBTP. Una muestra en cada tramo de voz dio un desfase de 0 ms respecto de la voz procesada. Se conservó el archivo original. El render continuo se recuperó al exportar en cuatro tramos y ensamblarlos localmente. Siguiente paso: presentar o ajustar la composición en Studio.
