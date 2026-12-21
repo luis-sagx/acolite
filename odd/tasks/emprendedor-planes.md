@@ -40,7 +40,8 @@ Los negocios necesitan entender qué reciben por suscripción y cómo el límite
 - Ruta declarada: delegated direct. Disparador: el trabajo abarca tres archivos no triviales.
 - Pronóstico: aproximadamente 100 líneas editadas.
 - Estado: PLAN-1 y PLAN-2 implementados; build verificado.
-- Commit de unidad: `157dd4a fix(pricing): clarify unlimited pro proposals`.
+- Commits de unidad: `157dd4a fix(pricing): clarify unlimited pro proposals` y `17afb38 feat(pricing): expose plans in entrepreneur navigation`.
+- PR de entrega: https://github.com/luis-sagx/acolite/pull/3 (`feature/acolite-pitch-edit` → `main`, 26 líneas añadidas/modificadas en este slice).
 - Engram: espejo pendiente; el CLI disponible no expone una interfaz de escritura identificable.
 
 ## Siguiente paso
