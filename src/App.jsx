@@ -30,6 +30,7 @@ const flows = [
   { id: 'order-detail', label: 'Detalle de pedido', group: 'Emprendedor' },
   { id: 'business-profile', label: 'Perfil del negocio', group: 'Emprendedor' },
   { id: 'performance', label: 'Rendimiento comercial', group: 'Emprendedor' },
+  { id: 'pricing', label: 'Planes', group: 'Emprendedor' },
   { id: 'neighbor-orders', label: 'Mis pedidos', group: 'Comunidad' },
   { id: 'neighbor-order-detail', label: 'Seguimiento de pedido', group: 'Comunidad' },
   { id: 'neighbor-profile', label: 'Perfil del vecino', group: 'Comunidad' },
@@ -51,6 +52,7 @@ function Brand({ compact = false }) {
 const entrepreneurNavigation = [
   ['dashboard', 'Inicio', Home], ['opportunities', 'Oportunidades', BriefcaseBusiness],
   ['catalog', 'Catálogo', BookOpen], ['orders', 'Pedidos', ClipboardList],
+  ['pricing', 'Planes', Sparkles],
 ]
 const neighborNavigation = [
   ['neighbor-home', 'Inicio', Home], ['requests', 'Solicitudes', FileText],
@@ -183,11 +185,11 @@ export default function App() {
     if (current === 'signup') return <Signup onNavigate={navigate} initialRole={signupRole} />
     if (current === 'microbusiness') return <BusinessForm onNavigate={navigate} />
     if (current === 'notifications') return <NotificationCenter role={notificationRole} readIds={readNotificationIds} onMarkRead={markNotificationRead} onMarkAllRead={() => markAllNotificationsRead(notificationRole)} onNavigate={navigate}/>
-    if (['dashboard', 'catalog', 'product', 'opportunities', 'opportunity-detail', 'proposals', 'offer', 'orders', 'order-detail', 'business-profile', 'performance'].includes(current)) return <EntrepreneurScreens current={current} onNavigate={navigate} selectedOrderId={screenContext.orderId} marketplaceOrders={marketplaceOrders} businessProfile={businessProfile} onBusinessProfileChange={setBusinessProfile} />
+    if (['dashboard', 'catalog', 'product', 'opportunities', 'opportunity-detail', 'proposals', 'offer', 'orders', 'order-detail', 'business-profile', 'performance', 'pricing'].includes(current)) return <EntrepreneurScreens current={current} onNavigate={navigate} selectedOrderId={screenContext.orderId} marketplaceOrders={marketplaceOrders} businessProfile={businessProfile} onBusinessProfileChange={setBusinessProfile} />
     if (['neighbor-home', 'needs', 'requests', 'request-detail', 'received-proposals', 'proposal-detail', 'neighbor-orders', 'neighbor-order-detail', 'neighbor-profile', 'rewards'].includes(current)) return <CommunityScreens current={current} onNavigate={navigate} selectedRequestId={screenContext.requestId} selectedProposalId={screenContext.proposalId} selectedOrderId={screenContext.orderId} marketplaceOrders={marketplaceOrders} onConfirmReceipt={confirmOrderReceipt} neighborProfile={neighborProfile} onNeighborProfileChange={setNeighborProfile} />
     return <Welcome onNavigate={navigate} />
   }
-  const makerView = ['dashboard', 'catalog', 'product', 'opportunities', 'opportunity-detail', 'proposals', 'offer', 'orders', 'order-detail', 'business-profile', 'performance'].includes(current) || (current === 'notifications' && notificationRole === 'entrepreneur')
+  const makerView = ['dashboard', 'catalog', 'product', 'opportunities', 'opportunity-detail', 'proposals', 'offer', 'orders', 'order-detail', 'business-profile', 'performance', 'pricing'].includes(current) || (current === 'notifications' && notificationRole === 'entrepreneur')
   const communityView = ['neighbor-home', 'needs', 'requests', 'request-detail', 'received-proposals', 'proposal-detail', 'neighbor-orders', 'neighbor-order-detail', 'neighbor-profile', 'rewards'].includes(current) || (current === 'notifications' && notificationRole === 'neighbor')
   const authView = ['login', 'signup', 'microbusiness'].includes(current)
   const appShellClass = `app-shell ${makerView ? 'maker-view' : ''} ${communityView ? 'community-view' : ''} ${authView ? 'auth-view' : ''} ${current === 'welcome' ? 'welcome-view' : ''}`
