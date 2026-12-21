@@ -1,0 +1,350 @@
+.pitch-scene {
+  --plum: #392957;
+  --lavender: #f8f5fc;
+  --purple: #7652bf;
+  --gold: #ffda8c;
+  color: var(--plum);
+  background: #fbfaf7;
+  overflow: hidden;
+  font-family: Manrope, "Source Sans 3", Lato, "DejaVu Sans", sans-serif;
+}
+.pitch-scene *,
+.pitch-scene *::before,
+.pitch-scene *::after {
+  box-sizing: border-box;
+}
+.pitch-heading {
+  white-space: pre-line;
+}
+.pitch-heading h1,
+.pitch-brand-title {
+  margin: 20px 0;
+  font:
+    640 80px/0.99 Fraunces,
+    "Noto Serif",
+    Georgia,
+    serif;
+  letter-spacing: -0.052em;
+}
+.pitch-heading p {
+  font-size: 33px;
+  line-height: 1.26;
+  margin: 25px 0 0;
+}
+.pitch-kicker,
+.pitch-brand-note,
+.pitch-prototype-tag {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.pitch-kicker {
+  color: #6443a5;
+}
+.pitch-box,
+.pitch-full-frame,
+.pitch-inset-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #211b2a;
+}
+.pitch-box {
+  border-radius: 34px;
+  border: 1px solid #fff7;
+}
+.pitch-footage {
+  width: 100%;
+  height: 100%;
+  transform-origin: center 13%;
+}
+.pitch-camera .pitch-footage {
+  transform-origin: center 4%;
+}
+.pitch-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    #180d26ce 0%,
+    #180d265f 20%,
+    transparent 48%
+  );
+}
+.pitch-camera-brand {
+  position: absolute;
+  right: 80px;
+  top: 67px;
+  width: 196px;
+}
+.pitch-lower-third {
+  position: absolute;
+  left: 82px;
+  bottom: 197px;
+  max-width: 530px;
+  color: white;
+  padding: 17px 25px;
+  border-left: 5px solid var(--gold);
+  background: #211633e0;
+  border-radius: 0 14px 14px 0;
+}
+.pitch-lower-third h1 {
+  font:
+    750 36px/1.12 Manrope,
+    "Source Sans 3",
+    Lato,
+    sans-serif;
+  margin: 8px 0 0;
+  letter-spacing: -0.025em;
+}
+.pitch-lower-third p {
+  font-size: 22px;
+  margin: 6px 0 0;
+}
+.pitch-lower-third .pitch-kicker {
+  color: var(--gold);
+  font-size: 17px;
+}
+.pitch-split {
+  background: linear-gradient(118deg, #2e2049, #473267 58%, #62458d);
+  color: #fffaf7;
+}
+.pitch-split-image,
+.pitch-intro-shot {
+  position: absolute;
+  left: 85px;
+  top: 206px;
+  width: 916px;
+  height: 516px;
+  border-radius: 34px;
+  box-shadow: 0 28px 80px #170a2d56;
+}
+.pitch-split-copy {
+  position: absolute;
+  left: 1080px;
+  top: 0;
+  width: 748px;
+  height: 886px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.pitch-split .pitch-kicker {
+  color: var(--gold);
+}
+.pitch-card {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  width: fit-content;
+  padding: 15px 24px;
+  background: #f8f5fc14;
+  border: 1px solid #f8f5fc42;
+  border-radius: 15px;
+  font-size: 29px;
+  margin-top: 14px;
+}
+.pitch-card svg {
+  color: var(--gold);
+}
+.pitch-accent-rule {
+  margin-top: 18px;
+  width: 120px;
+  height: 4px;
+  background: var(--gold);
+  transform-origin: left;
+}
+.pitch-feature {
+  background: radial-gradient(ellipse at 97% 73%, #e8dcf7 0%, #fbfaf7 64%);
+}
+.pitch-feature-copy {
+  position: absolute;
+  left: 98px;
+  top: 0;
+  height: 890px;
+  width: 575px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.pitch-feature-copy h1 {
+  font-size: 73px;
+}
+.pitch-feature-art {
+  position: absolute;
+  left: 698px;
+  top: 129px;
+  width: 1110px;
+  height: 670px;
+  display: grid;
+  place-items: center;
+}
+.pitch-presenter-inset {
+  position: absolute;
+  z-index: 3;
+  left: 70px;
+  top: 64px;
+  width: 360px;
+  height: 203px;
+  overflow: hidden;
+  border: 2px solid #fff;
+  border-radius: 18px;
+  background: #211b2a;
+  box-shadow: 0 14px 36px #3929572b;
+}
+.pitch-presenter-inset--small {
+  width: 280px;
+  height: 158px;
+  border-radius: 15px;
+}
+.pitch-inset-frame {
+  border-radius: 16px;
+}
+.pitch-presenter-inset--small .pitch-inset-frame {
+  border-radius: 13px;
+}
+.pitch-title-only-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 1250px;
+  padding: 60px;
+}
+.pitch-title-only-copy--with-inset {
+  position: absolute;
+  left: 390px;
+  right: 100px;
+  top: 140px;
+  bottom: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: none;
+  padding: 35px;
+}
+.pitch-explainer .pitch-feature-art {
+  left: 735px;
+  width: 1070px;
+}
+.pitch-prototype-tag {
+  margin-top: 30px;
+  font-size: 15px;
+  color: #5e497c;
+  letter-spacing: 0.09em;
+}
+.pitch-corner-brand {
+  position: absolute;
+  top: 57px;
+  right: 83px;
+  width: 177px;
+}
+.pitch-brand-scene {
+  background: radial-gradient(ellipse at 83% 44%, #e5d6f7 0%, #fbfaf7 70%);
+}
+.pitch-brand-copy {
+  position: absolute;
+  inset: 0 0 155px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.pitch-opening .pitch-brand-copy {
+  left: 1035px;
+  right: 95px;
+  align-items: flex-start;
+  text-align: left;
+}
+.pitch-opening .pitch-brand-title {
+  font-size: 94px;
+}
+.pitch-brand-title {
+  font-size: 104px;
+  white-space: pre-line;
+  margin: 38px 0 28px;
+}
+.pitch-brand-note {
+  color: #6847a7;
+}
+.pitch-orbit {
+  position: absolute;
+  width: 1090px;
+  height: 1090px;
+  border-radius: 50%;
+  border: 1px solid #7652bf32;
+  right: -240px;
+  top: -160px;
+}
+.pitch-orbit::after,
+.pitch-orbit::before {
+  position: absolute;
+  inset: 105px;
+  border-radius: inherit;
+  border: inherit;
+  content: "";
+}
+.pitch-orbit::before {
+  inset: 208px;
+}
+.pitch-orbit::after {
+  border-top-color: #a98032b0;
+}
+.pitch-brand-copy > .acolite-brand {
+  flex: 0 0 auto;
+  width: 445px;
+  height: 110px;
+}
+.pitch-opening .pitch-brand-copy > .acolite-brand {
+  width: 470px;
+  height: 123px;
+}
+/* Keep the source camera close to its native detail. It also limits visibility
+   of the compression blocks already present in the recording. */
+.pitch-camera {
+  background: radial-gradient(ellipse at 96% 73%, #e5d6f7 0%, #fbfaf7 68%);
+}
+.pitch-camera .pitch-full-frame {
+  inset: 145px auto auto 82px;
+  width: 760px;
+  height: 428px;
+  border: 1px solid #fff;
+  border-radius: 30px;
+  box-shadow: 0 28px 80px #170a2d38;
+}
+.pitch-camera .pitch-footage {
+  transform-origin: center;
+}
+.pitch-camera .pitch-shade {
+  display: none;
+}
+.pitch-camera .pitch-camera-brand {
+  top: 66px;
+  right: 84px;
+  width: 165px;
+}
+.pitch-camera .pitch-lower-third {
+  left: 932px;
+  right: 108px;
+  top: 0;
+  bottom: 155px;
+  align-self: center;
+  width: 770px;
+  height: fit-content;
+  max-width: 780px;
+  padding: 24px 30px;
+  color: var(--plum);
+  background: #ffffffd9;
+  border-left-color: var(--purple);
+  box-shadow: 0 20px 48px #39295716;
+}
+.pitch-camera .pitch-lower-third h1 {
+  font-size: 57px;
+}
+.pitch-camera .pitch-lower-third .pitch-kicker {
+  color: #6443a5;
+}
+.pitch-camera .pitch-lower-third p {
+  color: #443455;
+  font-size: 28px;
+}

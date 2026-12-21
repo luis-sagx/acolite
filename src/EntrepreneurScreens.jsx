@@ -8,6 +8,7 @@ import {
   Filter, Flower2, HandHeart, Heart, MapPin, MessageCircle, Package, Plus,
   BriefcaseBusiness,
   ImagePlus, Search, Send, ShoppingBag, Sparkles, Star, Store, Sun, Tag, TrendingUp, Users,
+  CheckCircle2,
 } from 'lucide-react'
 
 const products = [
@@ -201,9 +202,31 @@ function BusinessPerformance({ onNavigate, marketplaceOrders, businessProfile })
 
 const formatPerformanceMoney = value => `$${value.toFixed(2).replace('.', ',')}`
 
+function Pricing({ onNavigate }) {
+  const plans = [
+    { name: 'Gratis', price: '$0', period: 'para siempre', proposals: '5 propuestas al mes', description: 'Para empezar a conectar con vecinos de tu sector.', featured: false },
+    { name: 'Pro', price: '$6', period: 'por mes', proposals: 'Propuestas sin límite', description: 'Para negocios que quieren responder a todas las solicitudes compatibles.', featured: true },
+  ]
+  const included = ['Explora todas las oportunidades de tu zona', 'Invitaciones colaborativas sin límite', 'Perfil de negocio y catálogo', 'Gestión de pedidos confirmados']
+  return <div className="entre-page pricing-page">
+    <SectionTitle eyebrow="PLANES PARA TU NEGOCIO" title="Crece a tu ritmo" text="Elige las herramientas que acompañan el crecimiento de tu negocio." />
+    <div className="pricing-grid">
+      {plans.map(plan => <article className={`pricing-card${plan.featured ? ' featured' : ''}`} key={plan.name}>
+        {plan.featured && <Pill tone="available">Más oportunidades</Pill>}
+        <div className="pricing-card-heading"><div><h2>{plan.name}</h2><p>{plan.description}</p></div></div>
+        <div className="pricing-price"><strong>{plan.price}</strong><span>/{plan.period}</span></div>
+        <div className="pricing-quota"><span>Propuestas enviadas</span><strong>{plan.proposals}</strong></div>
+        <ul>{included.map(item => <li key={item}><CheckCircle2 size={17}/>{item}</li>)}</ul>
+        <Button kind={plan.featured ? 'primary' : 'outline'} onClick={() => plan.featured ? onNavigate('opportunities') : onNavigate('dashboard')}>{plan.featured ? 'Elegir Pro' : 'Plan actual'}</Button>
+      </article>)}
+    </div>
+    <p className="pricing-note">La cantidad de solicitudes depende de la actividad de tu zona. Acolite no garantiza un número mensual. Ver solicitudes e invitaciones para colaborar no consume propuestas. En Gratis, el cupo se usa al enviar una propuesta a una solicitud pública.</p>
+  </div>
+}
+
 const seededOrders = marketplaceOrders
 export default function EntrepreneurScreens({ current, onNavigate, selectedOrderId, marketplaceOrders: sharedOrders, businessProfile, onBusinessProfileChange }) {
-  const screens = { dashboard: Dashboard, catalog: Catalog, product: ProductEditor, opportunities: Opportunities, 'opportunity-detail': OpportunityDetail, proposals: Proposals, offer: Offer, orders: Orders, 'order-detail': OrderDetail, 'business-profile': BusinessProfile, performance: BusinessPerformance }
+  const screens = { dashboard: Dashboard, catalog: Catalog, product: ProductEditor, opportunities: Opportunities, 'opportunity-detail': OpportunityDetail, proposals: Proposals, offer: Offer, orders: Orders, 'order-detail': OrderDetail, 'business-profile': BusinessProfile, performance: BusinessPerformance, pricing: Pricing }
   const Screen = screens[current] || Dashboard
   return <Screen current={current} onNavigate={onNavigate} selectedOrderId={selectedOrderId} marketplaceOrders={sharedOrders || seededOrders} businessProfile={businessProfile} onBusinessProfileChange={onBusinessProfileChange}/>
 }
